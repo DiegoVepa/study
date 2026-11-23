@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apple's Health AI Study, Explained</title>
+<style>
+  :root{
+    --bg:#faf8f5;
+    --surface:#ffffff;
+    --text:#1c1b19;
+    --muted:#5c5852;
+    --border:#e5e1da;
+    --accent:#b05a2c;
+    --accent-soft:#f3e4d7;
+    --established:#2f6b3a;
+    --established-bg:#e4efe3;
+    --contested:#9a6b1a;
+    --contested-bg:#f6ebd6;
+    --speaker:#5a4a9e;
+    --speaker-bg:#e9e5f5;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#171512;
+      --surface:#211e1a;
+      --text:#f1ede6;
+      --muted:#b3ada2;
+      --border:#36322b;
+      --accent:#e0905c;
+      --accent-soft:#3a2a1d;
+      --established:#8fcb98;
+      --established-bg:#1f3022;
+      --contested:#e0bb6a;
+      --contested-bg:#3a2f14;
+      --speaker:#b8aee8;
+      --speaker-bg:#2a2540;
+    }
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.55;
+  }
+  main{
+    max-width:720px;
+    margin:0 auto;
+    padding:20px 16px 48px;
+  }
+  h1{
+    font-size:1.6rem;
+    line-height:1.3;
+    margin:0 0 6px;
+  }
+  .tagline{
+    color:var(--accent);
+    font-weight:600;
+    margin:0 0 28px;
+    font-size:0.98rem;
+  }
+  h2{
+    font-size:1.1rem;
+    margin:36px 0 12px;
+    padding-top:4px;
+    border-top:1px solid var(--border);
+    padding-top:18px;
+  }
+  h2:first-of-type{border-top:none;padding-top:0;}
+  p{margin:0 0 12px;}
+  .card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:14px 16px;
+    margin-bottom:12px;
+  }
+  .card h3{
+    margin:0 0 6px;
+    font-size:1rem;
+  }
+  .card .label{
+    font-size:0.78rem;
+    color:var(--muted);
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+  }
+  .timeline{
+    list-style:none;
+    margin:0;
+    padding:0 0 0 18px;
+    border-left:2px solid var(--border);
+  }
+  .timeline li{
+    position:relative;
+    margin-bottom:18px;
+    padding-left:14px;
+  }
+  .timeline li::before{
+    content:"";
+    position:absolute;
+    left:-24px;
+    top:4px;
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:var(--accent);
+  }
+  .timeline .when{
+    font-size:0.8rem;
+    color:var(--muted);
+    display:block;
+    margin-bottom:2px;
+  }
+  .claim{
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:12px 14px;
+    margin-bottom:12px;
+    background:var(--surface);
+  }
+  .tag{
+    display:inline-block;
+    font-size:0.72rem;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:0.03em;
+    padding:3px 9px;
+    border-radius:999px;
+    margin-bottom:8px;
+  }
+  .tag.established{color:var(--established);background:var(--established-bg);}
+  .tag.contested{color:var(--contested);background:var(--contested-bg);}
+  .tag.speaker{color:var(--speaker);background:var(--speaker-bg);}
+  .claim p{margin:0;}
+  .claim .reason{
+    color:var(--muted);
+    font-size:0.88rem;
+    margin-top:6px;
+  }
+  .numbers{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+  }
+  .numbers .tile{
+    background:var(--accent-soft);
+    border-radius:10px;
+    padding:14px 12px;
+  }
+  .numbers .big{
+    font-size:1.5rem;
+    font-weight:700;
+    color:var(--accent);
+    display:block;
+    margin-bottom:4px;
+  }
+  .numbers .ctx{
+    font-size:0.82rem;
+    color:var(--muted);
+  }
+  svg{
+    width:100%;
+    height:auto;
+    display:block;
+    margin:8px 0 4px;
+  }
+  .script{
+    background:var(--surface);
+    border-left:4px solid var(--accent);
+    border-radius:0 10px 10px 0;
+    padding:14px 16px;
+    font-style:italic;
+  }
+  details{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:10px 14px;
+    margin-bottom:10px;
+  }
+  summary{
+    cursor:pointer;
+    font-weight:600;
+  }
+  details p{
+    margin:10px 0 0;
+    color:var(--muted);
+  }
+  footer{
+    margin-top:40px;
+    padding-top:16px;
+    border-top:1px solid var(--border);
+    font-size:0.82rem;
+    color:var(--muted);
+  }
+  footer a{color:var(--accent);}
+  .note{
+    font-size:0.82rem;
+    color:var(--muted);
+    margin-top:14px;
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <h1>Apple is testing a health AI, slowly, with a company doctors already trust</h1>
+  <p class="tagline">Why this matters this week: Apple just opened a 200,000 person study on health AI, and it is built around deleting your questions in 24 hours.</p>
+
+  <h2>The situation in 60 seconds</h2>
+  <p>Apple has launched a health AI study with OpenEvidence, a medical AI company that built its reputation among doctors rather than consumers. Up to 200,000 US iPhone users can join, ask health questions, and get AI answers that come with citations from medical journals. Users then rate how good those answers are. Sharing Apple Health data is optional, questions get deleted within 24 hours, and none of it is used to train AI models. Apple appears to be studying this carefully before any wider release, a different order than competitors who shipped consumer health chatbots first and dealt with problems afterward.</p>
+
+  <h2>Who wants what</h2>
+  <div class="card">
+    <span class="label">Player</span>
+    <h3>Apple</h3>
+    <p><strong>Wants:</strong> To enter health AI carefully, protect its privacy reputation, and explore future Siri and Health app integration.</p>
+    <p><strong>Leverage:</strong> Owns the iPhone platform and Health app, and controls distribution to the study's participants.</p>
+  </div>
+  <div class="card">
+    <span class="label">Player</span>
+    <h3>OpenEvidence</h3>
+    <p><strong>Wants:</strong> To expand from a doctor-trusted clinical tool into consumer reach and relevance.</p>
+    <p><strong>Leverage:</strong> Existing credibility built with physicians who already use its platform.</p>
+  </div>
+  <div class="card">
+    <span class="label">Player</span>
+    <h3>Study participants</h3>
+    <p><strong>Wants:</strong> Quick, credible answers to health questions.</p>
+    <p><strong>Leverage:</strong> Their ratings and usage shape whether the product ever moves forward.</p>
+  </div>
+
+  <h2>How we got here</h2>
+  <ul class="timeline">
+    <li>
+      <span class="when">Before this study</span>
+      OpenEvidence builds its reputation as a trusted AI reference tool used by doctors.
+    </li>
+    <li>
+      <span class="when">Recent, unspecified period</span>
+      Other companies ship consumer-facing AI health chatbots first and study the effects afterward.
+    </li>
+    <li>
+      <span class="when">2026-11-15</span>
+      Apple's health AI study with OpenEvidence opens to up to 200,000 eligible US participants, planned to run over 12 months.
+    </li>
+    <li>
+      <span class="when">2026-11-22</span>
+      A reel by Atlas Berry reporting on the study is posted and spreads.
+    </li>
+  </ul>
+
+  <h2>Claims, sorted by how solid they are</h2>
+
+  <div class="claim">
+    <span class="tag established">Established</span>
+    <p>Apple launched a health AI study with OpenEvidence, open to up to 200,000 US iPhone users.</p>
+    <p class="reason">The reel's claim lines up with Apple's own description of the "Apple Health AI Usage Study," making this a confirmed fact rather than just the narrator's framing.</p>
+  </div>
+
+  <div class="claim">
+    <span class="tag established">Established</span>
+    <p>Answers include citations from medical journals.</p>
+    <p class="reason">Described independently as clinically grounded, citation-backed answers, consistent with the reel's claim.</p>
+  </div>
+
+  <div class="claim">
+    <span class="tag contested">Contested</span>
+    <p>Health data sharing is optional, questions are deleted within 24 hours, and nothing trains AI models.</p>
+    <p class="reason">Other reporting confirms data is anonymized and not used to train AI models, but the specific 24 hour deletion window is only asserted by the narrator and not independently confirmed here.</p>
+  </div>
+
+  <div class="claim">
+    <span class="tag speaker">Speaker's view</span>
+    <p>Everyone else shipped a chatbot first and studied it later, while Apple studied first.</p>
+    <p class="reason">This is a comparison the narrator makes for effect. It is a reasonable framing, not a verified industry-wide fact.</p>
+  </div>
+
+  <div class="claim">
+    <span class="tag speaker">Speaker's view</span>
+    <p>OpenEvidence built its name primarily with doctors before this study.</p>
+    <p class="reason">General background about OpenEvidence's positioning, stated by the narrator as context rather than confirmed in detail here.</p>
+  </div>
+
+  <h2>Numbers worth remembering</h2>
+  <div class="numbers">
+    <div class="tile">
+      <span class="big">200,000</span>
+      <span class="ctx">US iPhone users eligible to join the study</span>
+    </div>
+    <div class="tile">
+      <span class="big">24 hrs</span>
+      <span class="ctx">Window before a user's questions are deleted</span>
+    </div>
+    <div class="tile">
+      <span class="big">12+ mo</span>
+      <span class="ctx">Planned length of the study</span>
+    </div>
+    <div class="tile">
+      <span class="big">63.9K</span>
+      <span class="ctx">Plays on the reel reporting this, as of Nov 22</span>
+    </div>
+  </div>
+
+  <h2>How it works, in one picture</h2>
+  <svg viewBox="0 0 320 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flow diagram showing a user asking a health question, OpenEvidence AI answering with citations, the user rating the answer, and health data handling with optional sharing, 24 hour deletion, and no AI training.">
+    <style>
+      .box{fill:none;stroke:currentColor;stroke-width:1.5;}
+      .lbl{font-family:-apple-system,sans-serif;font-size:12px;fill:currentColor;}
+      .sub{font-family:-apple-system,sans-serif;font-size:10px;fill:currentColor;opacity:0.65;}
+      .arrow{stroke:currentColor;stroke-width:1.5;marker-end:url(#arrowhead);}
+    </style>
+    <defs>
+      <marker id="arrowhead" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+        <path d="M0,0 L8,4 L0,8 Z" fill="currentColor"/>
+      </marker>
+    </defs>
+
+    <rect class="box" x="60" y="10" width="200" height="46" rx="8"/>
+    <text class="lbl" x="160" y="30" text-anchor="middle">iPhone user asks</text>
+    <text class="sub" x="160" y="44" text-anchor="middle">a health question</text>
+
+    <line class="arrow" x1="160" y1="56" x2="160" y2="92"/>
+
+    <rect class="box" x="60" y="92" width="200" height="46" rx="8"/>
+    <text class="lbl" x="160" y="112" text-anchor="middle">OpenEvidence AI</text>
+    <text class="sub" x="160" y="126" text-anchor="middle">generates an answer</text>
+
+    <line class="arrow" x1="160" y1="138" x2="160" y2="174"/>
+
+    <rect class="box" x="30" y="174" width="130" height="46" rx="8"/>
+    <text class="lbl" x="95" y="194" text-anchor="middle" style="font-size:11px">Journal citations</text>
+    <text class="sub" x="95" y="208" text-anchor="middle">attached to the answer</text>
+
+    <rect class="box" x="170" y="174" width="130" height="46" rx="8"/>
+    <text class="lbl" x="235" y="194" text-anchor="middle" style="font-size:11px">User rates</text>
+    <text class="sub" x="235" y="208" text-anchor="middle">the answer quality</text>
+
+    <line class="arrow" x1="160" y1="220" x2="160" y2="256"/>
+
+    <rect class="box" x="20" y="256" width="280" height="140" rx="8"/>
+    <text class="lbl" x="160" y="278" text-anchor="middle" style="font-weight:600">Data handling guardrails</text>
+
+    <line class="arrow" x1="160" y1="286" x2="100" y2="312"/>
+    <line class="arrow" x1="160" y1="286" x2="160" y2="312"/>
+    <line class="arrow" x1="160" y1="286" x2="220" y2="312"/>
+
+    <rect class="box" x="30" y="312" width="80" height="68" rx="6"/>
+    <text class="sub" x="70" y="332" text-anchor="middle">Health data</text>
+    <text class="sub" x="70" y="346" text-anchor="middle">sharing is</text>
+    <text class="sub" x="70" y="360" text-anchor="middle">optional</text>
+
+    <rect class="box" x="120" y="312" width="80" height="68" rx="6"/>
+    <text class="sub" x="160" y="332" text-anchor="middle">Questions</text>
+    <text class="sub" x="160" y="346" text-anchor="middle">deleted in</text>
+    <text class="sub" x="160" y="360" text-anchor="middle">24 hours</text>
+
+    <rect class="box" x="210" y="312" width="80" height="68" rx="6"/>
+    <text class="sub" x="250" y="332" text-anchor="middle">Not used</text>
+    <text class="sub" x="250" y="346" text-anchor="middle">to train</text>
+    <text class="sub" x="250" y="360" text-anchor="middle">AI models</text>
+  </svg>
+
+  <h2>Explain it to a friend in 30 seconds</h2>
+  <p class="script">"Apple just opened a health AI study. Up to 200,000 iPhone users can ask health questions and get AI answers backed by medical journal citations, then rate how good those answers are. Sharing your health data is optional, your questions get deleted within 24 hours, and none of it trains the AI. The company behind the AI, OpenEvidence, already has credibility with doctors. What's notable is that Apple is testing this carefully first, instead of launching a chatbot and fixing problems after, like a lot of competitors did."</p>
+
+  <h2>Check yourself</h2>
+
+  <details>
+    <summary>Why would Apple study health AI before releasing it widely, instead of shipping first like others did?</summary>
+    <p>Health answers carry real risk if wrong, so Apple is likely testing accuracy and safety at scale before trusting it publicly, protecting its brand and avoiding liability.</p>
+  </details>
+
+  <details>
+    <summary>Why does OpenEvidence want this Apple partnership, given it already works with doctors?</summary>
+    <p>It extends their credibility from clinicians to consumers, giving them a trusted entry point to patients that would be hard to build alone.</p>
+  </details>
+
+  <details>
+    <summary>Explain this Apple and OpenEvidence health AI study to a friend in 30 seconds.</summary>
+    <p>A strong answer covers: up to 200K iPhone users ask health questions and get AI answers with journal citations, data sharing is optional and deleted in 24 hours and not used for training, and Apple is testing this carefully before any wider launch, unlike competitors who launched chatbots first and dealt with problems after.</p>
+  </details>
+
+  <p class="note">General background may be dated: details on OpenEvidence's funding and Apple's broader AI approach come from general tech press context, not the original reel.</p>
+
+  <footer>
+    Source video: <a href="https://www.instagram.com/reel/DgD8ZfJBgOe/" target="_blank" rel="noopener">Instagram reel by Atlas Berry (@atlasberry008)</a><br>
+    Brief written: 2026-11-23
+  </footer>
+
+</main>
+</body>
+</html>
