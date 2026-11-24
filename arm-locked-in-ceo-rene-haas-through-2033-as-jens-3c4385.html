@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arm Locks In Rene Haas Through 2033</title>
+<style>
+  :root{
+    --bg:#f7f6f3;
+    --card:#ffffff;
+    --text:#1c1c1c;
+    --muted:#5c5c5c;
+    --accent:#b5461c;
+    --border:#e3e0da;
+    --est:#1f7a3d;
+    --est-bg:#e8f5ec;
+    --view:#8a5a00;
+    --view-bg:#fbf1dc;
+    --contest:#a3272c;
+    --contest-bg:#fbe9e9;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#121212;
+      --card:#1c1c1c;
+      --text:#ececec;
+      --muted:#a3a3a3;
+      --accent:#e07a4e;
+      --border:#333333;
+      --est:#7fd49a;
+      --est-bg:#16321f;
+      --view:#e0b25a;
+      --view-bg:#352a0f;
+      --contest:#e58a8d;
+      --contest-bg:#3a1a1b;
+    }
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.55;
+  }
+  main{
+    max-width:720px;
+    margin:0 auto;
+    padding:20px 16px 48px;
+  }
+  h1{
+    font-size:1.5rem;
+    line-height:1.3;
+    margin:0 0 6px;
+  }
+  .tagline{
+    color:var(--accent);
+    font-weight:600;
+    font-size:0.95rem;
+    margin:0 0 28px;
+  }
+  h2{
+    font-size:1.05rem;
+    margin:0 0 12px;
+    border-left:3px solid var(--accent);
+    padding-left:10px;
+  }
+  section{
+    margin-bottom:32px;
+  }
+  p{margin:0 0 12px;}
+  .card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:14px 16px;
+    margin-bottom:12px;
+  }
+  .card h3{
+    margin:0 0 6px;
+    font-size:0.98rem;
+  }
+  .card .label{
+    font-size:0.8rem;
+    color:var(--muted);
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:0.03em;
+  }
+  .card p{margin:4px 0;}
+  ul.timeline{
+    list-style:none;
+    margin:0;
+    padding:0 0 0 18px;
+    border-left:2px solid var(--border);
+  }
+  ul.timeline li{
+    position:relative;
+    margin-bottom:18px;
+    padding-left:14px;
+  }
+  ul.timeline li::before{
+    content:"";
+    position:absolute;
+    left:-23px;
+    top:4px;
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:var(--accent);
+  }
+  ul.timeline .when{
+    font-weight:600;
+    font-size:0.88rem;
+    color:var(--accent);
+    display:block;
+  }
+  .claim{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:14px 16px;
+    margin-bottom:12px;
+  }
+  .tag{
+    display:inline-block;
+    font-size:0.75rem;
+    font-weight:700;
+    padding:3px 10px;
+    border-radius:999px;
+    margin-bottom:8px;
+  }
+  .tag.established{color:var(--est);background:var(--est-bg);}
+  .tag.view{color:var(--view);background:var(--view-bg);}
+  .tag.contested{color:var(--contest);background:var(--contest-bg);}
+  .claim p{margin:0;}
+  .claim .reason{
+    color:var(--muted);
+    font-size:0.9rem;
+    margin-top:6px;
+  }
+  .numbers{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+  }
+  .num-tile{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:14px 12px;
+    text-align:center;
+  }
+  .num-tile .big{
+    font-size:1.5rem;
+    font-weight:700;
+    color:var(--accent);
+    display:block;
+  }
+  .num-tile .ctx{
+    font-size:0.82rem;
+    color:var(--muted);
+    margin-top:4px;
+    display:block;
+  }
+  .svg-wrap{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:12px;
+    overflow-x:auto;
+  }
+  svg{
+    width:100%;
+    height:auto;
+    display:block;
+  }
+  .script-box{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-left:3px solid var(--accent);
+    border-radius:10px;
+    padding:14px 16px;
+    font-style:italic;
+    color:var(--text);
+  }
+  details{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:12px 16px;
+    margin-bottom:10px;
+  }
+  summary{
+    font-weight:600;
+    cursor:pointer;
+  }
+  details p{
+    margin:10px 0 0;
+    color:var(--muted);
+  }
+  footer{
+    border-top:1px solid var(--border);
+    padding-top:16px;
+    color:var(--muted);
+    font-size:0.85rem;
+  }
+  footer a{
+    color:var(--accent);
+    word-break:break-all;
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <h1>Arm Locks In CEO Rene Haas Through 2033</h1>
+  <p class="tagline">Why this matters this week: it happened the same morning Nvidia reaffirmed Jensen Huang, right after reports that Nvidia's CEO search had reached out to Haas.</p>
+
+  <section>
+    <h2>The situation in 60 seconds</h2>
+    <p>Arm just signed CEO Rene Haas to a new contract running through 2033. He is also becoming vice chairman of SoftBank, Arm's majority owner, starting December 1. This news landed days after reports from the Financial Times and Bloomberg that Nvidia's CEO search had reached out to Haas, who spent seven years at Nvidia before joining Arm in 2022. The announcement came the same Monday morning that Jensen Huang was reaffirmed in his role at Nvidia. The opening closed quickly, but the fact that a search happened at all is the part worth paying attention to.</p>
+  </section>
+
+  <section>
+    <h2>Who wants what</h2>
+
+    <div class="card">
+      <h3>Rene Haas (Arm CEO)</h3>
+      <p><span class="label">Wants:</span> A secure, expanded role with a long-term commitment.</p>
+      <p><span class="label">Leverage:</span> Being seen as a credible Nvidia CEO candidate raised his value to Arm and SoftBank.</p>
+    </div>
+
+    <div class="card">
+      <h3>SoftBank / Masayoshi Son</h3>
+      <p><span class="label">Wants:</span> To keep Haas tied to Arm and deepen control over its leadership.</p>
+      <p><span class="label">Leverage:</span> Owns more than 86% of Arm, enough to offer him a group-level title.</p>
+    </div>
+
+    <div class="card">
+      <h3>Nvidia / Jensen Huang</h3>
+      <p><span class="label">Wants:</span> Continuity at the top under Huang, despite reported outside interest in a successor.</p>
+      <p><span class="label">Leverage:</span> Nvidia's dominant position in AI chips and Huang's founder status.</p>
+    </div>
+
+    <div class="card">
+      <h3>Arm Holdings (the company)</h3>
+      <p><span class="label">Wants:</span> Leadership stability heading into a critical stretch for AI chip demand.</p>
+      <p><span class="label">Leverage:</span> Able to offer a multi-year contract to remove uncertainty.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>How we got here</h2>
+    <ul class="timeline">
+      <li>
+        <span class="when">General background</span>
+        Rene Haas works at Nvidia for 7 years before later becoming Arm's CEO in 2022.
+      </li>
+      <li>
+        <span class="when">Days before the announcement</span>
+        FT and Bloomberg report that Nvidia's CEO search had approached Haas.
+      </li>
+      <li>
+        <span class="when">Monday, Nov 23, 2026</span>
+        Arm announces Haas signed a new contract through 2033, and names him SoftBank vice chairman effective December 1.
+      </li>
+      <li>
+        <span class="when">Same Monday morning</span>
+        Jensen Huang is reaffirmed in his role at Nvidia, closing the loop on the reported search.
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Claims, labeled</h2>
+
+    <div class="claim">
+      <span class="tag established">Established</span>
+      <p>Arm signed Rene Haas to a new agreement through 2033.</p>
+      <p class="reason">Stated directly as fact by the source.</p>
+    </div>
+
+    <div class="claim">
+      <span class="tag established">Established</span>
+      <p>Haas becomes SoftBank vice chairman on December 1.</p>
+      <p class="reason">Stated directly as fact by the source.</p>
+    </div>
+
+    <div class="claim">
+      <span class="tag established">Established</span>
+      <p>SoftBank owns more than 86% of Arm.</p>
+      <p class="reason">Stated directly as fact by the source.</p>
+    </div>
+
+    <div class="claim">
+      <span class="tag established">Established</span>
+      <p>Haas spent 7 years at Nvidia before joining Arm.</p>
+      <p class="reason">Stated directly as fact by the source.</p>
+    </div>
+
+    <div class="claim">
+      <span class="tag view">Speaker's view</span>
+      <p>Nvidia's CEO search had approached Haas.</p>
+      <p class="reason">Attributed to FT and Bloomberg reporting, not independently confirmed in the source.</p>
+    </div>
+
+    <div class="claim">
+      <span class="tag view">Speaker's view</span>
+      <p>Jensen Huang "got his job back," implying his position was at risk.</p>
+      <p class="reason">This is the source's own framing, with no supporting detail on what actually prompted it.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Numbers worth remembering</h2>
+    <div class="numbers">
+      <div class="num-tile">
+        <span class="big">2033</span>
+        <span class="ctx">Year Haas's new Arm contract runs through</span>
+      </div>
+      <div class="num-tile">
+        <span class="big">86%+</span>
+        <span class="ctx">SoftBank's ownership stake in Arm</span>
+      </div>
+      <div class="num-tile">
+        <span class="big">7 yrs</span>
+        <span class="ctx">Time Haas spent at Nvidia before Arm</span>
+      </div>
+      <div class="num-tile">
+        <span class="big">Dec 1</span>
+        <span class="ctx">Date Haas becomes SoftBank vice chairman</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>The mechanism, visualized</h2>
+    <div class="svg-wrap">
+      <svg viewBox="0 0 320 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flow diagram showing Haas's path from Nvidia to Arm, the reported Nvidia approach, and the two outcomes on the same Monday">
+        <style>
+          .box{fill:var(--card,#fff);stroke:#8a8a8a;stroke-width:1;}
+          .boxText{font-family:-apple-system,sans-serif;font-size:10px;fill:#1c1c1c;}
+          .lbl{font-family:-apple-system,sans-serif;font-size:9px;fill:#5c5c5c;}
+          .line{stroke:#8a8a8a;stroke-width:1.5;fill:none;}
+          .accentBox{fill:#b5461c;fill-opacity:0.12;stroke:#b5461c;stroke-width:1.5;}
+        </style>
+
+        <rect x="60" y="8" width="200" height="38" rx="6" class="box"/>
+        <text x="160" y="24" text-anchor="middle" class="boxText">7 years at Nvidia</text>
+        <text x="160" y="38" text-anchor="middle" class="lbl">(background)</text>
+
+        <line x1="160" y1="46" x2="160" y2="68" class="line"/>
+        <polygon points="160,68 156,60 164,60" fill="#8a8a8a"/>
+
+        <rect x="60" y="70" width="200" height="38" rx="6" class="box"/>
+        <text x="160" y="86" text-anchor="middle" class="boxText">Becomes Arm CEO, 2022</text>
+
+        <line x1="160" y1="108" x2="160" y2="130" class="line"/>
+        <polygon points="160,130 156,122 164,122" fill="#8a8a8a"/>
+
+        <rect x="40" y="132" width="240" height="40" rx="6" class="box"/>
+        <text x="160" y="149" text-anchor="middle" class="boxText">Nvidia CEO search reportedly</text>
+        <text x="160" y="163" text-anchor="middle" class="boxText">approaches Haas (FT, Bloomberg)</text>
+
+        <line x1="160" y1="172" x2="90" y2="210" class="line"/>
+        <polygon points="90,210 93,201 99,207" fill="#8a8a8a"/>
+
+        <line x1="160" y1="172" x2="230" y2="210" class="line"/>
+        <polygon points="230,210 221,207 227,201" fill="#8a8a8a"/>
+
+        <text x="160" y="192" text-anchor="middle" class="lbl">same Monday morning</text>
+
+        <rect x="10" y="212" width="160" height="66" rx="6" class="accentBox"/>
+        <text x="90" y="230" text-anchor="middle" class="boxText">Arm + SoftBank lock Haas in</text>
+        <text x="90" y="244" text-anchor="middle" class="boxText">Contract through 2033</text>
+        <text x="90" y="258" text-anchor="middle" class="boxText">SoftBank vice chair, Dec 1</text>
+
+        <rect x="170" y="212" width="140" height="66" rx="6" class="box"/>
+        <text x="240" y="230" text-anchor="middle" class="boxText">Nvidia reaffirms</text>
+        <text x="240" y="244" text-anchor="middle" class="boxText">Jensen Huang</text>
+        <text x="240" y="258" text-anchor="middle" class="boxText">as CEO</text>
+
+        <line x1="90" y1="280" x2="160" y2="310" class="line"/>
+        <line x1="240" y1="280" x2="160" y2="310" class="line"/>
+        <polygon points="160,310 152,303 158,297" fill="#8a8a8a" transform="translate(4,2)"/>
+
+        <rect x="30" y="312" width="260" height="60" rx="6" class="box"/>
+        <text x="160" y="330" text-anchor="middle" class="boxText">Opening closes, but the signal</text>
+        <text x="160" y="344" text-anchor="middle" class="boxText">remains: a credible search</text>
+        <text x="160" y="358" text-anchor="middle" class="boxText">happened at the top of AI chips</text>
+
+        <text x="160" y="398" text-anchor="middle" class="lbl">SoftBank owns 86%+ of Arm, which is why it had the leverage to act</text>
+      </svg>
+    </div>
+  </section>
+
+  <section>
+    <h2>Explain it to a friend in 30 seconds</h2>
+    <div class="script-box">
+      "So Arm's CEO, Rene Haas, used to work at Nvidia for seven years before he took over Arm. Reports said Nvidia's CEO search reached out to him as a possible successor to Jensen Huang. Then, the same Monday Nvidia reaffirmed Huang as CEO, Arm announced they locked Haas in with a new contract through 2033, plus made him vice chairman of SoftBank, which owns most of Arm. The job never actually opened up, but the fact that a real search apparently happened says something about how seriously people think about succession at Nvidia."
+    </div>
+  </section>
+
+  <section>
+    <h2>Check yourself</h2>
+
+    <details>
+      <summary>Why would Nvidia's CEO search reportedly approach Rene Haas specifically, and what did Arm do in response?</summary>
+      <p>Haas previously spent 7 years at Nvidia before leading Arm, which reportedly made him a candidate. Arm and SoftBank responded by locking him in with a new contract through 2033 and a SoftBank vice chairman role.</p>
+    </details>
+
+    <details>
+      <summary>How does SoftBank's ownership stake in Arm explain its leverage over this outcome?</summary>
+      <p>SoftBank owns more than 86% of Arm, giving it the controlling say in Haas's role and compensation, which is why it could offer him a dual position to keep him.</p>
+    </details>
+
+    <details>
+      <summary>Explain the Rene Haas and Nvidia CEO rumor to a friend in 30 seconds.</summary>
+      <p>A strong answer covers: Arm's CEO Rene Haas was reportedly approached by Nvidia's CEO search, he previously worked at Nvidia for 7 years, Nvidia then reaffirmed Jensen Huang as CEO the same day Arm announced locking Haas in through 2033 with a new SoftBank vice chairman title, and the takeaway is that even a closed opening reveals real succession risk.</p>
+    </details>
+  </section>
+
+  <footer>
+    <p>Source video: <a href="https://www.instagram.com/reel/DgICncJBuOO/">instagram.com/reel/DgICncJBuOO</a> by Atlas Berry (@atlasberry008)</p>
+    <p>Brief written: 2026-11-24. General background may be dated.</p>
+  </footer>
+
+</main>
+</body>
+</html>
