@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenAI OpenWorks: Humans, Not Just Models</title>
+<style>
+  :root{
+    --bg:#faf8f5;
+    --card:#ffffff;
+    --text:#1c1b19;
+    --muted:#5c5852;
+    --accent:#b1572b;
+    --accent-bg:#f3e3d8;
+    --line:#e4dfd7;
+    --est:#2f6d4a;
+    --est-bg:#e4f0e8;
+    --spk:#a05a12;
+    --spk-bg:#f5e8d6;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#17150f;
+      --card:#201d17;
+      --text:#eee9e1;
+      --muted:#a99f91;
+      --accent:#e0905f;
+      --accent-bg:#3a2a1c;
+      --line:#352f26;
+      --est:#7bc99a;
+      --est-bg:#1f3327;
+      --spk:#e0b36a;
+      --spk-bg:#3a2d18;
+    }
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.55;
+  }
+  main{
+    max-width:720px;
+    margin:0 auto;
+    padding:20px 16px 48px;
+  }
+  h1{
+    font-size:1.5rem;
+    line-height:1.3;
+    margin:0 0 6px;
+  }
+  .tagline{
+    color:var(--accent);
+    font-weight:600;
+    font-size:0.95rem;
+    margin:0 0 28px;
+  }
+  h2{
+    font-size:1.05rem;
+    margin:36px 0 12px;
+    border-bottom:2px solid var(--line);
+    padding-bottom:6px;
+  }
+  p{margin:0 0 12px;}
+  .muted{color:var(--muted);}
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:14px 16px;
+    margin-bottom:10px;
+  }
+  .card h3{
+    margin:0 0 6px;
+    font-size:0.98rem;
+  }
+  .card .label{
+    font-size:0.78rem;
+    text-transform:uppercase;
+    letter-spacing:0.03em;
+    color:var(--muted);
+  }
+  .timeline{
+    list-style:none;
+    margin:0;
+    padding:0 0 0 18px;
+    border-left:2px solid var(--line);
+  }
+  .timeline li{
+    position:relative;
+    margin-bottom:18px;
+    padding-left:16px;
+  }
+  .timeline li::before{
+    content:"";
+    position:absolute;
+    left:-25px;
+    top:4px;
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:var(--accent);
+  }
+  .timeline .when{
+    font-weight:600;
+    font-size:0.85rem;
+    color:var(--accent);
+    display:block;
+    margin-bottom:2px;
+  }
+  .claim{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:12px 14px;
+    margin-bottom:10px;
+  }
+  .tag{
+    display:inline-block;
+    font-size:0.72rem;
+    font-weight:700;
+    letter-spacing:0.03em;
+    text-transform:uppercase;
+    padding:2px 8px;
+    border-radius:999px;
+    margin-bottom:6px;
+  }
+  .tag.established{background:var(--est-bg);color:var(--est);}
+  .tag.speaker{background:var(--spk-bg);color:var(--spk);}
+  .claim p{margin:0;}
+  .claim .reason{
+    color:var(--muted);
+    font-size:0.88rem;
+    margin-top:4px;
+  }
+  .numbers{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+  }
+  .num-tile{
+    background:var(--accent-bg);
+    border-radius:10px;
+    padding:14px 12px;
+    text-align:center;
+  }
+  .num-tile .big{
+    font-size:1.5rem;
+    font-weight:700;
+    color:var(--accent);
+    display:block;
+    line-height:1.1;
+  }
+  .num-tile .ctx{
+    font-size:0.8rem;
+    color:var(--muted);
+    margin-top:4px;
+    display:block;
+  }
+  svg{
+    width:100%;
+    height:auto;
+    display:block;
+    margin:8px 0 4px;
+  }
+  .script-box{
+    background:var(--card);
+    border-left:4px solid var(--accent);
+    border-radius:6px;
+    padding:14px 16px;
+    font-style:italic;
+  }
+  details{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:12px 14px;
+    margin-bottom:10px;
+  }
+  summary{
+    cursor:pointer;
+    font-weight:600;
+  }
+  details p{
+    margin:10px 0 0;
+    color:var(--muted);
+  }
+  footer{
+    margin-top:40px;
+    padding-top:16px;
+    border-top:1px solid var(--line);
+    font-size:0.85rem;
+    color:var(--muted);
+  }
+  footer a{
+    color:var(--accent);
+    text-decoration:none;
+  }
+  .svg-note{
+    font-size:0.78rem;
+    color:var(--muted);
+    text-align:center;
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <h1>OpenAI's OpenWorks: Why It's Sending Humans, Not Just a Better Model</h1>
+  <p class="tagline">OpenAI just admitted the real bottleneck for small business AI wasn't the AI.</p>
+
+  <h2>The situation in 60 seconds</h2>
+  <p>
+    OpenAI launched a pilot called <strong>OpenWorks</strong> in 20 US communities.
+    It pays local AI experts, called OpenWorks Partners, up to <strong>$8,000 a month</strong>
+    to sit in person with small businesses and help them actually use
+    <strong>ChatGPT Business</strong>, which the business gets free for three months.
+    This is the forward-deployed engineer model, long used by enterprise software firms
+    for big clients, now pointed at restaurants, retailers, manufacturers and nonprofits.
+    VC-backed startups are not eligible. The implicit claim behind the program: small
+    businesses were never held back by weak AI, they were held back by not having
+    anyone to help them put it to work.
+  </p>
+
+  <h2>Who wants what</h2>
+
+  <div class="card">
+    <h3>OpenAI</h3>
+    <p><span class="label">Wants:</span> Grow ChatGPT Business adoption among small businesses and prove AI reaches Main Street, not just tech companies.</p>
+    <p><span class="label">Leverage:</span> Capital to subsidize free trials and pay embedded experts, plus ChatGPT's brand recognition.</p>
+  </div>
+
+  <div class="card">
+    <h3>Local AI experts (OpenWorks Partners)</h3>
+    <p><span class="label">Wants:</span> Paid work, up to $8,000/month, plus hands-on experience deploying AI with real businesses.</p>
+    <p><span class="label">Leverage:</span> Local relationships and trust with business owners.</p>
+  </div>
+
+  <div class="card">
+    <h3>Participating small business owners</h3>
+    <p><span class="label">Wants:</span> Free, low-effort help adopting AI without hiring technical staff.</p>
+    <p><span class="label">Leverage:</span> Free to opt in or skip the program entirely.</p>
+  </div>
+
+  <div class="card">
+    <h3>VC-backed startups</h3>
+    <p><span class="label">Wants:</span> Access to the same free adoption support.</p>
+    <p><span class="label">Leverage:</span> None here, they're explicitly excluded.</p>
+  </div>
+
+  <h2>How we got here</h2>
+  <ul class="timeline">
+    <li>
+      <span class="when">Years prior</span>
+      The forward-deployed engineer model becomes standard at enterprise software firms like Palantir, for large, complex client deployments.
+    </li>
+    <li>
+      <span class="when">2022 onward</span>
+      ChatGPT's public launch drives broad AI hype, but small business adoption lags well behind enterprise and consumer use.
+    </li>
+    <li>
+      <span class="when">Nov 23, 2026</span>
+      OpenAI launches the OpenWorks pilot in 20 US communities, applying the FDE model to small businesses instead of large enterprise accounts.
+    </li>
+  </ul>
+
+  <h2>Claims, labeled</h2>
+
+  <div class="claim">
+    <span class="tag established">Established</span>
+    <p>The forward-deployed engineer model has existed at large enterprise software companies, notably Palantir, for years before this pilot.</p>
+    <p class="reason">Widely known, longstanding industry practice, independent of this program.</p>
+  </div>
+
+  <div class="claim">
+    <span class="tag established">Established</span>
+    <p>OpenWorks pays local experts up to $8,000 a month, offers 3 months of free ChatGPT Business, and excludes VC-backed startups.</p>
+    <p class="reason">Stated as program terms both in the reel and corroborated by outside reporting on the launch.</p>
+  </div>
+
+  <div class="claim">
+    <span class="tag speaker">Speaker's view</span>
+    <p>The AI model itself was never the real bottleneck for small business adoption, the missing person was.</p>
+    <p class="reason">This is the reel's interpretive conclusion, not something OpenAI itself proved or a verified industry fact.</p>
+  </div>
+
+  <h2>Numbers worth remembering</h2>
+  <div class="numbers">
+    <div class="num-tile">
+      <span class="big">$8,000</span>
+      <span class="ctx">per month paid to each local AI expert in the pilot</span>
+    </div>
+    <div class="num-tile">
+      <span class="big">20</span>
+      <span class="ctx">US communities included in the OpenWorks pilot</span>
+    </div>
+    <div class="num-tile">
+      <span class="big">3</span>
+      <span class="ctx">months of free ChatGPT Business per participating business</span>
+    </div>
+    <div class="num-tile">
+      <span class="big">0</span>
+      <span class="ctx">VC-backed startups eligible, by design</span>
+    </div>
+  </div>
+
+  <h2>How the pilot actually works</h2>
+  <svg viewBox="0 0 320 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flow diagram of the OpenWorks program">
+    <style>
+      .box{fill:var(--card);stroke:var(--line);stroke-width:1.5;}
+      .acc{fill:var(--accent-bg);stroke:var(--accent);stroke-width:1.5;}
+      .lbl{font-size:11px;fill:var(--text);font-family:-apple-system,sans-serif;}
+      .sub{font-size:9px;fill:var(--muted);font-family:-apple-system,sans-serif;}
+      .arrow{stroke:var(--accent);stroke-width:2;fill:none;marker-end:url(#arrowhead);}
+    </style>
+    <defs>
+      <marker id="arrowhead" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+        <path d="M0,0 L6,3 L0,6 Z" fill="var(--accent)"/>
+      </marker>
+    </defs>
+
+    <rect x="20" y="10" width="280" height="50" rx="8" class="acc"/>
+    <text x="160" y="30" text-anchor="middle" class="lbl">OpenAI</text>
+    <text x="160" y="46" text-anchor="middle" class="sub">pays up to $8,000/month</text>
+
+    <path d="M160,60 L160,90" class="arrow"/>
+
+    <rect x="20" y="92" width="280" height="50" rx="8" class="box"/>
+    <text x="160" y="112" text-anchor="middle" class="lbl">Local AI expert (OpenWorks Partner)</text>
+    <text x="160" y="128" text-anchor="middle" class="sub">embedded in person, in 1 of 20 communities</text>
+
+    <path d="M160,142 L160,172" class="arrow"/>
+
+    <rect x="20" y="174" width="280" height="50" rx="8" class="box"/>
+    <text x="160" y="194" text-anchor="middle" class="lbl">Small business</text>
+    <text x="160" y="210" text-anchor="middle" class="sub">restaurant, retailer, manufacturer, nonprofit</text>
+
+    <path d="M160,224 L160,246" class="arrow"/>
+
+    <text x="160" y="258" text-anchor="middle" class="lbl" style="font-weight:600;">3 free months of ChatGPT Business</text>
+  </svg>
+  <p class="svg-note">Eligible businesses only. VC-backed startups are excluded at the bottom step.</p>
+
+  <h2>Explain it to a friend in 30 seconds</h2>
+  <div class="script-box">
+    <p style="margin:0;">
+      "OpenAI started a pilot called OpenWorks in 20 US cities. They're paying local AI
+      experts up to $8,000 a month to sit in person with small businesses, like
+      restaurants and shops, not funded startups, and help them actually use ChatGPT
+      Business, which they get free for three months. It's basically the
+      'forward-deployed engineer' thing enterprise software companies have done for
+      years, now aimed at Main Street. The point they're making is that the AI was
+      never the problem, having someone in the room to make it work was."
+    </p>
+  </div>
+
+  <h2>Check yourself</h2>
+
+  <details>
+    <summary>Why pay local experts to work in person instead of just improving the product?</summary>
+    <p>Because the barrier to small business AI adoption is implementation and trust, not model capability. Someone has to sit with the owner and get it working.</p>
+  </details>
+
+  <details>
+    <summary>Why are VC-backed startups excluded from OpenWorks?</summary>
+    <p>The program targets Main Street businesses, restaurants, retailers, manufacturers, nonprofits, that lack in-house technical support, not funded startups that already have resources to adopt AI themselves.</p>
+  </details>
+
+  <details>
+    <summary>Explain OpenWorks to a friend in 30 seconds. What should a strong answer cover?</summary>
+    <p>It should mention: paying local AI experts (FDEs) up to $8K a month to help small businesses adopt ChatGPT Business, free for 3 months, across 20 US communities; that it borrows the forward-deployed engineer model from enterprise software; and the core point that the real bottleneck was never the AI itself but having a person to implement it.</p>
+  </details>
+
+  <footer>
+    <p>Source video: <a href="https://www.instagram.com/reel/DgL0k-Yhl4O/" target="_blank" rel="noopener">Instagram reel by @atlasberry008</a></p>
+    <p>Brief written 2026-11-26. General background may be dated.</p>
+  </footer>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Did AI Just Prove the Riemann Hypothesis?</title>
+<style>
+:root{
+  --bg:#faf8f4;
+  --card:#ffffff;
+  --text:#1c1b19;
+  --muted:#5c5852;
+  --border:#e3ded3;
+  --accent:#9a3b2f;
+  --established:#2f6b3a;
+  --contested:#b0791a;
+  --view:#9a3b2f;
+  --chip-bg:#f1ece2;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#15130f;
+    --card:#201e19;
+    --text:#f1ece2;
+    --muted:#b8b1a4;
+    --border:#38342c;
+    --accent:#e07a5f;
+    --established:#6fbf7c;
+    --contested:#e0b24e;
+    --view:#e07a5f;
+    --chip-bg:#2a2720;
+  }
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.55;
+  max-width:720px;
+  margin:0 auto;
+  padding:16px;
+}
+h1{font-size:1.5rem;line-height:1.3;margin:0 0 4px;}
+h2{font-size:1.05rem;margin:28px 0 10px;color:var(--accent);letter-spacing:0.01em;}
+.subtitle{color:var(--muted);font-size:0.95rem;margin:0 0 20px;}
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:14px 16px;
+  margin-bottom:10px;
+}
+.card h3{margin:0 0 6px;font-size:0.98rem;}
+.card p{margin:4px 0;font-size:0.92rem;color:var(--muted);}
+.card p strong{color:var(--text);}
+.timeline{
+  border-left:2px solid var(--border);
+  margin-left:6px;
+  padding-left:16px;
+}
+.timeline-item{position:relative;margin-bottom:16px;}
+.timeline-item::before{
+  content:"";
+  position:absolute;
+  left:-22px;
+  top:4px;
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:var(--accent);
+}
+.timeline-item .when{font-size:0.82rem;color:var(--muted);font-weight:600;}
+.timeline-item .what{font-size:0.94rem;margin-top:2px;}
+.claim{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:12px 14px;
+  margin-bottom:10px;
+}
+.label{
+  display:inline-block;
+  font-size:0.72rem;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:0.04em;
+  padding:3px 9px;
+  border-radius:20px;
+  margin-bottom:8px;
+}
+.label.established{background:rgba(47,107,58,0.15);color:var(--established);}
+.label.contested{background:rgba(176,121,26,0.15);color:var(--contested);}
+.label.view{background:rgba(154,59,47,0.15);color:var(--view);}
+.claim p{margin:4px 0 0;font-size:0.92rem;}
+.claim .reason{color:var(--muted);font-size:0.86rem;margin-top:4px;}
+.numbers{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.numtile{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:12px;
+  text-align:center;
+}
+.numtile .big{font-size:1.4rem;font-weight:700;color:var(--accent);}
+.numtile .ctx{font-size:0.78rem;color:var(--muted);margin-top:4px;}
+svg{width:100%;height:auto;}
+.script-box{
+  background:var(--chip-bg);
+  border-radius:10px;
+  padding:16px;
+  font-size:0.95rem;
+  font-style:italic;
+  border-left:3px solid var(--accent);
+}
+details{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:12px 14px;
+  margin-bottom:10px;
+}
+summary{font-weight:600;cursor:pointer;font-size:0.95rem;}
+details p{margin:8px 0 0;color:var(--muted);font-size:0.9rem;}
+.update{
+  background:var(--chip-bg);
+  border-left:3px solid var(--established);
+  border-radius:10px;
+  padding:14px 16px;
+  margin-bottom:10px;
+  font-size:0.9rem;
+}
+.update strong{color:var(--established);}
+footer{
+  margin-top:32px;
+  padding-top:16px;
+  border-top:1px solid var(--border);
+  font-size:0.82rem;
+  color:var(--muted);
+}
+footer a{color:var(--accent);}
+.note{font-size:0.78rem;color:var(--muted);margin-top:6px;}
+</style>
+</head>
+<body>
+
+<h1>Did AI Just Prove the Riemann Hypothesis?</h1>
+<p class="subtitle">A viral reel is claiming a 167-year-old math problem just fell to AI. The real story is bigger, stranger, and still not fully settled.</p>
+
+<h2>The situation in 60 seconds</h2>
+<p>An Instagram reel claims Anthropic's Claude, working with an Anthropic mathematician, proved the Riemann Hypothesis, just 41 days after top forecasters guessed the problem would not fall until 2035 or 2050. The reel itself links to no paper, no journal, no official statement, so on its own it can't be checked. But separately, a real and much more documented version of this story has been unfolding: on November 20, 2026, Anthropic mathematician Levent Alpöge announced a Lean-verified proof of the Riemann Hypothesis built with Claude's help. Independent groups confirmed the formal proof compiles. What hasn't happened yet is the slow, human part: mathematicians fully understanding the argument, and the Clay Mathematics Institute, which still lists the problem as unsolved, formally accepting it.</p>
+
+<div class="update">
+<strong>Update beyond the reel:</strong> Reporting (including Washington Post coverage) describes a Lean proof assistant proof, first about 17 million lines, later compressed to 300,000 lines on November 25, 2026, independently verified by the Lean Focused Research Organization and Mathlib Initiative by November 21. Machine verification is not the same as community acceptance, which the Clay Institute's rules say takes about two years to confirm.
+</div>
+
+<h2>Who wants what</h2>
+<div class="card">
+  <h3>Anthropic</h3>
+  <p><strong>Wants:</strong> To show AI making real progress on hard, prestigious problems and build credibility.</p>
+  <p><strong>Leverage:</strong> Owns and trains the Claude models at the center of the claim.</p>
+</div>
+<div class="card">
+  <h3>Terence Tao</h3>
+  <p><strong>Wants:</strong> To give honest, well-calibrated forecasts about what AI can do in mathematics.</p>
+  <p><strong>Leverage:</strong> Standing as one of the most respected living mathematicians.</p>
+</div>
+<div class="card">
+  <h3>Metaculus forecasters</h3>
+  <p><strong>Wants:</strong> Accurate, well-calibrated predictions on when AI milestones happen.</p>
+  <p><strong>Leverage:</strong> A track record built from aggregated, crowd-sourced forecasts.</p>
+</div>
+<div class="card">
+  <h3>AI hype social accounts</h3>
+  <p><strong>Wants:</strong> Engagement, follows, and attention through dramatic AI claims.</p>
+  <p><strong>Leverage:</strong> Short-form video reach and full control over the framing.</p>
+</div>
+
+<h2>How we got here</h2>
+<div class="timeline">
+  <div class="timeline-item">
+    <div class="when">1859</div>
+    <div class="what">The Riemann Hypothesis is proposed, becoming one of math's most famous unsolved problems.</div>
+  </div>
+  <div class="timeline-item">
+    <div class="when">Around October 2026</div>
+    <div class="what">Terence Tao reportedly guesses AI won't solve it until 2050; Metaculus forecasters estimate 2035.</div>
+  </div>
+  <div class="timeline-item">
+    <div class="when">November 20, 2026</div>
+    <div class="what">Anthropic mathematician Levent Alpöge announces a Claude-assisted proof, formalized in the Lean proof assistant.</div>
+  </div>
+  <div class="timeline-item">
+    <div class="when">November 21, 2026</div>
+    <div class="what">The Lean Focused Research Organization and Mathlib Initiative independently verify the formal proof compiles.</div>
+  </div>
+  <div class="timeline-item">
+    <div class="when">November 25, 2026</div>
+    <div class="what">A shorter, 300,000-line version of the proof is published. The viral reel is posted the same day, with no citation.</div>
+  </div>
+  <div class="timeline-item">
+    <div class="when">Now</div>
+    <div class="what">The Clay Mathematics Institute still lists the problem as unsolved, pending full human review and its standard scrutiny period.</div>
+  </div>
+</div>
+
+<h2>Claims, sorted by how solid they are</h2>
+
+<div class="claim">
+  <span class="label contested">Contested</span>
+  <p><strong>The Riemann Hypothesis has been fully proven and accepted.</strong></p>
+  <p class="reason">A machine-checked Lean proof exists and compiles, but mathematicians have not yet produced a human-readable understanding of it, and the Clay Institute still lists it as open.</p>
+</div>
+
+<div class="claim">
+  <span class="label established">Established</span>
+  <p><strong>A Lean-formalized proof, developed with Claude's help, was announced and independently compiled.</strong></p>
+  <p class="reason">Reported by outlets including the Washington Post and confirmed by the Lean Focused Research Organization and Mathlib Initiative.</p>
+</div>
+
+<div class="claim">
+  <span class="label view">Speaker's view</span>
+  <p><strong>The reel's framing that experts "badly underestimated" AI.</strong></p>
+  <p class="reason">This is the reel's spin on the timeline, not a demonstrated fact. Tao's and Metaculus's forecasts were about a full solved and accepted proof, which has not happened yet.</p>
+</div>
+
+<div class="claim">
+  <span class="label contested">Contested</span>
+  <p><strong>Terence Tao guessed 2050; Metaculus guessed 2035.</strong></p>
+  <p class="reason">Plausible given public commentary on AI and math, but the reel does not link the original source for either figure.</p>
+</div>
+
+<div class="claim">
+  <span class="label established">Established</span>
+  <p><strong>The Riemann Hypothesis has been open for about 167 years.</strong></p>
+  <p class="reason">Consistent with its 1859 origin and a 2026 posting date.</p>
+</div>
+
+<h2>Numbers worth remembering</h2>
+<div class="numbers">
+  <div class="numtile"><div class="big">167 yrs</div><div class="ctx">Unsolved since 1859</div></div>
+  <div class="numtile"><div class="big">2050</div><div class="ctx">Tao's reported guess</div></div>
+  <div class="numtile"><div class="big">2035</div><div class="ctx">Metaculus's reported forecast</div></div>
+  <div class="numtile"><div class="big">41 days</div><div class="ctx">Reel's claimed gap to "proof"</div></div>
+  <div class="numtile"><div class="big">17M → 300K</div><div class="ctx">Lines of Lean proof code, before and after compression</div></div>
+  <div class="numtile"><div class="big">2 yrs</div><div class="ctx">Clay Institute's required scrutiny period</div></div>
+</div>
+
+<h2>How the timeline actually compares</h2>
+<svg viewBox="0 0 320 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Chart comparing forecasted solve years to the actual November 2026 announcement">
+  <line x1="40" y1="140" x2="300" y2="140" stroke="var(--border)" stroke-width="2"/>
+  <text x="40" y="158" font-size="9" fill="var(--muted)">2026</text>
+  <text x="300" y="158" font-size="9" fill="var(--muted)" text-anchor="end">2050</text>
+
+  <rect x="55" y="110" width="20" height="30" fill="var(--contested)" rx="3"/>
+  <text x="65" y="105" font-size="9" fill="var(--text)" text-anchor="middle">2026</text>
+  <text x="65" y="150" font-size="8" fill="var(--muted)" text-anchor="middle">Announced</text>
+
+  <rect x="150" y="60" width="20" height="80" fill="var(--contested)" rx="3"/>
+  <text x="160" y="55" font-size="9" fill="var(--text)" text-anchor="middle">2035</text>
+  <text x="160" y="150" font-size="8" fill="var(--muted)" text-anchor="middle">Metaculus</text>
+
+  <rect x="265" y="30" width="20" height="110" fill="var(--contested)" rx="3"/>
+  <text x="275" y="25" font-size="9" fill="var(--text)" text-anchor="middle">2050</text>
+  <text x="275" y="150" font-size="8" fill="var(--muted)" text-anchor="middle">Tao's guess</text>
+
+  <text x="160" y="15" font-size="9" fill="var(--muted)" text-anchor="middle">Taller bar = further in the future the forecast pointed</text>
+</svg>
+<p class="note">The 2026 bar shows when a Lean-verified proof was announced, which is a real, documented milestone. Full human and institutional acceptance, which Tao and Metaculus were likely forecasting, has not happened yet.</p>
+
+<h2>Explain it to a friend in 30 seconds</h2>
+<div class="script-box">
+"So there's a reel going around saying AI solved the Riemann Hypothesis, this famous 167-year-old math problem, way earlier than experts like Terence Tao expected. The reel itself has zero sources, which is a red flag. But there's a real story underneath it: an Anthropic mathematician, working with Claude, did publish a machine-checked proof in a system called Lean, and other groups confirmed it compiles. What's missing is the slow part, mathematicians actually understanding it by hand, and the Clay Institute still calls it unsolved. So it's not nothing, but it's also not a done deal yet."
+</div>
+
+<h2>Check yourself</h2>
+<details>
+  <summary>Why would a claim like "AI solved the Riemann Hypothesis" need more than a viral reel to be taken seriously?</summary>
+  <p>Math proofs need peer review and public verification. A machine-checked Lean proof is a real milestone, but full acceptance also requires mathematicians to understand the argument in human terms, which hasn't happened yet.</p>
+</details>
+<details>
+  <summary>Why does the gap between Tao's 2050 guess and a claimed 41-day result matter, even if the full claim turns out to be premature?</summary>
+  <p>It shows how fast hype can outrun verification, and why expert timelines shouldn't be judged against unverified or oversimplified social claims instead of the actual, slower process of mathematical acceptance.</p>
+</details>
+<details>
+  <summary>What's the one thing missing that keeps this from being a fully settled story?</summary>
+  <p>A complete, human-readable explanation of the proof and the Clay Mathematics Institute's formal acceptance, which requires about a two-year scrutiny period, have not happened yet.</p>
+</details>
+
+<footer>
+  Source video: <a href="https://www.instagram.com/reel/DgLWAgnBWIV/">instagram.com/reel/DgLWAgnBWIV</a> by Moritz | AI Systems (@promptwarrior)<br>
+  Brief written: 2026-11-26<br>
+  General background may be dated.
+</footer>
+
+</body>
+</html>
