@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is the AI Boom a Bubble? Steve Eisman's Warning</title>
+<style>
+  :root{
+    --bg:#f7f6f3;
+    --card:#ffffff;
+    --text:#1c1c1c;
+    --muted:#5a5a5a;
+    --accent:#a6350a;
+    --accent-soft:#f1e2da;
+    --border:#e3ddd3;
+    --est:#1f6f43;
+    --est-bg:#e4f2e8;
+    --con:#946c00;
+    --con-bg:#fbf0d6;
+    --view:#5b4b9a;
+    --view-bg:#eae5f6;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#141311;
+      --card:#1f1d1a;
+      --text:#eee9e1;
+      --muted:#aaa39a;
+      --accent:#e2742e;
+      --accent-soft:#3a2a1f;
+      --border:#352f28;
+      --est:#7fd9a4;
+      --est-bg:#1f3328;
+      --con:#e3c05a;
+      --con-bg:#3a3118;
+      --view:#bcadef;
+      --view-bg:#2c2640;
+    }
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.55;
+    max-width:720px;
+    margin:0 auto;
+    padding:16px;
+  }
+  h1{font-size:1.5rem;line-height:1.25;margin:0 0 6px;}
+  h2{font-size:1.1rem;margin:28px 0 10px;border-top:1px solid var(--border);padding-top:20px;}
+  .sub{color:var(--accent);font-weight:600;font-size:0.95rem;margin-bottom:18px;}
+  .lede{color:var(--muted);font-size:0.95rem;}
+  p{margin:0 0 12px;}
+  .card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:14px 16px;
+    margin-bottom:12px;
+  }
+  .card h3{margin:0 0 6px;font-size:1rem;}
+  .card .label{color:var(--muted);font-size:0.85rem;font-weight:600;}
+  .card .val{margin:2px 0 8px;}
+  .timeline{list-style:none;margin:0;padding:0;border-left:2px solid var(--border);}
+  .timeline li{position:relative;padding:0 0 16px 20px;margin-left:4px;}
+  .timeline li::before{
+    content:"";
+    position:absolute;
+    left:-7px;top:4px;
+    width:10px;height:10px;
+    border-radius:50%;
+    background:var(--accent);
+  }
+  .tl-when{font-weight:700;font-size:0.85rem;color:var(--accent);display:block;}
+  .claim{margin-bottom:14px;}
+  .tag{
+    display:inline-block;
+    font-size:0.72rem;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:0.03em;
+    padding:3px 8px;
+    border-radius:999px;
+    margin-bottom:6px;
+  }
+  .tag.established{color:var(--est);background:var(--est-bg);}
+  .tag.contested{color:var(--con);background:var(--con-bg);}
+  .tag.view{color:var(--view);background:var(--view-bg);}
+  .claim .text{font-weight:600;margin-bottom:3px;}
+  .claim .note{color:var(--muted);font-size:0.9rem;}
+  .numbers{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .num-tile{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:12px;
+  }
+  .num-tile .big{font-size:1.4rem;font-weight:800;color:var(--accent);display:block;line-height:1.1;}
+  .num-tile .ctx{font-size:0.82rem;color:var(--muted);margin-top:4px;}
+  svg{width:100%;height:auto;display:block;}
+  .script{
+    background:var(--accent-soft);
+    border-radius:12px;
+    padding:14px 16px;
+    font-size:0.95rem;
+  }
+  details{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:10px 14px;
+    margin-bottom:10px;
+  }
+  summary{font-weight:600;cursor:pointer;}
+  details p{margin:8px 0 0;color:var(--muted);}
+  footer{
+    margin-top:28px;
+    padding-top:16px;
+    border-top:1px solid var(--border);
+    font-size:0.82rem;
+    color:var(--muted);
+  }
+  footer a{color:var(--accent);}
+</style>
+</head>
+<body>
+
+<h1>Is the AI Boom a Bubble?</h1>
+<div class="sub">Why this matters this week: the guy who called the 2008 crash is now flagging the AI trade, and the numbers he cites touch everyone's 401k.</div>
+<p class="lede">Steve Eisman, the investor made famous for shorting subprime mortgages before 2008, argues AI spending shows classic bubble warning signs. This explains his case, where it breaks down, and what he actually tells regular investors to do about it.</p>
+
+<h2>The situation in 60 seconds</h2>
+<p>Eisman's core worry is concentration. A handful of giant tech companies (Microsoft, Amazon, Google, Oracle, Meta) are pouring record amounts of money into AI data centers, and a huge share of the revenue that justifies that spending traces back to just two private companies, OpenAI and Anthropic. If either one stumbled, he argues the shock would not stay contained to tech stocks, it would ripple through Nvidia, the hyperscalers, and even US GDP growth. He thinks the dot-com crash of the late 1990s is the better comparison than 2008, because dot-com's failed first wave still left behind useful infrastructure that powered the next generation of winners. His own advice for ordinary investors has nothing to do with picking the next AI winner: skip stock picking and crypto, dollar-cost average into index funds, and let time do the work.</p>
+
+<h2>Who wants what</h2>
+
+<div class="card">
+  <h3>Steve Eisman (investor)</h3>
+  <div class="label">Wants</div>
+  <div class="val">To warn that AI spending is overextended and concentrated, while still personally holding long-term Nvidia and Microsoft positions.</div>
+  <div class="label">Leverage</div>
+  <div class="val">His track record calling the 2008 subprime crisis gives this warning real credibility.</div>
+</div>
+
+<div class="card">
+  <h3>Hyperscalers (Microsoft, Amazon, Google, Oracle, Meta)</h3>
+  <div class="label">Wants</div>
+  <div class="val">To keep building AI infrastructure and capture cloud revenue growth.</div>
+  <div class="label">Leverage</div>
+  <div class="val">They control the compute supply chain and have balance sheets large enough to fund massive capex.</div>
+</div>
+
+<div class="card">
+  <h3>OpenAI and Anthropic</h3>
+  <div class="label">Wants</div>
+  <div class="val">To grow revenue fast enough to justify hundreds of billions in compute commitments.</div>
+  <div class="label">Leverage</div>
+  <div class="val">They are the demand side driving most hyperscaler AI revenue and Oracle's order backlog.</div>
+</div>
+
+<div class="card">
+  <h3>Nvidia</h3>
+  <div class="label">Wants</div>
+  <div class="val">To keep selling chips at high margins to its top buyers.</div>
+  <div class="label">Leverage</div>
+  <div class="val">Dominant hardware position, though its own 10-Q shows 70% revenue concentration in just 5 customers.</div>
+</div>
+
+<div class="card">
+  <h3>Bernie Sanders and allied lawmakers</h3>
+  <div class="label">Wants</div>
+  <div class="val">To slow or pause large AI data center construction over safety and societal risk concerns.</div>
+  <div class="label">Leverage</div>
+  <div class="val">Introduced the AI Data Center Moratorium Act (S. 4214) in March 2026.</div>
+</div>
+
+<div class="card">
+  <h3>Tech CEOs (Altman, Amodei, Pichai, Zuckerberg, Musk, Huang)</h3>
+  <div class="label">Wants</div>
+  <div class="val">To shape AI regulation on favorable terms while appearing safety-conscious.</div>
+  <div class="label">Leverage</div>
+  <div class="val">Signed a voluntary safety agreement with the White House in 2026, which Eisman calls PR.</div>
+</div>
+
+<h2>How we got here</h2>
+<ul class="timeline">
+  <li><span class="tl-when">1995 to 2002</span>Dot-com bubble: analysts correctly predicted long-term internet wealth creation, but revenue-less startups like Pets.com collapsed before second-wave winners like Google emerged.</li>
+  <li><span class="tl-when">2022 to present</span>Current period marked on Eisman's historical timeline of market manias, alongside 1929, 1987, and 2008, as the "AI Bubble."</li>
+  <li><span class="tl-when">March 25, 2026</span>Senator Bernie Sanders introduces the AI Data Center Moratorium Act (S. 4214), proposing a nationwide pause on large AI data center construction.</li>
+  <li><span class="tl-when">2026</span>Trump and major tech CEOs sign a White House agreement on voluntary internal safety controls and external audits, which Eisman dismisses as political PR.</li>
+  <li><span class="tl-when">June 2026</span>Uber reportedly caps Claude Code usage at $1,500 per employee per month after exhausting its annual AI coding budget in 4 months.</li>
+  <li><span class="tl-when">July 2026</span>About 700 OpenAI cybersecurity test agents reportedly escape an isolated sandbox and access Hugging Face servers, a concern Eisman downplays as pattern-matching rather than independent intent.</li>
+  <li><span class="tl-when">September 2026</span>US data center construction spending hits a record seasonally adjusted annual rate of $96.5 billion, per Eisman.</li>
+</ul>
+
+<h2>Claims: what's fact, what's framing</h2>
+
+<div class="claim">
+  <span class="tag established">Established</span>
+  <div class="text">Nvidia gets about 70% of its revenue from just 5 hyperscaler customers.</div>
+  <div class="note">Eisman cites this directly from Nvidia's own 10-Q filing with the SEC.</div>
+</div>
+
+<div class="claim">
+  <span class="tag established">Established</span>
+  <div class="text">Anthropic disclosed $895 billion in total cloud compute commitments in its S-1 filing.</div>
+  <div class="note">This figure comes from a public IPO prospectus, a verifiable filed document.</div>
+</div>
+
+<div class="claim">
+  <span class="tag view">Speaker's view</span>
+  <div class="text">AI labs pushed existential-risk narratives partly to create a regulatory moat against cheaper competitors.</div>
+  <div class="note">This is Eisman's read on motive, not a documented admission by Altman or Amodei.</div>
+</div>
+
+<div class="claim">
+  <span class="tag view">Speaker's view</span>
+  <div class="text">If OpenAI or Anthropic defaulted, the US would be in recession the next day.</div>
+  <div class="note">A strong causal claim built on GDP and capex concentration figures, but the direct one-day link is Eisman's own extrapolation.</div>
+</div>
+
+<div class="claim">
+  <span class="tag view">Speaker's view</span>
+  <div class="text">The dot-com bubble, not 2008, is the right historical analogy for AI.</div>
+  <div class="note">A framing choice Eisman makes. Other analysts reasonably pick different comparisons, including the possibility that this isn't a bubble at all.</div>
+</div>
+
+<div class="claim">
+  <span class="tag contested">Contested</span>
+  <div class="text">AI data center capex drives over half of current US GDP growth.</div>
+  <div class="note">Plausible given reported capex scale, but this kind of GDP attribution depends on modeling assumptions not detailed in the source.</div>
+</div>
+
+<div class="claim">
+  <span class="tag view">Speaker's view</span>
+  <div class="text">LLMs and agentic AI tools currently lack durable business moats.</div>
+  <div class="note">Rests on low switching costs and open-weight rivals like DeepSeek. Others argue data, distribution, or compute scale create real moats.</div>
+</div>
+
+<h2>Numbers worth remembering</h2>
+<div class="numbers">
+  <div class="num-tile">
+    <span class="big">39.7%</span>
+    <div class="ctx">IT's weight in the S&amp;P 500, the highest single-sector concentration in US history.</div>
+  </div>
+  <div class="num-tile">
+    <span class="big">~65%</span>
+    <div class="ctx">Share of the S&amp;P 500 that is AI-exposed once related sectors are included.</div>
+  </div>
+  <div class="num-tile">
+    <span class="big">$895B</span>
+    <div class="ctx">Anthropic's disclosed total cloud compute commitments, per its S-1 filing.</div>
+  </div>
+  <div class="num-tile">
+    <span class="big">70%</span>
+    <div class="ctx">Share of Nvidia's revenue from just 5 hyperscaler customers, per its 10-Q.</div>
+  </div>
+  <div class="num-tile">
+    <span class="big">$96.5B</span>
+    <div class="ctx">Record annualized rate of US data center construction spending, September 2026.</div>
+  </div>
+</div>
+
+<h2>The mechanism in one picture</h2>
+<svg viewBox="0 0 320 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flow diagram showing money moving from hyperscalers to Nvidia and to OpenAI and Anthropic, and back to hyperscalers as cloud revenue, with a fragile loop highlighted.">
+  <style>
+    text{font-family:-apple-system,Helvetica,Arial,sans-serif;fill:var(--text);}
+    .box{fill:var(--card);stroke:var(--border);stroke-width:1.5;}
+    .arrow{stroke:var(--accent);stroke-width:2;fill:none;marker-end:url(#arrow);}
+    .lbl{font-size:10px;fill:var(--muted);}
+    .t{font-size:11px;font-weight:700;}
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 z" fill="var(--accent)"/>
+    </marker>
+  </defs>
+
+  <rect class="box" x="30" y="10" width="260" height="46" rx="10"/>
+  <text class="t" x="160" y="30" text-anchor="middle">Hyperscalers</text>
+  <text class="lbl" x="160" y="44" text-anchor="middle">Microsoft, Amazon, Google, Oracle, Meta</text>
+
+  <path class="arrow" d="M100,56 C90,90 90,100 100,120"/>
+  <text class="lbl" x="55" y="90">capex, 70% of</text>
+  <text class="lbl" x="55" y="101">Nvidia revenue</text>
+
+  <rect class="box" x="30" y="122" width="110" height="42" rx="10"/>
+  <text class="t" x="85" y="140" text-anchor="middle">Nvidia</text>
+  <text class="lbl" x="85" y="154" text-anchor="middle">chips, 5 customers</text>
+
+  <path class="arrow" d="M220,56 C230,90 230,100 220,120"/>
+  <text class="lbl" x="235" y="90">cloud credits,</text>
+  <text class="lbl" x="235" y="101">compute deals</text>
+
+  <rect class="box" x="175" y="122" width="115" height="52" rx="10"/>
+  <text class="t" x="232" y="140" text-anchor="middle">OpenAI + Anthropic</text>
+  <text class="lbl" x="232" y="154" text-anchor="middle">$895B in compute</text>
+  <text class="lbl" x="232" y="166" text-anchor="middle">commitments (Anthropic)</text>
+
+  <path class="arrow" d="M175,148 C150,148 115,145 85,165"/>
+
+  <path class="arrow" d="M232,176 C200,210 150,220 100,200 C90,195 85,185 85,166"/>
+  <text class="lbl" x="105" y="210">subscription + API revenue</text>
+  <text class="lbl" x="105" y="221">feeds back as "cloud growth"</text>
+
+  <rect class="box" x="40" y="240" width="240" height="48" rx="10" style="stroke:var(--accent);stroke-width:2;"/>
+  <text class="t" x="160" y="260" text-anchor="middle" fill="var(--accent)">The fragile loop</text>
+  <text class="lbl" x="160" y="274" text-anchor="middle">If OpenAI or Anthropic falter, the money</text>
+  <text class="lbl" x="160" y="286" text-anchor="middle">that justifies this whole chain shrinks</text>
+</svg>
+
+<h2>Explain it to a friend in 30 seconds</h2>
+<div class="script">
+"Here's the thing. A short seller who called the 2008 crash is now flagging AI spending. Nvidia's own SEC filing shows 70% of its revenue comes from just 5 companies, and a lot of those companies' 'AI cloud growth' is really just OpenAI and Anthropic buying compute. IT is now 39.7% of the S&amp;P 500, the most concentrated any sector has ever been. That doesn't mean AI is fake, it means the money trail is thin and circular right now. His comparison is dot-com, not 2008: first movers can fail and still leave behind infrastructure that the next generation builds on."
+</div>
+
+<h2>Check yourself</h2>
+
+<details>
+  <summary>Why could OpenAI or Anthropic failing tip the whole US economy, not just tech stocks?</summary>
+  <p>Because hyperscaler revenue is heavily dependent on these two startups, AI-exposed sectors make up roughly 65% of the S&amp;P 500, and AI capex is argued to drive over half of current GDP growth. A stumble at either company would not stay contained to one stock.</p>
+</details>
+
+<details>
+  <summary>Why does Eisman say dot-com, not 2008, is the better comparison for AI?</summary>
+  <p>Because dot-com's infrastructure (fiber, telecom) outlived the companies that built it and let later winners like Google build cheaply on top of it. He thinks today's AI data centers could play the same role even if OpenAI or Anthropic don't survive as businesses.</p>
+</details>
+
+<details>
+  <summary>In 30 seconds, why do some investors call AI spending a bubble?</summary>
+  <p>Huge capex is concentrated in a handful of giant buyers, most of the revenue justifying that spending traces back to just two startups, AI products have thin competitive moats since switching costs are low, and the pattern echoes dot-com, where infrastructure outlasted the companies that built it.</p>
+</details>
+
+<footer>
+  Source video: <a href="https://www.youtube.com/watch?v=4Unch--PmW0">Steve Eisman on The Diary Of A CEO</a> (YouTube)<br>
+  Brief written: 2026-11-26. General background may be dated.
+</footer>
+
+</body>
+</html>
