@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poland's $300M Palantir Deal</title>
+<style>
+:root{
+  --bg:#f7f5f0;
+  --card:#ffffff;
+  --text:#1b1b1b;
+  --muted:#5c5c5c;
+  --accent:#8a3b2e;
+  --accent-soft:#f2e3de;
+  --border:#e2ddd3;
+  --est:#2e6b3f;
+  --est-bg:#e4efe6;
+  --con:#9a6b00;
+  --con-bg:#f5ecd6;
+  --view:#6b3b8a;
+  --view-bg:#ede4f2;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#15130f;
+    --card:#201d18;
+    --text:#ece7dd;
+    --muted:#a8a097;
+    --accent:#e08a6f;
+    --accent-soft:#2c2018;
+    --border:#332e26;
+    --est:#7fc993;
+    --est-bg:#1d2a1f;
+    --con:#e0b64f;
+    --con-bg:#2e2611;
+    --view:#c9a3e0;
+    --view-bg:#271e2d;
+  }
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.55;
+}
+main{
+  max-width:720px;
+  margin:0 auto;
+  padding:16px;
+}
+h1{font-size:1.5rem;margin:0 0 6px;line-height:1.3;}
+h2{font-size:1.05rem;margin:28px 0 10px;color:var(--accent);}
+.subtitle{color:var(--muted);font-size:0.95rem;margin-bottom:24px;}
+p{margin:0 0 12px;}
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:14px 16px;
+  margin-bottom:12px;
+}
+.card h3{margin:0 0 6px;font-size:1rem;}
+.card .label{font-size:0.8rem;color:var(--muted);}
+.timeline{list-style:none;margin:0;padding:0;border-left:2px solid var(--border);}
+.timeline li{position:relative;padding:0 0 18px 20px;}
+.timeline li::before{
+  content:"";
+  position:absolute;
+  left:-6px;top:4px;
+  width:10px;height:10px;
+  border-radius:50%;
+  background:var(--accent);
+}
+.timeline .when{font-weight:600;font-size:0.88rem;color:var(--accent);display:block;}
+.claim{
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:12px 14px;
+  margin-bottom:10px;
+  background:var(--card);
+}
+.tag{
+  display:inline-block;
+  font-size:0.75rem;
+  font-weight:600;
+  padding:2px 9px;
+  border-radius:20px;
+  margin-bottom:6px;
+}
+.tag.established{background:var(--est-bg);color:var(--est);}
+.tag.contested{background:var(--con-bg);color:var(--con);}
+.tag.view{background:var(--view-bg);color:var(--view);}
+.claim .reason{font-size:0.88rem;color:var(--muted);margin-top:4px;}
+.numbers{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.num-tile{
+  background:var(--accent-soft);
+  border-radius:10px;
+  padding:12px;
+}
+.num-tile .big{font-size:1.3rem;font-weight:700;color:var(--accent);display:block;line-height:1.2;}
+.num-tile .ctx{font-size:0.82rem;color:var(--muted);margin-top:4px;}
+svg{width:100%;height:auto;display:block;margin:10px 0;}
+.script{
+  background:var(--accent-soft);
+  border-left:3px solid var(--accent);
+  border-radius:8px;
+  padding:14px 16px;
+  font-size:0.97rem;
+}
+details{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:10px 14px;
+  margin-bottom:10px;
+}
+summary{font-weight:600;cursor:pointer;}
+details p{margin-top:10px;color:var(--muted);}
+footer{
+  margin-top:32px;
+  padding-top:16px;
+  border-top:1px solid var(--border);
+  font-size:0.82rem;
+  color:var(--muted);
+}
+footer a{color:var(--accent);}
+.leverage{font-size:0.88rem;color:var(--muted);}
+</style>
+</head>
+<body>
+<main>
+
+<h1>Poland just paid $300 million to see the battlefield in one screen</h1>
+<p class="subtitle">Why this matters this week: Poland, sitting next to an active war, chose proven US military software over waiting years for a European-built alternative. The trade-off it accepted is the real story.</p>
+
+<h2>The situation in 60 seconds</h2>
+<p>Poland's defense ministry signed a roughly $300 million, five-year contract with Palantir to run Maven, a system that pulls together drone footage, radar, and satellite feeds into a single screen for military commanders. The US military and NATO command already run Maven, which is part of why Poland's defense minister defended the deal as obvious given the war on Poland's border. Poland says its servers, data, and encryption keys stay under its own military's control, with no remote access for Palantir. At the same time, Europe is racing to build its own versions: Germany's Helsing launched an alternative this month, and France's equivalent isn't expected until mid-2027.</p>
+
+<h2>Who wants what</h2>
+
+<div class="card">
+<h3>Poland's defense ministry</h3>
+<p>Wants immediate, proven battlefield software given its frontline position near the war in Ukraine.</p>
+<p class="leverage">Leverage: a large defense budget and real urgency give it bargaining power, but few ready domestic alternatives push it toward Palantir.</p>
+</div>
+
+<div class="card">
+<h3>Palantir</h3>
+<p>Wants to lock in a long-term NATO-adjacent customer and grow Maven's footprint in Europe.</p>
+<p class="leverage">Leverage: existing US military and NATO adoption makes Maven the default, already-proven choice.</p>
+</div>
+
+<div class="card">
+<h3>Helsing (Germany)</h3>
+<p>Wants to establish itself as Europe's sovereign alternative to US defense software.</p>
+<p class="leverage">Leverage: just launched its product this month with European political support for defense sovereignty.</p>
+</div>
+
+<div class="card">
+<h3>France</h3>
+<p>Wants to build its own system to avoid depending on a US vendor.</p>
+<p class="leverage">Leverage: a strong national defense industry, but its product isn't ready until mid-2027.</p>
+</div>
+
+<h2>How we got here</h2>
+<ul class="timeline">
+  <li><span class="when">Earlier years</span>Maven began as a US military AI and data-fusion program, later expanded with Palantir as a key vendor.</li>
+  <li><span class="when">Ongoing</span>The US military and NATO command structures operate on Maven, making it the dominant battlefield fusion system.</li>
+  <li><span class="when">November 2026</span>Helsing launches its own European alternative to Maven-style systems.</li>
+  <li><span class="when">Nov 27, 2026</span>Poland signs a roughly $300 million, five-year deal with Palantir for Maven, codenamed "Saturn" for the Polish military.</li>
+  <li><span class="when">Mid-2027 (expected)</span>France's domestically built alternative is due to launch.</li>
+</ul>
+
+<h2>Claims, sorted by how solid they are</h2>
+
+<div class="claim">
+<span class="tag established">Established</span>
+<p>Poland signed a roughly $300 million, five-year contract with Palantir for Maven.</p>
+<p class="reason">Reason: reported as the core, specific fact of the deal.</p>
+</div>
+
+<div class="claim">
+<span class="tag established">Established</span>
+<p>Maven fuses drone, radar, and satellite data into a single operational screen.</p>
+<p class="reason">Reason: this is the system's basic, undisputed function.</p>
+</div>
+
+<div class="claim">
+<span class="tag established">Established</span>
+<p>The US military and NATO command already run Maven.</p>
+<p class="reason">Reason: existing, verifiable adoption, not an opinion.</p>
+</div>
+
+<div class="claim">
+<span class="tag view">Speaker's view</span>
+<p>"It would be stupid and wrong not to use Maven."</p>
+<p class="reason">Reason: a direct quote attributed to Poland's defense minister, defending the deal. It is a stated opinion, not an independent fact.</p>
+</div>
+
+<div class="claim">
+<span class="tag contested">Contested</span>
+<p>Poland's servers, encryption keys, and data stay entirely under its own military's control, with no remote access for Palantir.</p>
+<p class="reason">Reason: this is Poland's own assurance. Actual technical and contractual control over a foreign vendor's software is hard to verify from outside, and some experts are calling for independent audits.</p>
+</div>
+
+<div class="claim">
+<span class="tag view">Speaker's view</span>
+<p>Once an army runs on one system, switching later becomes expensive.</p>
+<p class="reason">Reason: this is the source video's closing analysis and framing, not a quoted source or cited data.</p>
+</div>
+
+<div class="claim">
+<span class="tag established">Established</span>
+<p>Helsing launched a European alternative to Maven-style systems this month, and France's equivalent is due mid-2027.</p>
+<p class="reason">Reason: stated as recent, concrete events with specific timelines.</p>
+</div>
+
+<h2>Numbers worth remembering</h2>
+<div class="numbers">
+  <div class="num-tile"><span class="big">~$300M</span><span class="ctx">Reported value of Poland's Palantir contract, over 5 years</span></div>
+  <div class="num-tile"><span class="big">5 years</span><span class="ctx">Length of the Poland-Palantir Maven agreement</span></div>
+  <div class="num-tile"><span class="big">Nov 2026</span><span class="ctx">Month Helsing launched its own European alternative</span></div>
+  <div class="num-tile"><span class="big">Mid-2027</span><span class="ctx">Expected launch of France's domestic alternative</span></div>
+</div>
+
+<h2>How the core mechanism works</h2>
+<svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram: drones, radar, and satellites feed into Maven, which produces one screen for a commander's decision">
+  <style>
+    text{font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:11px;fill:#1b1b1b;}
+    @media (prefers-color-scheme: dark){text{fill:#ece7dd;}}
+  </style>
+  <rect x="10" y="10" width="90" height="28" rx="6" fill="var(--accent-soft)" stroke="var(--border)"/>
+  <text x="55" y="28" text-anchor="middle">Drones</text>
+  <rect x="10" y="48" width="90" height="28" rx="6" fill="var(--accent-soft)" stroke="var(--border)"/>
+  <text x="55" y="66" text-anchor="middle">Radar</text>
+  <rect x="10" y="86" width="90" height="28" rx="6" fill="var(--accent-soft)" stroke="var(--border)"/>
+  <text x="55" y="104" text-anchor="middle">Satellites</text>
+
+  <line x1="100" y1="24" x2="150" y2="62" stroke="var(--accent)" stroke-width="2"/>
+  <line x1="100" y1="62" x2="150" y2="62" stroke="var(--accent)" stroke-width="2"/>
+  <line x1="100" y1="100" x2="150" y2="62" stroke="var(--accent)" stroke-width="2"/>
+
+  <rect x="150" y="40" width="100" height="44" rx="8" fill="var(--accent)" />
+  <text x="200" y="58" text-anchor="middle" fill="#ffffff" style="fill:#fff;">Maven</text>
+  <text x="200" y="74" text-anchor="middle" fill="#ffffff" style="fill:#fff;font-size:9px;">(data fusion)</text>
+
+  <line x1="200" y1="84" x2="200" y2="130" stroke="var(--accent)" stroke-width="2"/>
+
+  <rect x="140" y="130" width="120" height="30" rx="6" fill="var(--card)" stroke="var(--border)"/>
+  <text x="200" y="149" text-anchor="middle">One operational screen</text>
+
+  <line x1="200" y1="160" x2="200" y2="186" stroke="var(--accent)" stroke-width="2"/>
+
+  <rect x="120" y="186" width="160" height="28" rx="6" fill="var(--accent-soft)" stroke="var(--border)"/>
+  <text x="200" y="204" text-anchor="middle">Commander's decision</text>
+</svg>
+
+<h2>Explain it to a friend in 30 seconds</h2>
+<p class="script">"Poland just paid Palantir about $300 million over five years to run Maven, software that takes drone footage, radar, and satellite data and puts it all on one screen so commanders can make faster calls. The US military and NATO already use it, and Poland is right next to the war in Ukraine, so their defense minister basically said it would be reckless to wait. The catch is that Europe is building its own versions, Helsing just launched one and France's is coming by mid-2027, but they're not ready yet. So Poland bought the best tool available today, and accepted that the longer its military runs on Palantir's system, the harder and pricier it gets to switch away from it later."</p>
+
+<h2>Check yourself</h2>
+
+<details>
+<summary>Why did Poland pick Palantir's Maven now instead of waiting for a European-built alternative?</summary>
+<p>It borders an active war and needed working battlefield software immediately rather than waiting years for Helsing or France's system.</p>
+</details>
+
+<details>
+<summary>Who benefits and who is exposed if Poland's military becomes dependent on one vendor's system?</summary>
+<p>Poland gains proven capability fast; Palantir gains a long-term customer and leverage, and Poland risks costly lock-in if it later wants to switch.</p>
+</details>
+
+<details>
+<summary>Explain in 30 seconds why this $300 million deal matters for how wars get fought.</summary>
+<p>A strong answer covers: Maven fuses drones, radar, and satellites into one screen for faster decisions; Poland chose proven US tech over waiting for a European option; and once a military's operations run on one system, switching later is expensive, so today's deal shapes years of dependence.</p>
+</details>
+
+<footer>
+Source video: <a href="https://www.instagram.com/reel/DgXY8WZBKuq/" target="_blank" rel="noopener">Instagram reel by Atlas Berry (@atlasberry008)</a><br>
+Brief written: 2026-11-30<br>
+General background may be dated.
+</footer>
+
+</main>
+</body>
+</html>
