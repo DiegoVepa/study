@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pacing the Frontier, Part 2</title>
+<style>
+  :root{
+    --bg:#faf8f5;
+    --card:#ffffff;
+    --text:#1c1c1c;
+    --muted:#5a564f;
+    --accent:#a8441f;
+    --accent-bg:#f2e2d8;
+    --border:#e4ddd2;
+    --established:#2f6b3a;
+    --established-bg:#e4f1e5;
+    --contested:#8a6d00;
+    --contested-bg:#f6eecb;
+    --view:#8a3a1f;
+    --view-bg:#f5e2d6;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#17150f;
+      --card:#231f18;
+      --text:#eee9df;
+      --muted:#b3ab9c;
+      --accent:#e08a5a;
+      --accent-bg:#352418;
+      --border:#3a352a;
+      --established:#7bc98a;
+      --established-bg:#1f2f21;
+      --contested:#e0c667;
+      --contested-bg:#332b14;
+      --view:#e59571;
+      --view-bg:#3a2619;
+    }
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.55;
+  }
+  main{
+    max-width:720px;
+    margin:0 auto;
+    padding:16px;
+  }
+  h1{
+    font-size:1.5rem;
+    line-height:1.3;
+    margin:0 0 6px;
+  }
+  h2{
+    font-size:1.05rem;
+    margin:32px 0 12px;
+    color:var(--accent);
+    border-bottom:1px solid var(--border);
+    padding-bottom:6px;
+  }
+  .tagline{
+    color:var(--muted);
+    font-size:0.95rem;
+    margin:0 0 20px;
+  }
+  p{margin:0 0 12px;}
+  .card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:14px;
+    margin-bottom:12px;
+  }
+  .card h3{
+    margin:0 0 8px;
+    font-size:1rem;
+  }
+  .card .label{
+    font-size:0.78rem;
+    text-transform:uppercase;
+    letter-spacing:0.03em;
+    color:var(--muted);
+    margin-top:8px;
+  }
+  .timeline{
+    position:relative;
+    padding-left:20px;
+    border-left:2px solid var(--border);
+  }
+  .timeline .event{
+    position:relative;
+    margin-bottom:18px;
+  }
+  .timeline .event::before{
+    content:"";
+    position:absolute;
+    left:-26px;
+    top:4px;
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:var(--accent);
+  }
+  .timeline .when{
+    font-size:0.8rem;
+    color:var(--muted);
+    font-weight:600;
+  }
+  .claim{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:14px;
+    margin-bottom:12px;
+  }
+  .tag{
+    display:inline-block;
+    font-size:0.72rem;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:0.03em;
+    padding:3px 9px;
+    border-radius:20px;
+    margin-bottom:8px;
+  }
+  .tag.established{color:var(--established);background:var(--established-bg);}
+  .tag.contested{color:var(--contested);background:var(--contested-bg);}
+  .tag.view{color:var(--view);background:var(--view-bg);}
+  .claim .reason{
+    font-size:0.88rem;
+    color:var(--muted);
+    margin-top:6px;
+  }
+  .tiles{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+  }
+  .tile{
+    background:var(--accent-bg);
+    border-radius:10px;
+    padding:14px;
+    text-align:center;
+  }
+  .tile .big{
+    font-size:1.8rem;
+    font-weight:700;
+    color:var(--accent);
+    line-height:1.1;
+  }
+  .tile .ctx{
+    font-size:0.8rem;
+    color:var(--muted);
+    margin-top:4px;
+  }
+  svg{
+    width:100%;
+    height:auto;
+    display:block;
+  }
+  .svg-wrap{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:12px;
+  }
+  .script{
+    background:var(--accent-bg);
+    border-left:4px solid var(--accent);
+    border-radius:6px;
+    padding:14px;
+    font-size:0.95rem;
+  }
+  details{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:12px 14px;
+    margin-bottom:10px;
+  }
+  summary{
+    font-weight:600;
+    cursor:pointer;
+  }
+  details p{
+    margin-top:10px;
+    color:var(--muted);
+  }
+  footer{
+    margin-top:32px;
+    padding-top:16px;
+    border-top:1px solid var(--border);
+    font-size:0.82rem;
+    color:var(--muted);
+  }
+  footer a{
+    color:var(--accent);
+  }
+  .note{
+    font-size:0.82rem;
+    color:var(--muted);
+    font-style:italic;
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <h1>Dario Amodei wants a speed limit on AI that improves itself</h1>
+  <p class="tagline">Why this matters this week: the CEO of a frontier AI lab is asking governments to cap the exact capability his own company is racing toward.</p>
+
+  <h2>The situation in 60 seconds</h2>
+  <p>
+    Anthropic CEO Dario Amodei previously argued, in an essay called "We Must Pace the Frontier,"
+    that AI capabilities are advancing faster than safety research can keep up. On November 30, 2026,
+    he published a follow-up essay turning that argument into policy. It lays out five principles for
+    AI legislation. One of them is a "speed limit" on recursive self-improvement, meaning AI systems
+    used to improve their own design or training. The stated goal is to keep humans in control as this
+    process gets faster, not to stop AI development outright.
+  </p>
+
+  <h2>Who wants what</h2>
+
+  <div class="card">
+    <h3>Dario Amodei / Anthropic</h3>
+    <p><strong>Wants:</strong> Legislation that paces frontier AI, especially recursive self-improvement, so safety and oversight don't fall behind.</p>
+    <p><strong>Leverage:</strong> Runs one of the leading frontier AI labs, which gives his proposals visibility and credibility with policymakers.</p>
+  </div>
+
+  <div class="card">
+    <h3>Other frontier AI labs</h3>
+    <p><strong>Wants:</strong> Varies, but many labs prioritize rapid capability gains and may resist binding speed limits that affect competitiveness.</p>
+    <p><strong>Leverage:</strong> Compute, talent, and market position, plus the ability to lobby against or shape proposed rules.</p>
+  </div>
+
+  <div class="card">
+    <h3>Legislators and regulators</h3>
+    <p><strong>Wants:</strong> Workable rules that manage AI risk without killing domestic AI competitiveness.</p>
+    <p><strong>Leverage:</strong> Power to write binding law, unlike voluntary industry commitments.</p>
+  </div>
+
+  <div class="card">
+    <h3>AI safety researchers and advocates</h3>
+    <p><strong>Wants:</strong> Enforceable limits on the riskiest capability jumps, like self-improving systems.</p>
+    <p><strong>Leverage:</strong> Technical expertise that informs what regulation should actually target.</p>
+  </div>
+
+  <h2>How we got here</h2>
+  <div class="timeline">
+    <div class="event">
+      <div class="when">Earlier (before Nov 2026)</div>
+      <p>Amodei publishes "We Must Pace the Frontier," arguing AI progress should slow so safety work can keep up.</p>
+    </div>
+    <div class="event">
+      <div class="when">November 30, 2026</div>
+      <p>Amodei posts on X announcing a second essay with five principles for AI legislation, including a recursive self-improvement speed limit.</p>
+    </div>
+  </div>
+
+  <h2>Claims, labeled</h2>
+
+  <div class="claim">
+    <span class="tag view">Speaker's view</span>
+    <p>AI capability progress is currently outpacing safety research.</p>
+    <p class="reason">This is Amodei's stated premise from his first essay, not an independently verified fact.</p>
+  </div>
+
+  <div class="claim">
+    <span class="tag view">Speaker's view</span>
+    <p>A speed limit on recursive self-improvement is needed to keep humans in control.</p>
+    <p class="reason">This is the specific policy principle Amodei is proposing, not an established regulatory standard.</p>
+  </div>
+
+  <div class="claim">
+    <span class="tag established">Established</span>
+    <p>Amodei has a track record of publicly advocating for AI safety measures.</p>
+    <p class="reason">Publicly known as part of Anthropic's stated mission and Amodei's prior public writing.</p>
+  </div>
+
+  <div class="claim">
+    <span class="tag contested">Contested</span>
+    <p>The AI industry broadly agrees on how fast self-improving systems should be allowed to progress.</p>
+    <p class="reason">Labs and governments disagree on regulation intensity, especially given competitive and geopolitical pressure to move fast.</p>
+  </div>
+
+  <h2>Numbers worth remembering</h2>
+  <div class="tiles">
+    <div class="tile">
+      <div class="big">5</div>
+      <div class="ctx">principles proposed for AI legislation in the new essay</div>
+    </div>
+    <div class="tile">
+      <div class="big">2</div>
+      <div class="ctx">part essay series: the pacing argument, then the policy follow-up</div>
+    </div>
+  </div>
+
+  <h2>The core mechanism</h2>
+  <div class="svg-wrap">
+    <svg viewBox="0 0 320 260" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arrow" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+          <path d="M0,0 L8,4 L0,8 z" fill="currentColor"/>
+        </marker>
+      </defs>
+      <style>
+        text{font-family:-apple-system,sans-serif;font-size:11px;fill:var(--text);}
+        .lbl{font-size:10px;fill:var(--muted);}
+        .box{fill:var(--accent-bg);stroke:var(--accent);stroke-width:1.5;}
+        .line{stroke:var(--accent);stroke-width:2;fill:none;marker-end:url(#arrow);color:var(--accent);}
+      </style>
+
+      <rect class="box" x="20" y="10" width="280" height="40" rx="8"/>
+      <text x="160" y="28" text-anchor="middle" font-weight="600">AI capability growth</text>
+      <text x="160" y="42" text-anchor="middle" class="lbl">without limits, rises fast</text>
+
+      <path class="line" d="M160,52 L160,78"/>
+
+      <rect class="box" x="20" y="80" width="280" height="40" rx="8"/>
+      <text x="160" y="98" text-anchor="middle" font-weight="600">Recursive self-improvement</text>
+      <text x="160" y="112" text-anchor="middle" class="lbl">AI improves its own design, accelerating gains</text>
+
+      <path class="line" d="M160,122 L160,148"/>
+
+      <rect class="box" x="20" y="150" width="280" height="40" rx="8"/>
+      <text x="160" y="168" text-anchor="middle" font-weight="600">Safety and human oversight</text>
+      <text x="160" y="182" text-anchor="middle" class="lbl">needs time to monitor and correct</text>
+
+      <path class="line" d="M160,190 L160,216"/>
+
+      <rect class="box" x="20" y="218" width="280" height="38" rx="8"/>
+      <text x="160" y="236" text-anchor="middle" font-weight="600">Proposed speed limit</text>
+      <text x="160" y="249" text-anchor="middle" class="lbl">caps self-improvement pace to keep humans in control</text>
+    </svg>
+  </div>
+
+  <h2>Explain it to a friend in 30 seconds</h2>
+  <div class="script">
+    "Dario Amodei, who runs Anthropic, wrote a follow-up essay saying AI legislation should include a speed limit, specifically on AI systems that improve themselves. The idea isn't to ban AI or stop progress. It's that if AI gets really good at making itself better, that could happen faster than humans can check and correct it. So he wants a cap on that one mechanism, so people stay in control, while everything else keeps moving."
+  </div>
+
+  <h2>Check yourself</h2>
+
+  <details>
+    <summary>Why does Amodei think AI progress needs to be deliberately slowed down?</summary>
+    <p>Because safety research and oversight are not keeping pace with how fast AI capabilities are advancing.</p>
+  </details>
+
+  <details>
+    <summary>What specific risk does the recursive self-improvement speed limit target?</summary>
+    <p>AI systems getting better at improving themselves faster than humans can monitor or control that process.</p>
+  </details>
+
+  <details>
+    <summary>Explain in 30 seconds why Amodei wants a speed limit, not a ban.</summary>
+    <p>A strong answer covers: he wants AI to keep advancing, but slow enough that safety work and human oversight don't fall behind, especially on AI improving itself.</p>
+  </details>
+
+  <footer>
+    <p>Source: <a href="https://x.com/DarioAmodei/status/2127395811915145423" target="_blank" rel="noopener">post by Dario Amodei on X</a></p>
+    <p>Brief written: 2026-11-30</p>
+    <p class="note">General background may be dated.</p>
+  </footer>
+
+</main>
+</body>
+</html>
