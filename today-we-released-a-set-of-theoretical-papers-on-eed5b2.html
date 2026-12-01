@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anthropic's Lattice Cryptography Papers, Explained</title>
+<style>
+  :root{
+    --bg:#f7f6f3;
+    --card:#ffffff;
+    --text:#1b1d1f;
+    --muted:#5a5f66;
+    --accent:#1d6f6a;
+    --accent-weak:#e4f1ef;
+    --border:#e3e1dc;
+    --ok:#1d7a3c;
+    --ok-bg:#e7f5ea;
+    --bad:#a3312b;
+    --bad-bg:#fbe9e7;
+    --warn:#9a6a0b;
+    --warn-bg:#faf0dd;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#14161a;
+      --card:#1d2024;
+      --text:#eceae6;
+      --muted:#a3a8ad;
+      --accent:#5fb8b0;
+      --accent-weak:#1f2d2c;
+      --border:#2b2e33;
+      --ok:#7fd99a;
+      --ok-bg:#163822;
+      --bad:#f2958e;
+      --bad-bg:#3b2020;
+      --warn:#e2b45a;
+      --warn-bg:#3a2d12;
+    }
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.55;
+  }
+  main{
+    max-width:720px;
+    margin:0 auto;
+    padding:20px 16px 48px;
+  }
+  h1{
+    font-size:1.5rem;
+    margin:0 0 6px;
+    line-height:1.25;
+  }
+  .tagline{
+    color:var(--accent);
+    font-weight:600;
+    margin:0 0 28px;
+    font-size:0.98rem;
+  }
+  h2{
+    font-size:1.05rem;
+    margin:36px 0 12px;
+    padding-bottom:6px;
+    border-bottom:2px solid var(--accent);
+    display:inline-block;
+  }
+  p{margin:0 0 14px;}
+  .muted{color:var(--muted);}
+  .card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:14px 16px;
+    margin-bottom:12px;
+  }
+  .card h3{margin:0 0 6px;font-size:1rem;}
+  .card .label{font-size:0.78rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.03em;}
+  .timeline{
+    border-left:2px solid var(--border);
+    margin-left:6px;
+    padding-left:18px;
+  }
+  .timeline .item{position:relative;margin-bottom:20px;}
+  .timeline .item::before{
+    content:"";
+    position:absolute;
+    left:-24px;
+    top:5px;
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:var(--accent);
+  }
+  .timeline .when{font-weight:600;font-size:0.85rem;color:var(--accent);display:block;margin-bottom:2px;}
+  .tag{
+    display:inline-block;
+    font-size:0.72rem;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:.03em;
+    padding:3px 9px;
+    border-radius:999px;
+    margin-bottom:8px;
+  }
+  .tag.ok{background:var(--ok-bg);color:var(--ok);}
+  .tag.bad{background:var(--bad-bg);color:var(--bad);}
+  .tag.warn{background:var(--warn-bg);color:var(--warn);}
+  .claim p{margin:0;}
+  .claim .reason{font-size:0.9rem;color:var(--muted);margin-top:6px;}
+  .numbers{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+  }
+  .num-tile{
+    background:var(--accent-weak);
+    border-radius:12px;
+    padding:14px;
+    text-align:center;
+  }
+  .num-tile .big{
+    font-size:1.8rem;
+    font-weight:700;
+    color:var(--accent);
+    display:block;
+  }
+  .num-tile .ctx{
+    font-size:0.82rem;
+    color:var(--muted);
+    margin-top:4px;
+    display:block;
+  }
+  svg{width:100%;height:auto;display:block;margin:8px 0 4px;}
+  .script{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-left:4px solid var(--accent);
+    border-radius:8px;
+    padding:14px 16px;
+    font-size:0.96rem;
+  }
+  details{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:12px 14px;
+    margin-bottom:10px;
+  }
+  summary{
+    font-weight:600;
+    cursor:pointer;
+  }
+  details p{margin:10px 0 0;color:var(--muted);}
+  footer{
+    margin-top:40px;
+    padding-top:16px;
+    border-top:1px solid var(--border);
+    font-size:0.82rem;
+    color:var(--muted);
+  }
+  footer a{color:var(--accent);}
+</style>
+</head>
+<body>
+<main>
+
+  <h1>Why Anthropic Just Published Cryptography Papers</h1>
+  <p class="tagline">An AI company is helping build the encryption meant to survive quantum computers, and found a crack in today's leading standard while doing it.</p>
+
+  <h2>The situation, in 60 seconds</h2>
+  <p>On November 30, 2026, Anthropic released four theoretical papers on lattice cryptography, an encryption approach built on math problems believed to resist attack even from quantum computers. This was not a product launch; Anthropic says the work connects to how it evaluates and safeguards its own AI models.</p>
+  <p>The papers include a new theoretical quantum algorithm, found with help from unreleased Claude models, that attacks the "structured lattice" math behind two encryption standards the US National Institute of Standards and Technology finalized in 2024: ML-KEM and ML-DSA. Anthropic and an outside review group say the attack currently needs "galactic" amounts of computing power, so it is not a real-world threat today. The same research raised confidence in a different flavor of lattice math called unstructured lattices. Experts still recommend moving to post-quantum encryption now, using hybrid schemes that mix old and new methods, so systems are not caught unprepared later.</p>
+
+  <h2>Who wants what</h2>
+  <div class="card">
+    <span class="label">Player</span>
+    <h3>Anthropic</h3>
+    <p><strong>Wants:</strong> Contribute foundational research on quantum-resistant encryption and link it to AI model safety work.</p>
+    <p class="muted"><strong>Leverage:</strong> Research talent and compute to run both theoretical and applied security work, including using its own AI models as research tools.</p>
+  </div>
+  <div class="card">
+    <span class="label">Player</span>
+    <h3>Tech industry broadly (cloud providers, security firms)</h3>
+    <p><strong>Wants:</strong> Migrate critical systems to quantum-resistant encryption before quantum computers mature enough to be dangerous.</p>
+    <p class="muted"><strong>Leverage:</strong> Control over infrastructure standards and how fast new encryption gets rolled out.</p>
+  </div>
+  <div class="card">
+    <span class="label">Player</span>
+    <h3>Nation-states and quantum computing researchers</h3>
+    <p><strong>Wants:</strong> Build quantum computers capable of breaking current encryption, or defend against that threat.</p>
+    <p class="muted"><strong>Leverage:</strong> Funding, research programs, and strategic interest in both offense and defense.</p>
+  </div>
+
+  <h2>How we got here</h2>
+  <div class="timeline">
+    <div class="item">
+      <span class="when">Past decade</span>
+      <p>Quantum computing research accelerates, raising concern that future quantum machines could break widely used encryption like RSA and elliptic curve cryptography.</p>
+    </div>
+    <div class="item">
+      <span class="when">Recent years</span>
+      <p>Standards bodies and tech companies begin researching and adopting post-quantum cryptography, including lattice-based approaches.</p>
+    </div>
+    <div class="item">
+      <span class="when">2024</span>
+      <p>NIST finalizes ML-KEM and ML-DSA as official post-quantum encryption standards, both built on structured lattice math.</p>
+    </div>
+    <div class="item">
+      <span class="when">November 30, 2026</span>
+      <p>Anthropic publishes four papers tying lattice cryptography to its AI model evaluation work. One paper describes a new theoretical quantum algorithm that attacks structured lattices (used in ML-KEM and ML-DSA), while other findings boost confidence in unstructured lattices. A review group confirms the attack needs "galactic" resources today, not a near-term threat.</p>
+    </div>
+  </div>
+
+  <h2>Claims and how solid they are</h2>
+  <div class="card claim">
+    <span class="tag ok">Established</span>
+    <p>Lattice-based math problems are currently believed to resist even quantum computer attacks.</p>
+    <p class="reason">This is the prevailing view in cryptography research, though "resistant" means no known efficient attack exists yet, not a permanent mathematical guarantee.</p>
+  </div>
+  <div class="card claim">
+    <span class="tag ok">Established</span>
+    <p>Quantum computers pose a real future threat to today's standard encryption.</p>
+    <p class="reason">Widely accepted across the security research community as the core reason post-quantum cryptography efforts exist.</p>
+  </div>
+  <div class="card claim">
+    <span class="tag warn">Speaker's view</span>
+    <p>This cryptography work is part of Anthropic's AI model evaluation and safety efforts.</p>
+    <p class="reason">Only Anthropic's own post makes this connection; the full reasoning behind it was cut off in the source text.</p>
+  </div>
+  <div class="card claim">
+    <span class="tag bad">Contested</span>
+    <p>Quantum computers capable of breaking current encryption already exist or are imminent.</p>
+    <p class="reason">Not claimed in the source. Today's quantum computers are not known to be powerful enough, and timelines for when that changes are actively debated.</p>
+  </div>
+
+  <h2>Numbers worth remembering</h2>
+  <div class="numbers">
+    <div class="num-tile">
+      <span class="big">4</span>
+      <span class="ctx">theoretical papers released by Anthropic on November 30, 2026</span>
+    </div>
+    <div class="num-tile">
+      <span class="big">2024</span>
+      <span class="ctx">year NIST finalized the two standards now under new scrutiny</span>
+    </div>
+    <div class="num-tile">
+      <span class="big">2</span>
+      <span class="ctx">post-quantum standards affected: ML-KEM and ML-DSA</span>
+    </div>
+    <div class="num-tile">
+      <span class="big">0</span>
+      <span class="ctx">real-world quantum computers currently able to run this attack; it needs "galactic" resources</span>
+    </div>
+  </div>
+
+  <h2>The core mechanism, visually</h2>
+  <svg viewBox="0 0 320 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram showing harvest now decrypt later threat and how lattice cryptography resists it">
+    <style>
+      .box{fill:var(--card);stroke:var(--border);stroke-width:1.5;rx:8;}
+      .lbl{font-size:10px;fill:var(--text);font-family:-apple-system,sans-serif;}
+      .small{font-size:8.5px;fill:var(--muted);font-family:-apple-system,sans-serif;}
+      .arrow{stroke:var(--muted);stroke-width:1.5;fill:none;marker-end:url(#arrowhead);}
+      .safe{stroke:var(--ok);}
+      .broken{stroke:var(--bad);}
+    </style>
+    <defs>
+      <marker id="arrowhead" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+        <path d="M0,0 L6,3 L0,6 Z" fill="var(--muted)"></path>
+      </marker>
+    </defs>
+
+    <rect x="80" y="8" width="160" height="34" class="box"></rect>
+    <text x="160" y="22" text-anchor="middle" class="lbl">Data encrypted today</text>
+    <text x="160" y="34" text-anchor="middle" class="small">(RSA or lattice methods)</text>
+
+    <path d="M160,42 L160,62" class="arrow"></path>
+    <text x="160" y="56" text-anchor="middle" class="small">attacker stores a copy</text>
+
+    <rect x="60" y="68" width="200" height="34" class="box"></rect>
+    <text x="160" y="82" text-anchor="middle" class="lbl">Years pass, quantum computers improve</text>
+    <text x="160" y="94" text-anchor="middle" class="small">"harvest now, decrypt later"</text>
+
+    <path d="M130,102 L70,128" class="arrow broken"></path>
+    <path d="M190,102 L250,128" class="arrow safe"></path>
+
+    <rect x="10" y="132" width="120" height="40" class="box" style="stroke:var(--bad);"></rect>
+    <text x="70" y="148" text-anchor="middle" class="lbl">RSA / classic encryption</text>
+    <text x="70" y="162" text-anchor="middle" class="small">broken by mature quantum computer</text>
+
+    <rect x="190" y="132" width="120" height="40" class="box" style="stroke:var(--ok);"></rect>
+    <text x="250" y="148" text-anchor="middle" class="lbl">Lattice encryption</text>
+    <text x="250" y="162" text-anchor="middle" class="small">resists known quantum attacks</text>
+
+    <path d="M250,172 L250,192" class="arrow"></path>
+    <rect x="160" y="196" width="180" height="48" class="box"></rect>
+    <text x="250" y="212" text-anchor="middle" class="lbl">Not all lattices are equal</text>
+    <text x="250" y="225" text-anchor="middle" class="small">Structured lattices (ML-KEM, ML-DSA):</text>
+    <text x="250" y="237" text-anchor="middle" class="small">new theoretical attack, needs "galactic" power</text>
+
+    <path d="M70,172 L70,192" class="arrow"></path>
+    <rect x="0" y="196" width="140" height="48" class="box"></rect>
+    <text x="70" y="212" text-anchor="middle" class="lbl">Unstructured lattices</text>
+    <text x="70" y="225" text-anchor="middle" class="small">confidence raised by the</text>
+    <text x="70" y="237" text-anchor="middle" class="small">same new research</text>
+
+    <text x="160" y="268" text-anchor="middle" class="small">Fix either way: migrate to post-quantum, hybrid schemes now</text>
+    <text x="160" y="282" text-anchor="middle" class="small">before quantum computers reach the "mature" box above</text>
+  </svg>
+
+  <h2>Explain it to a friend in 30 seconds</h2>
+  <div class="script">
+    "Quantum computers can solve certain math problems, like factoring huge numbers, way faster than normal computers. Most of today's encryption, like what protects your bank login, relies on those problems being hard. So once quantum computers get strong enough, they could crack that encryption, including data someone secretly copied years earlier. Lattice cryptography uses a different kind of math problem that even quantum computers can't easily solve, which is why it's the leading candidate to replace today's encryption. Anthropic just published research on it, and even found a theoretical weakness in one version of lattice math, though it's nowhere near practical yet."
+  </div>
+
+  <h2>Check yourself</h2>
+  <details>
+    <summary>Why would an AI company like Anthropic care about quantum-resistant encryption at all?</summary>
+    <p>It ties their cryptography research to AI model safety and evaluation, not just general security interest.</p>
+  </details>
+  <details>
+    <summary>What makes lattice-based math problems different from the encryption methods we use today?</summary>
+    <p>They are believed to resist attacks even from quantum computers, unlike most current encryption methods such as RSA.</p>
+  </details>
+  <details>
+    <summary>Explain to a friend in 30 seconds why quantum computers threaten current encryption.</summary>
+    <p>A strong answer covers: quantum computers can solve certain math problems, like factoring large numbers, much faster than normal computers; today's encryption relies on those problems being hard; so quantum computers could eventually crack passwords, bank data, and private messages; lattice cryptography uses a different kind of math problem that even quantum computers can't easily solve, which is why it is being researched as the replacement.</p>
+  </details>
+
+  <footer>
+    <p>Source: <a href="https://x.com/AnthropicAI/status/2127538548119339339" target="_blank" rel="noopener">Anthropic's post on X</a>. Brief written 2026-12-01.</p>
+    <p>General background may be dated: post-quantum cryptography timelines and NIST's process are described based on background knowledge up to Anthropic's announcement and may have moved on since.</p>
+  </footer>
+
+</main>
+</body>
+</html>
