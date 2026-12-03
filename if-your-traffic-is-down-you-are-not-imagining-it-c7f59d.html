@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>If your traffic is down, you are not imagining it</title>
+<style>
+  :root {
+    --bg: #faf8f5;
+    --card: #ffffff;
+    --text: #1d1b18;
+    --muted: #5c574f;
+    --accent: #b5542c;
+    --border: #e4ddd3;
+    --est: #2f6f4e;
+    --est-bg: #e4f1e9;
+    --view: #a35b1f;
+    --view-bg: #f6e9da;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #15130f;
+      --card: #1e1b16;
+      --text: #efe9e1;
+      --muted: #b4aba0;
+      --accent: #e08654;
+      --border: #332e27;
+      --est: #7fcfa4;
+      --est-bg: #1e322a;
+      --view: #e0a35c;
+      --view-bg: #3a2a18;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 24px 16px 48px;
+  }
+  h1 {
+    font-size: 1.5rem;
+    line-height: 1.3;
+    margin: 0 0 6px;
+  }
+  h2 {
+    font-size: 1.1rem;
+    margin: 36px 0 12px;
+    border-bottom: 2px solid var(--accent);
+    display: inline-block;
+    padding-bottom: 4px;
+  }
+  .why {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin: 0 0 8px;
+  }
+  p { margin: 0 0 12px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+  .card h3 {
+    margin: 0 0 6px;
+    font-size: 1rem;
+  }
+  .card .label {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 16px;
+    border-left: 2px solid var(--border);
+  }
+  .timeline li {
+    position: relative;
+    margin-bottom: 18px;
+    padding-left: 14px;
+  }
+  .timeline li::before {
+    content: "";
+    position: absolute;
+    left: -21px;
+    top: 4px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .timeline .when {
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--muted);
+    display: block;
+    margin-bottom: 2px;
+  }
+  .claim {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+  .tag.established { background: var(--est-bg); color: var(--est); }
+  .tag.view { background: var(--view-bg); color: var(--view); }
+  .claim p { margin: 0; }
+  .claim .reason {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-top: 6px;
+  }
+  .numbers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .tile {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 12px;
+    text-align: center;
+  }
+  .tile .big {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--accent);
+    display: block;
+    line-height: 1.1;
+    margin-bottom: 4px;
+  }
+  .tile .ctx {
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  .chart-wrap {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+  }
+  svg { width: 100%; height: auto; display: block; }
+  .script {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-size: 0.97rem;
+  }
+  details {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+  }
+  summary {
+    font-weight: 600;
+    cursor: pointer;
+  }
+  details p {
+    margin: 10px 0 0;
+    color: var(--muted);
+  }
+  footer {
+    margin-top: 40px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  footer a { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<h1>If your traffic is down, you are not imagining it</h1>
+<p class="why">Why this matters this week: Google's AI Overviews are now measurably eating into the clicks businesses used to get for free from search.</p>
+
+<h2>The situation in 60 seconds</h2>
+<p>Google now answers many search queries directly on the results page with an AI-generated summary, called an AI Overview. That means people often get their answer without clicking any website at all. A controlled study of 1,065 US searchers found clicks dropped almost 40% when the AI Overview showed up. Ahrefs, which tracks search data at scale, found an even steeper 58% click-through drop for top-ranking pages, specifically on informational searches. The catch: fewer clicks is not proof of fewer paying customers. No one has yet shown that this click drop is costing businesses actual revenue.</p>
+
+<h2>Who wants what</h2>
+
+<div class="card">
+  <h3>Google</h3>
+  <p><span class="label">Wants:</span> Keep users satisfied and engaged inside its own search results instead of sending them to outside websites.</p>
+  <p><span class="label">Leverage:</span> Controls the search algorithm and decides when and where AI Overviews appear.</p>
+</div>
+
+<div class="card">
+  <h3>Website owners and publishers</h3>
+  <p><span class="label">Wants:</span> Keep the referral traffic and ad or lead revenue organic search used to send them.</p>
+  <p><span class="label">Leverage:</span> Content quality, SEO expertise, and direct audience relationships outside of Google.</p>
+</div>
+
+<div class="card">
+  <h3>SEO researchers and analytics firms (e.g. Ahrefs)</h3>
+  <p><span class="label">Wants:</span> Quantify the real impact so businesses can plan instead of guess.</p>
+  <p><span class="label">Leverage:</span> Large-scale click and ranking data most individual businesses cannot access.</p>
+</div>
+
+<div class="card">
+  <h3>Marketers and commentators (e.g. Neil Patel)</h3>
+  <p><span class="label">Wants:</span> Give businesses an accurate, non-alarmist read on the data.</p>
+  <p><span class="label">Leverage:</span> Audience reach and the ability to add nuance that headlines tend to skip.</p>
+</div>
+
+<h2>How we got here</h2>
+<ul class="timeline">
+  <li>
+    <span class="when">2024 (general background)</span>
+    Google rolled out AI Overviews broadly in US search results, placing a generated summary above the normal list of links.
+  </li>
+  <li>
+    <span class="when">Undated, cited in this reel</span>
+    A controlled study tested 1,065 US searchers with and without AI Overviews and measured click behavior.
+  </li>
+  <li>
+    <span class="when">Undated, cited in this reel</span>
+    Ahrefs separately measured click-through rate changes for top-ranking pages when an AI Overview appeared.
+  </li>
+  <li>
+    <span class="when">2026-12-03</span>
+    Neil Patel posts a reel summarizing both findings and cautioning against reading the 58% figure as universal.
+  </li>
+</ul>
+
+<h2>Claims</h2>
+
+<div class="claim">
+  <span class="tag established">Established</span>
+  <p>Clicks dropped almost 40% in the controlled 1,065-searcher test when AI Overviews appeared.</p>
+  <p class="reason">Described as a controlled with/without comparison, which carries more weight than a casual correlation.</p>
+</div>
+
+<div class="claim">
+  <span class="tag established">Established</span>
+  <p>Click-through rate for top-ranking pages dropped 58% when an AI Overview appeared.</p>
+  <p class="reason">Credited to Ahrefs, a firm with large search data sets, though the source gives no methodology detail.</p>
+</div>
+
+<div class="claim">
+  <span class="tag established">Established</span>
+  <p>The 58% drop applies to informational searches specifically, not all search types.</p>
+  <p class="reason">The source explicitly scopes the statistic rather than letting it stand as a blanket figure.</p>
+</div>
+
+<div class="claim">
+  <span class="tag view">Speaker's view</span>
+  <p>This does not mean businesses lost 58% of their traffic or customers.</p>
+  <p class="reason">This is Neil Patel's interpretive caution. No data in the source directly measures traffic or customer loss, only click-through rate.</p>
+</div>
+
+<h2>Numbers worth remembering</h2>
+<div class="numbers">
+  <div class="tile">
+    <span class="big">1,065</span>
+    <span class="ctx">US searchers tested with and without AI Overviews</span>
+  </div>
+  <div class="tile">
+    <span class="big">~40%</span>
+    <span class="ctx">drop in clicks when an AI Overview appeared, in that test</span>
+  </div>
+  <div class="tile">
+    <span class="big">58%</span>
+    <span class="ctx">drop in click-through rate for top-ranking pages, informational searches, per Ahrefs</span>
+  </div>
+</div>
+
+<h2>How the click gets lost</h2>
+<div class="chart-wrap">
+<svg viewBox="0 0 320 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram showing a search query splitting into two paths, one with AI Overview and one without, each ending at a different click rate">
+  <style>
+    text { font-family: -apple-system, Helvetica, Arial, sans-serif; fill: currentColor; }
+    .node-text { font-size: 10px; fill: #1d1b18; }
+    .lbl { font-size: 9px; fill: #5c574f; }
+    .val { font-size: 13px; font-weight: 700; fill: #b5542c; }
+  </style>
+  <rect x="100" y="6" width="120" height="30" rx="6" fill="#e4ddd3"/>
+  <text x="160" y="25" text-anchor="middle" class="node-text">Search query</text>
+
+  <line x1="160" y1="36" x2="90" y2="80" stroke="#b5542c" stroke-width="2"/>
+  <line x1="160" y1="36" x2="230" y2="80" stroke="#b5542c" stroke-width="2"/>
+
+  <rect x="30" y="80" width="130" height="34" rx="6" fill="#e4f1e9"/>
+  <text x="95" y="99" text-anchor="middle" class="node-text">No AI Overview shown</text>
+  <text x="95" y="111" text-anchor="middle" class="lbl">baseline click rate</text>
+
+  <rect x="165" y="80" width="130" height="34" rx="6" fill="#f6e9da"/>
+  <text x="230" y="99" text-anchor="middle" class="node-text">AI Overview shown</text>
+  <text x="230" y="111" text-anchor="middle" class="lbl">summary answers on page</text>
+
+  <line x1="95" y1="114" x2="95" y2="150" stroke="#2f6f4e" stroke-width="2"/>
+  <line x1="230" y1="114" x2="230" y2="150" stroke="#a35b1f" stroke-width="2"/>
+
+  <rect x="20" y="150" width="150" height="48" rx="6" fill="#ffffff" stroke="#e4ddd3"/>
+  <text x="95" y="169" text-anchor="middle" class="val">More clicks</text>
+  <text x="95" y="184" text-anchor="middle" class="lbl">site gets the visit</text>
+
+  <rect x="190" y="150" width="110" height="48" rx="6" fill="#ffffff" stroke="#e4ddd3"/>
+  <text x="245" y="169" text-anchor="middle" class="val">-40% to -58%</text>
+  <text x="245" y="184" text-anchor="middle" class="lbl">fewer clicks (test vs. top pages)</text>
+
+  <text x="160" y="222" text-anchor="middle" class="lbl">Same query, different outcome depending on whether Google answers it directly</text>
+</svg>
+</div>
+
+<h2>Explain it to a friend in 30 seconds</h2>
+<p class="script">"Google's AI Overviews now answer a lot of searches right there on the results page, so people stop clicking through to websites. One study found clicks dropped almost 40% when that AI summary showed up. Ahrefs found it's even worse for pages that used to rank first, down 58%, but that's just for informational searches, not every kind of search. And a click drop isn't the same as losing customers. Nobody's actually shown that this is costing businesses real sales yet."</p>
+
+<h2>Check yourself</h2>
+
+<details>
+  <summary>Why did clicks to websites drop when Google's AI Overviews appeared in search results?</summary>
+  <p>Because the AI summary answers the query directly on the results page, so fewer searchers feel the need to click through to a website.</p>
+</details>
+
+<details>
+  <summary>Why are top-ranking pages hit harder by AI Overviews than other pages?</summary>
+  <p>Top-ranking pages usually win clicks for answering the query directly, which is exactly what the AI Overview now does instead of them.</p>
+</details>
+
+<details>
+  <summary>Explain to a friend in 30 seconds what AI Overviews are doing to website traffic.</summary>
+  <p>A strong answer covers: AI Overviews cut clicks (nearly 40% in one test, 58% on top pages per Ahrefs), the 58% number is only for informational searches, and a drop in clicks is not proof of a drop in actual customers or revenue.</p>
+</details>
+
+<footer>
+  Source video: <a href="https://www.instagram.com/reel/DgfMgw2B-N5/">instagram.com/reel/DgfMgw2B-N5</a> by Neil Patel (@neilpatel).<br>
+  Brief written: 2026-12-03.<br>
+  General background may be dated.
+</footer>
+
+</body>
+</html>

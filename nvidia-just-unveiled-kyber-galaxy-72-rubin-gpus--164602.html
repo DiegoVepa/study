@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kyber Galaxy: Nvidia's Orbital GPU Rack</title>
+<style>
+  :root{
+    --bg:#f7f6f3;
+    --card:#ffffff;
+    --text:#1b1b1b;
+    --muted:#5c5c5c;
+    --accent:#b5582c;
+    --accent-soft:#f1e3d8;
+    --line:#e2ddd3;
+    --est:#2d6a4f;
+    --est-bg:#e4f1ea;
+    --con:#a4452b;
+    --con-bg:#f6e4de;
+    --view:#5a5a9c;
+    --view-bg:#e7e6f3;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#15140f;
+      --card:#1f1e18;
+      --text:#eae6dd;
+      --muted:#a39d8f;
+      --accent:#e08a4f;
+      --accent-soft:#3a2a1e;
+      --line:#352f26;
+      --est:#7fc9a3;
+      --est-bg:#1c3328;
+      --con:#e08a6f;
+      --con-bg:#3a241c;
+      --view:#aba9e6;
+      --view-bg:#28263f;
+    }
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.55;
+    max-width:720px;
+    margin:0 auto;
+    padding:16px;
+  }
+  h1{font-size:1.5rem;margin:0 0 4px;}
+  h2{font-size:1.1rem;margin:28px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px;}
+  .tagline{color:var(--accent);font-weight:600;margin:0 0 20px;font-size:0.95rem;}
+  p{margin:0 0 12px;}
+  section{margin-bottom:8px;}
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:14px 16px;
+    margin-bottom:10px;
+  }
+  .card h3{margin:0 0 6px;font-size:1rem;}
+  .card .label{color:var(--muted);font-size:0.82rem;margin:4px 0 0;}
+  .card .label b{color:var(--text);font-weight:600;}
+
+  .timeline{position:relative;padding-left:20px;border-left:2px solid var(--line);margin:12px 0;}
+  .tl-item{position:relative;margin-bottom:18px;}
+  .tl-item::before{
+    content:"";
+    position:absolute;
+    left:-25px;
+    top:4px;
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:var(--accent);
+  }
+  .tl-when{font-weight:600;font-size:0.85rem;color:var(--accent);margin-bottom:2px;}
+  .tl-what{font-size:0.95rem;}
+
+  .claim{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:14px 16px;
+    margin-bottom:10px;
+  }
+  .tag{
+    display:inline-block;
+    font-size:0.72rem;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:0.03em;
+    padding:2px 8px;
+    border-radius:20px;
+    margin-bottom:8px;
+  }
+  .tag.established{color:var(--est);background:var(--est-bg);}
+  .tag.contested{color:var(--con);background:var(--con-bg);}
+  .tag.view{color:var(--view);background:var(--view-bg);}
+  .claim p{margin:0;font-size:0.95rem;}
+  .claim .reason{color:var(--muted);font-size:0.85rem;margin-top:6px;}
+
+  .numbers{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0;}
+  .num-tile{
+    background:var(--accent-soft);
+    border-radius:10px;
+    padding:12px 14px;
+  }
+  .num-tile .big{font-size:1.4rem;font-weight:700;color:var(--accent);line-height:1.1;}
+  .num-tile .ctx{font-size:0.8rem;color:var(--muted);margin-top:4px;}
+
+  .script{
+    background:var(--card);
+    border-left:4px solid var(--accent);
+    border-radius:0 10px 10px 0;
+    padding:14px 16px;
+    font-style:italic;
+  }
+
+  details{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:12px 16px;
+    margin-bottom:10px;
+  }
+  summary{font-weight:600;cursor:pointer;}
+  details p{margin:10px 0 0;color:var(--muted);}
+
+  svg{width:100%;height:auto;display:block;}
+  .svg-wrap{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin:12px 0;}
+  .svg-caption{font-size:0.8rem;color:var(--muted);text-align:center;margin-top:6px;}
+
+  footer{
+    margin-top:30px;
+    padding-top:14px;
+    border-top:1px solid var(--line);
+    font-size:0.8rem;
+    color:var(--muted);
+  }
+  footer a{color:var(--accent);}
+</style>
+</head>
+<body>
+
+<h1>Kyber Galaxy: Nvidia's Orbital GPU Rack</h1>
+<p class="tagline">Nvidia just said it wants to run AI chips in space. The spec sounds huge. The missing number is heat.</p>
+
+<section>
+  <h2>The situation, in 60 seconds</h2>
+  <p>Nvidia unveiled a design called <b>Kyber Galaxy</b>: a rack holding 72 of its Rubin GPUs, built for orbit and shrunk to a third of the normal size. It is being developed with SpaceX, with a first launch targeted for 2027. The catch critics keep pointing to is cooling. On Earth, heat escapes into air or water. In the vacuum of space there is neither, so heat can only be radiated away, which usually needs much bigger radiators per watt. Nvidia has not published the power draw or radiator size needed to judge whether that works. Google is running a smaller, more cautious version of the same bet, called Project Suncatcher, reportedly already testing one chip in orbit at around a kilowatt. The conversation has shifted from "does this make sense" to "how do you actually pull it off," and launch cost is the thing to watch.</p>
+</section>
+
+<section>
+  <h2>Who wants what</h2>
+  <div class="card">
+    <h3>Nvidia</h3>
+    <p class="label"><b>Wants:</b> Prove its GPUs can scale into orbital infrastructure and lead the next compute frontier.</p>
+    <p class="label"><b>Leverage:</b> Chip design and the Rubin GPU lineup; partnership with SpaceX for launch.</p>
+  </div>
+  <div class="card">
+    <h3>SpaceX</h3>
+    <p class="label"><b>Wants:</b> Be the launch and infrastructure partner for orbital compute, adding a revenue line beyond satellites.</p>
+    <p class="label"><b>Leverage:</b> Launch cadence and reusable rocket cost advantage.</p>
+  </div>
+  <div class="card">
+    <h3>Google</h3>
+    <p class="label"><b>Wants:</b> Validate space-based AI compute at small scale before committing to a big design.</p>
+    <p class="label"><b>Leverage:</b> Its own chip stack and a cautious, already-running test program.</p>
+  </div>
+  <div class="card">
+    <h3>Critics / skeptics</h3>
+    <p class="label"><b>Wants:</b> See proof the thermal problem is solved before treating this as viable.</p>
+    <p class="label"><b>Leverage:</b> The physics of heat rejection in vacuum, which is well understood and hard to fake.</p>
+  </div>
+</section>
+
+<section>
+  <h2>How we got here</h2>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-when">Before this announcement</div>
+      <div class="tl-what">Google's Project Suncatcher is already running, testing one chip at a time in orbit at about 1 kilowatt.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-when">2026-12-03</div>
+      <div class="tl-what">Nvidia unveils Kyber Galaxy, a 72-GPU rack redesigned for orbit at a third of normal size, built with SpaceX.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-when">2027 (planned)</div>
+      <div class="tl-what">First launch of a Kyber Galaxy rack is slated.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Claims, sorted by how solid they are</h2>
+
+  <div class="claim">
+    <span class="tag established">Established</span>
+    <p>Nvidia unveiled a 72-GPU rack called Kyber Galaxy designed for orbital deployment, built with SpaceX.</p>
+    <p class="reason">This is the direct content of the announcement being reported.</p>
+  </div>
+
+  <div class="claim">
+    <span class="tag established">Established</span>
+    <p>The rack is a third of the size of a comparable ground-based rack.</p>
+    <p class="reason">Stated as a spec of the unveiled design, not disputed.</p>
+  </div>
+
+  <div class="claim">
+    <span class="tag established">Established</span>
+    <p>Nvidia has not published the wattage or radiator size for the design.</p>
+    <p class="reason">Stated directly as a disclosure gap, not a disputed interpretation.</p>
+  </div>
+
+  <div class="claim">
+    <span class="tag contested">Contested</span>
+    <p>Heat is the biggest obstacle to making orbital racks work.</p>
+    <p class="reason">This is the critics' strongest argument, but it is not a settled conclusion since no cooling specs exist yet to evaluate it against.</p>
+  </div>
+
+  <div class="claim">
+    <span class="tag view">Speaker's view</span>
+    <p>Google's Project Suncatcher is already running one chip at a time in orbit at about 1 kilowatt.</p>
+    <p class="reason">This operational detail is only asserted by the narrator, with no independent source given.</p>
+  </div>
+
+  <div class="claim">
+    <span class="tag view">Speaker's view</span>
+    <p>The industry question has shifted from whether orbital compute works to how to execute it, with launch cost as the key variable.</p>
+    <p class="reason">This is the narrator's interpretive takeaway, not a cited industry consensus.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Numbers worth remembering</h2>
+  <div class="numbers">
+    <div class="num-tile">
+      <div class="big">72 GPUs</div>
+      <div class="ctx">Rubin GPUs packed into one Kyber Galaxy rack.</div>
+    </div>
+    <div class="num-tile">
+      <div class="big">1/3 size</div>
+      <div class="ctx">How much smaller the rack is versus a comparable ground rack.</div>
+    </div>
+    <div class="num-tile">
+      <div class="big">~1 kW</div>
+      <div class="ctx">Reported power draw for Google's single-chip orbital test.</div>
+    </div>
+    <div class="num-tile">
+      <div class="big">2027</div>
+      <div class="ctx">Targeted year for the first Kyber Galaxy launch.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Why heat is the whole story</h2>
+  <div class="svg-wrap">
+    <svg viewBox="0 0 320 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram comparing heat removal on Earth versus in orbit">
+      <style>
+        text{font-family:-apple-system,Arial,sans-serif;fill:var(--text);}
+        .lbl{font-size:11px;font-weight:600;}
+        .sub{font-size:9px;fill:var(--muted);}
+      </style>
+      <rect x="10" y="10" width="140" height="190" rx="10" fill="var(--card)" stroke="var(--line)"/>
+      <rect x="170" y="10" width="140" height="190" rx="10" fill="var(--card)" stroke="var(--line)"/>
+      <text x="80" y="30" text-anchor="middle" class="lbl">On Earth</text>
+      <text x="240" y="30" text-anchor="middle" class="lbl">In orbit</text>
+
+      <rect x="45" y="45" width="70" height="36" rx="6" fill="var(--accent)" opacity="0.85"/>
+      <text x="80" y="67" text-anchor="middle" fill="#fff" font-size="10">GPU rack</text>
+
+      <rect x="205" y="45" width="70" height="36" rx="6" fill="var(--accent)" opacity="0.85"/>
+      <text x="240" y="67" text-anchor="middle" fill="#fff" font-size="10">GPU rack</text>
+
+      <line x1="60" y1="81" x2="60" y2="115" stroke="var(--est)" stroke-width="3" marker-end="url(#arrEarth)"/>
+      <line x1="100" y1="81" x2="100" y2="115" stroke="var(--est)" stroke-width="3" marker-end="url(#arrEarth)"/>
+      <text x="80" y="128" text-anchor="middle" class="sub">air + water</text>
+      <text x="80" y="140" text-anchor="middle" class="sub">carry heat away</text>
+
+      <rect x="40" y="150" width="80" height="18" rx="4" fill="var(--est-bg)" stroke="var(--est)"/>
+      <text x="80" y="163" text-anchor="middle" font-size="9" fill="var(--est)">small radiator OK</text>
+
+      <line x1="240" y1="81" x2="240" y2="105" stroke="var(--con)" stroke-width="3" marker-end="url(#arrSpace)"/>
+      <text x="240" y="117" text-anchor="middle" class="sub">no air, no water</text>
+      <text x="240" y="129" text-anchor="middle" class="sub">only radiation works</text>
+
+      <rect x="195" y="140" width="90" height="34" rx="4" fill="var(--con-bg)" stroke="var(--con)" stroke-dasharray="3 2"/>
+      <text x="240" y="155" text-anchor="middle" font-size="9" fill="var(--con)">radiator must be</text>
+      <text x="240" y="167" text-anchor="middle" font-size="9" fill="var(--con)">much bigger, size unknown</text>
+
+      <text x="80" y="195" text-anchor="middle" class="sub">heat problem: solved</text>
+      <text x="240" y="195" text-anchor="middle" class="sub">heat problem: unpublished</text>
+
+      <defs>
+        <marker id="arrEarth" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+          <path d="M0,0 L6,3 L0,6 Z" fill="var(--est)"/>
+        </marker>
+        <marker id="arrSpace" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+          <path d="M0,0 L6,3 L0,6 Z" fill="var(--con)"/>
+        </marker>
+      </defs>
+    </svg>
+    <p class="svg-caption">Same GPU rack, two environments. On Earth, air and water carry heat away. In orbit, only radiation works, which needs a bigger radiator, and nobody has published how big.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Explain it to a friend in 30 seconds</h2>
+  <p class="script">"Nvidia just showed off a design called Kyber Galaxy: 72 of its GPUs packed into a rack meant to fly in orbit, built with SpaceX, launching maybe 2027. Sounds wild, but here's the catch. On Earth, data centers dump their heat into air or water. In space there's no air, no water, so you can only radiate heat away, and that usually needs a much bigger radiator. Nvidia hasn't said how big theirs needs to be. Google's doing the same bet but smaller and safer, testing one chip at a time in orbit. So the real question isn't the GPU count, it's whether anyone's solved the cooling math yet."</p>
+</section>
+
+<section>
+  <h2>Check yourself</h2>
+  <details>
+    <summary>Why would anyone want to put GPU racks in orbit instead of just building more data centers on the ground?</summary>
+    <p>Space offers more constant solar power and no land or water-cooling limits. The tradeoff is no air or water to dump waste heat, plus the cost of launching everything.</p>
+  </details>
+  <details>
+    <summary>Why does Nvidia going big and Google going small on the same idea matter, in your own words?</summary>
+    <p>It shows two different risk bets on an unproven environment: Nvidia committing to scale before heat is solved, Google proving the concept small and cheap first.</p>
+  </details>
+  <details>
+    <summary>Explain to a friend in 30 seconds why heat is the sticking point for data centers in space.</summary>
+    <p>A strong answer covers: on Earth heat escapes into air or water; in the vacuum of space the only way to shed heat is radiating it away, which needs much bigger radiators per watt, and nobody has published how big those need to be for a 72-GPU rack.</p>
+  </details>
+</section>
+
+<footer>
+  <p>Source: <a href="https://www.instagram.com/reel/DgeDoLltlH-/">Instagram reel by Atlas Berry (@atlasberry008)</a>. Brief written 2026-12-03. General background on radiative cooling and orbital compute may be dated.</p>
+</footer>
+
+</body>
+</html>
