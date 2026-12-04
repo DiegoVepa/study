@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The AI Stack: Dirt, Metal, Model, App</title>
+<style>
+:root{
+  --bg:#f7f6f2;
+  --text:#1c1b19;
+  --muted:#5c5a54;
+  --accent:#2f6f5e;
+  --accent-soft:#e3efe9;
+  --card-bg:#ffffff;
+  --border:#ddd9d0;
+  --established:#2f7a3b;
+  --established-bg:#e5f2e6;
+  --contested:#a05a00;
+  --contested-bg:#fbeedf;
+  --speaker:#5147a0;
+  --speaker-bg:#ecebf6;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#15171a;
+    --text:#ececea;
+    --muted:#a2a39f;
+    --accent:#5fb89a;
+    --accent-soft:#1d2e29;
+    --card-bg:#1e2124;
+    --border:#333538;
+    --established:#6fcf7c;
+    --established-bg:#1c2b1e;
+    --contested:#e0a34c;
+    --contested-bg:#2e2518;
+    --speaker:#a79ee0;
+    --speaker-bg:#242138;
+  }
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.6;
+  max-width:720px;
+  margin:0 auto;
+  padding:16px;
+}
+h1{font-size:1.5rem;line-height:1.3;margin:0 0 6px;}
+h2{font-size:1.1rem;margin:28px 0 10px;border-bottom:1px solid var(--border);padding-bottom:6px;}
+.tagline{color:var(--muted);font-size:0.95rem;margin-bottom:24px;}
+p{margin:0 0 12px;}
+.card{
+  background:var(--card-bg);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:14px;
+  margin-bottom:12px;
+}
+.card h3{margin:0 0 6px;font-size:1rem;}
+.card .label{color:var(--muted);font-size:0.85rem;font-weight:600;margin-top:8px;}
+.card p{margin:2px 0 0;font-size:0.95rem;}
+.timeline{list-style:none;margin:0;padding:0;border-left:2px solid var(--border);}
+.timeline li{position:relative;padding:0 0 18px 20px;}
+.timeline li::before{
+  content:"";
+  position:absolute;
+  left:-6px;top:4px;
+  width:10px;height:10px;
+  border-radius:50%;
+  background:var(--accent);
+}
+.timeline .when{font-weight:600;font-size:0.9rem;color:var(--accent);}
+.timeline .what{font-size:0.95rem;margin-top:2px;}
+.claim{
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:12px;
+  margin-bottom:10px;
+  background:var(--card-bg);
+}
+.tag{
+  display:inline-block;
+  font-size:0.75rem;
+  font-weight:700;
+  padding:3px 9px;
+  border-radius:999px;
+  margin-bottom:8px;
+}
+.tag.established{color:var(--established);background:var(--established-bg);}
+.tag.contested{color:var(--contested);background:var(--contested-bg);}
+.tag.speaker{color:var(--speaker);background:var(--speaker-bg);}
+.claim p{font-size:0.92rem;margin:0 0 4px;}
+.claim .why{color:var(--muted);font-size:0.85rem;}
+.numbers{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px;}
+.tile{
+  flex:1 1 140px;
+  background:var(--accent-soft);
+  border-radius:10px;
+  padding:12px;
+}
+.tile .big{font-size:1.4rem;font-weight:700;color:var(--accent);line-height:1.2;}
+.tile .ctx{font-size:0.82rem;color:var(--muted);margin-top:4px;}
+svg{width:100%;height:auto;display:block;margin:10px 0;}
+.script{
+  background:var(--accent-soft);
+  border-radius:10px;
+  padding:14px;
+  font-size:0.97rem;
+  font-style:italic;
+}
+details{
+  background:var(--card-bg);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:12px;
+  margin-bottom:10px;
+}
+summary{font-weight:600;cursor:pointer;font-size:0.95rem;}
+details p{margin-top:8px;font-size:0.92rem;color:var(--muted);}
+footer{
+  margin-top:30px;
+  padding-top:14px;
+  border-top:1px solid var(--border);
+  font-size:0.82rem;
+  color:var(--muted);
+}
+footer a{color:var(--accent);}
+</style>
+</head>
+<body>
+
+<h1>The AI stack: dirt, metal, model, app</h1>
+<p class="tagline">Why this matters this week: Amazon just finished building its own version of every layer in AI, and OpenAI and Anthropic are reportedly racing to do the same.</p>
+
+<h2>The situation in 60 seconds</h2>
+<p>Amazon released its own huge AI model, called Ergo, built on its own chips and run on its own cloud, mainly to power coding agents. That release completes a pattern: Amazon now has a hand in every layer of the AI stack, data centers, chips, model, and app. OpenAI and Anthropic are reportedly moving the same direction, following Google, which has quietly run the full stack for years.</p>
+
+<h2>Who wants what</h2>
+<div class="card">
+  <h3>Amazon</h3>
+  <p class="label">Wants</p>
+  <p>Control every layer of the AI stack to cut costs and reduce dependence on outside vendors.</p>
+  <p class="label">Leverage</p>
+  <p>Owns data centers, Trainium chips, the Ergo model, and the Bedrock and Kiro apps on top.</p>
+</div>
+<div class="card">
+  <h3>Google</h3>
+  <p class="label">Wants</p>
+  <p>Defend its head start as the only company already running all four layers.</p>
+  <p class="label">Leverage</p>
+  <p>Years of TPU chip design, plus its own data centers, models, and apps.</p>
+</div>
+<div class="card">
+  <h3>OpenAI</h3>
+  <p class="label">Wants</p>
+  <p>Reduce reliance on Nvidia and other chip suppliers.</p>
+  <p class="label">Leverage</p>
+  <p>Model and app dominance it can use to fund hardware efforts.</p>
+</div>
+<div class="card">
+  <h3>Anthropic</h3>
+  <p class="label">Wants</p>
+  <p>Build hardware independence to match rivals and control long-term costs.</p>
+  <p class="label">Leverage</p>
+  <p>Model reputation and enterprise relationships, reportedly assembling a chip team.</p>
+</div>
+
+<h2>How we got here</h2>
+<ul class="timeline">
+  <li><div class="when">2015 onward</div><div class="what">Google begins building custom TPU chips, eventually running data centers, chips, models, and apps end to end.</div></li>
+  <li><div class="when">2024 to 2025</div><div class="what">AWS ships Trainium chips and expands Bedrock, building out its own chip and app layers.</div></li>
+  <li><div class="when">2025</div><div class="what">Reports emerge of OpenAI pursuing its own chip design, reducing reliance on Nvidia.</div></li>
+  <li><div class="when">2026</div><div class="what">Anthropic is reported to be assembling its own chip design team.</div></li>
+  <li><div class="when">2026-12-04</div><div class="what">Amazon releases Ergo, a 1.1 trillion parameter model for coding agents, framed as completing Amazon's own full stack.</div></li>
+</ul>
+
+<h2>Claims, labeled</h2>
+<div class="claim">
+  <span class="tag speaker">Speaker's view</span>
+  <p>Amazon released Ergo, a 1.1 trillion parameter model built mainly for coding agents.</p>
+  <p class="why">Why this label: only asserted in the reel, and falls after general knowledge can independently confirm it.</p>
+</div>
+<div class="claim">
+  <span class="tag speaker">Speaker's view</span>
+  <p>Amazon now owns a product at all four stack layers: data centers, Trainium, Ergo, Bedrock and Kiro.</p>
+  <p class="why">Why this label: Trainium and Bedrock are real Amazon products, but calling the stack "complete" is the speaker's framing.</p>
+</div>
+<div class="claim">
+  <span class="tag established">Established</span>
+  <p>Google has run all four layers, data centers, TPU chips, models, apps, for years.</p>
+  <p class="why">Why this label: Google's TPU program and end-to-end AI stack is well documented industry knowledge.</p>
+</div>
+<div class="claim">
+  <span class="tag contested">Contested</span>
+  <p>OpenAI built its own chip.</p>
+  <p class="why">Why this label: reports exist of OpenAI pursuing chip design, but the video gives no detail on scope or whether it shipped.</p>
+</div>
+<div class="claim">
+  <span class="tag contested">Contested</span>
+  <p>Anthropic is building a chip team.</p>
+  <p class="why">Why this label: plausible given the industry trend, but the source only asserts it without detail.</p>
+</div>
+<div class="claim">
+  <span class="tag speaker">Speaker's view</span>
+  <p>The lanes are gone, meaning today's supplier could be tomorrow's competitor.</p>
+  <p class="why">Why this label: this is the speaker's interpretive warning to founders, not a documented fact.</p>
+</div>
+
+<h2>Numbers worth remembering</h2>
+<div class="numbers">
+  <div class="tile">
+    <div class="big">1.1 trillion</div>
+    <div class="ctx">Parameters in Amazon's new Ergo model.</div>
+  </div>
+  <div class="tile">
+    <div class="big">4 layers</div>
+    <div class="ctx">The stack framework: data centers, chips, model, app.</div>
+  </div>
+  <div class="tile">
+    <div class="big">18,236 plays</div>
+    <div class="ctx">Reach of the source reel, 575 likes. A sign of reach, not accuracy.</div>
+  </div>
+</div>
+
+<h2>The mechanism, in one picture</h2>
+<svg viewBox="0 0 300 300" role="img" aria-label="Four stacked layers of the AI stack, from data centers at the bottom to the app on top">
+  <rect x="20" y="10" width="260" height="58" rx="8" fill="var(--accent)" opacity="0.95"/>
+  <text x="150" y="33" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="700">App</text>
+  <text x="150" y="54" text-anchor="middle" fill="#ffffff" font-size="12">Bedrock, Kiro</text>
+
+  <rect x="20" y="78" width="260" height="58" rx="8" fill="var(--accent)" opacity="0.75"/>
+  <text x="150" y="101" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="700">Model</text>
+  <text x="150" y="122" text-anchor="middle" fill="#ffffff" font-size="12">Ergo, 1.1T parameters</text>
+
+  <rect x="20" y="146" width="260" height="58" rx="8" fill="var(--accent)" opacity="0.55"/>
+  <text x="150" y="169" text-anchor="middle" fill="var(--text)" font-size="15" font-weight="700">Chips (metal)</text>
+  <text x="150" y="190" text-anchor="middle" fill="var(--text)" font-size="12">Trainium</text>
+
+  <rect x="20" y="214" width="260" height="58" rx="8" fill="var(--accent)" opacity="0.35"/>
+  <text x="150" y="237" text-anchor="middle" fill="var(--text)" font-size="15" font-weight="700">Data centers (dirt)</text>
+  <text x="150" y="258" text-anchor="middle" fill="var(--text)" font-size="12">Amazon's own facilities</text>
+</svg>
+<p style="font-size:0.85rem;color:var(--muted);">Each band is a layer Amazon now owns. Renting one layer from a company that also sells the layer above it is how a supplier becomes a competitor.</p>
+
+<h2>Explain it to a friend in 30 seconds</h2>
+<p class="script">"Think of AI as a four layer cake: dirt, meaning data centers, metal, meaning chips, then the model, then the app on top. Amazon just released its own huge model called Ergo, and because it already has its own chips and data centers, it now owns every layer, the way Google has for years. OpenAI and Anthropic are reportedly trying to build their own chips too, so they are not stuck relying on Nvidia. The catch is, if you rent your cloud or chips from one of these companies, you might be helping fund the very company that competes with you next."</p>
+
+<h2>Check yourself</h2>
+<details>
+  <summary>Why is Amazon racing to own data centers, chips, the model, and the app instead of sticking to one layer?</summary>
+  <p>Owning every layer cuts dependency on outside suppliers like Nvidia for chips or OpenAI for models, keeps more profit in house, and locks developers in once they use Trainium, Bedrock, or Ergo.</p>
+</details>
+<details>
+  <summary>Why are OpenAI and Anthropic reportedly moving into chip design instead of just buying chips from Nvidia?</summary>
+  <p>To cut reliance on Nvidia's pricing and supply, control costs at scale, and match rivals like Google and Amazon who already design their own chips.</p>
+</details>
+<details>
+  <summary>Explain in 30 seconds why today's AI supplier could become tomorrow's competitor.</summary>
+  <p>A strong answer covers: cloud and chip providers are now also building their own models and apps; a company renting their infrastructure to build an AI product may be quietly funding a future rival; that is why picking a lane in AI is getting harder.</p>
+</details>
+
+<footer>
+  Source video: <a href="https://www.instagram.com/reel/DghsKkuhSzJ/" target="_blank" rel="noopener">Instagram reel by Atlas Berry (@atlasberry008)</a><br>
+  Brief written: 2026-12-04. General background may be dated.
+</footer>
+
+</body>
+</html>
