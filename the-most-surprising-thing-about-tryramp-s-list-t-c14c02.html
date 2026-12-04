@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Anthropic's growth rank beats OpenAI's</title>
+<style>
+:root{
+  --bg:#faf8f4;
+  --card:#ffffff;
+  --text:#1c1b19;
+  --muted:#5c5850;
+  --accent:#b5551e;
+  --accent-soft:#f3e3d4;
+  --line:#e4ded2;
+  --established:#2f6b3a;
+  --established-bg:#e6f0e7;
+  --contested:#9a6a00;
+  --contested-bg:#f6ecd4;
+  --view:#7a3b9a;
+  --view-bg:#f0e4f6;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#15130f;
+    --card:#201e18;
+    --text:#f0ece2;
+    --muted:#b3ab9c;
+    --accent:#e08a4a;
+    --accent-soft:#3a2a1c;
+    --line:#3a3528;
+    --established:#8fd19e;
+    --established-bg:#1f3324;
+    --contested:#e3b94a;
+    --contested-bg:#3a2f14;
+    --view:#d6a6ec;
+    --view-bg:#352a3a;
+  }
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.55;
+}
+main{
+  max-width:720px;
+  margin:0 auto;
+  padding:20px 16px 48px;
+}
+h1{
+  font-size:1.5rem;
+  line-height:1.3;
+  margin:0 0 6px;
+}
+h2{
+  font-size:1.05rem;
+  margin:36px 0 12px;
+  color:var(--accent);
+}
+.tagline{
+  color:var(--muted);
+  font-size:0.95rem;
+  margin:0 0 8px;
+}
+p{margin:0 0 12px;}
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:14px 16px;
+  margin-bottom:12px;
+}
+.players{display:flex;flex-direction:column;gap:10px;}
+.player-name{font-weight:600;margin-bottom:4px;}
+.player-row{font-size:0.92rem;color:var(--muted);margin:2px 0;}
+.player-row b{color:var(--text);font-weight:600;}
+.timeline{
+  border-left:2px solid var(--line);
+  margin:0 0 4px 6px;
+  padding:0;
+}
+.tl-item{
+  position:relative;
+  padding:0 0 18px 20px;
+}
+.tl-item::before{
+  content:"";
+  position:absolute;
+  left:-6px;
+  top:4px;
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:var(--accent);
+}
+.tl-when{
+  font-size:0.82rem;
+  color:var(--muted);
+  font-weight:600;
+}
+.claim{
+  margin-bottom:12px;
+}
+.label{
+  display:inline-block;
+  font-size:0.72rem;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:0.04em;
+  padding:2px 8px;
+  border-radius:999px;
+  margin-bottom:6px;
+}
+.label.established{color:var(--established);background:var(--established-bg);}
+.label.contested{color:var(--contested);background:var(--contested-bg);}
+.label.view{color:var(--view);background:var(--view-bg);}
+.claim-text{font-weight:600;margin-bottom:2px;}
+.claim-why{font-size:0.88rem;color:var(--muted);}
+.tiles{display:flex;gap:10px;flex-wrap:wrap;}
+.tile{
+  flex:1 1 130px;
+  background:var(--accent-soft);
+  border-radius:10px;
+  padding:14px;
+}
+.tile .num{
+  font-size:1.8rem;
+  font-weight:700;
+  color:var(--accent);
+  line-height:1;
+}
+.tile .ctx{
+  font-size:0.85rem;
+  color:var(--muted);
+  margin-top:4px;
+}
+svg{width:100%;height:auto;display:block;}
+.script{
+  background:var(--card);
+  border-left:3px solid var(--accent);
+  border-radius:6px;
+  padding:14px 16px;
+  font-size:0.95rem;
+}
+details{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:10px 14px;
+  margin-bottom:10px;
+}
+summary{
+  font-weight:600;
+  cursor:pointer;
+}
+details p{margin:10px 0 0;color:var(--muted);}
+footer{
+  margin-top:40px;
+  font-size:0.82rem;
+  color:var(--muted);
+  border-top:1px solid var(--line);
+  padding-top:14px;
+}
+footer a{color:var(--accent);}
+</style>
+</head>
+<body>
+<main>
+
+<h1>Anthropic is 12 spots ahead of OpenAI</h1>
+<p class="tagline">Why this matters this week: a card-spend ranking, not social buzz, says businesses are shifting budget toward Claude faster than ChatGPT.</p>
+
+<h2>The situation in 60 seconds</h2>
+<p>Ramp, a corporate card company, tracks real business spending and publishes a ranked list of AI vendors by growth, based on actual transactions from its customers. Peter Yang looked at that list and flagged one detail as the most surprising thing in it: Anthropic sits 12 spots ahead of OpenAI in growth. That is notable because OpenAI is normally seen as the bigger, more talked-about AI company through ChatGPT. The gap suggests that, at least by this one measure of card spend, businesses may be increasing what they pay for Anthropic's products faster than what they pay for OpenAI's.</p>
+
+<h2>Who wants what</h2>
+<div class="players">
+<div class="card">
+<div class="player-name">OpenAI</div>
+<div class="player-row"><b>Wants:</b> to maintain its position as the leading, most recognized AI company</div>
+<div class="player-row"><b>Leverage:</b> massive consumer brand and user base through ChatGPT</div>
+</div>
+<div class="card">
+<div class="player-name">Anthropic</div>
+<div class="player-row"><b>Wants:</b> to grow enterprise and developer adoption of Claude</div>
+<div class="player-row"><b>Leverage:</b> reportedly faster growth in business spend, especially around enterprise and coding use</div>
+</div>
+<div class="card">
+<div class="player-name">Ramp</div>
+<div class="player-row"><b>Wants:</b> to be seen as an authoritative, data-backed source on business AI adoption</div>
+<div class="player-row"><b>Leverage:</b> unique access to real company card transaction data, not self-reported surveys</div>
+</div>
+<div class="card">
+<div class="player-name">Peter Yang</div>
+<div class="player-row"><b>Wants:</b> to surface a non-obvious signal to his audience of AI and product followers</div>
+<div class="player-row"><b>Leverage:</b> credibility and reach as a product-focused commentator on X</div>
+</div>
+</div>
+
+<h2>How we got here</h2>
+<div class="timeline">
+<div class="tl-item"><div class="tl-when">Recent years</div>Ramp began publishing data on business spending trends, including AI vendor adoption, based on real card transactions.</div>
+<div class="tl-item"><div class="tl-when">Since ChatGPT's rise</div>OpenAI became the most recognized AI brand, with ChatGPT widely adopted by consumers and businesses.</div>
+<div class="tl-item"><div class="tl-when">More recently</div>Anthropic's Claude gained traction, especially among developers and enterprise coding use cases.</div>
+<div class="tl-item"><div class="tl-when">2026-12-03</div>Peter Yang posts on X, flagging that Ramp's growth list shows Anthropic 12 spots ahead of OpenAI, calling it the most surprising detail.</div>
+</div>
+
+<h2>Claims, sorted by how solid they are</h2>
+
+<div class="claim">
+<span class="label established">Established</span>
+<div class="claim-text">Ramp's index is built from actual business card spend on AI vendors, not surveys.</div>
+<div class="claim-why">This reflects how Ramp's spend-tracking products generally work, independent of this specific post.</div>
+</div>
+
+<div class="claim">
+<span class="label established">Established</span>
+<div class="claim-text">OpenAI remains the larger, more widely used AI company overall.</div>
+<div class="claim-why">Based on general knowledge of ChatGPT's dominant consumer user base, separate from this growth-rank claim.</div>
+</div>
+
+<div class="claim">
+<span class="label view">Speaker's view</span>
+<div class="claim-text">On Ramp's growth list, Anthropic is ranked 12 spots above OpenAI.</div>
+<div class="claim-why">Stated only in Peter Yang's post about an attached image; the full underlying list isn't independently shown in the text.</div>
+</div>
+
+<div class="claim">
+<span class="label view">Speaker's view</span>
+<div class="claim-text">This result is surprising.</div>
+<div class="claim-why">This is Peter Yang's personal reaction and framing, not a measurable fact.</div>
+</div>
+
+<h2>Numbers worth remembering</h2>
+<div class="tiles">
+<div class="tile">
+<div class="num">12</div>
+<div class="ctx">spots Anthropic reportedly sits ahead of OpenAI in growth, per Peter Yang's post</div>
+</div>
+<div class="tile">
+<div class="num">1</div>
+<div class="ctx">post with 1 attached image is the entire visible source, not the full dataset</div>
+</div>
+</div>
+
+<h2>The core mechanism, visualized</h2>
+<div class="card">
+<svg viewBox="0 0 320 260" role="img" aria-label="Ladder diagram showing Anthropic 12 spots above OpenAI on Ramp's growth list">
+<text x="160" y="22" text-anchor="middle" font-size="12" fill="currentColor" font-weight="700">Ramp growth list (rank by business spend growth)</text>
+<line x1="60" y1="40" x2="60" y2="230" stroke="currentColor" stroke-opacity="0.25" stroke-width="2"/>
+<text x="40" y="44" font-size="10" fill="currentColor" opacity="0.6" text-anchor="end">top</text>
+<text x="40" y="226" font-size="10" fill="currentColor" opacity="0.6" text-anchor="end">lower</text>
+
+<!-- Anthropic marker near top -->
+<circle cx="60" cy="60" r="7" fill="#b5551e"/>
+<text x="76" y="64" font-size="13" fill="currentColor" font-weight="600">Anthropic</text>
+
+<!-- bracket showing 12-spot gap -->
+<line x1="100" y1="60" x2="100" y2="180" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.5" stroke-dasharray="3,3"/>
+<line x1="94" y1="60" x2="100" y2="60" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.5"/>
+<line x1="94" y1="180" x2="100" y2="180" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.5"/>
+<text x="112" y="124" font-size="13" fill="currentColor" font-weight="700">12 spots</text>
+
+<!-- OpenAI marker lower -->
+<circle cx="60" cy="180" r="7" fill="currentColor" opacity="0.7"/>
+<text x="76" y="184" font-size="13" fill="currentColor" font-weight="600">OpenAI</text>
+
+<text x="30" y="250" font-size="10.5" fill="currentColor" opacity="0.65">Rank position is relative only; the brief does not give exact rank numbers, only the 12-spot gap.</text>
+</svg>
+</div>
+
+<h2>Explain it to a friend in 30 seconds</h2>
+<div class="script">
+"So Ramp tracks what businesses actually pay for AI tools through company cards. On their growth list, Anthropic ranks 12 spots higher than OpenAI, meaning its business spend is climbing faster right now, even though ChatGPT still has way more total users and revenue. Growth rank is about speed, not size. OpenAI is still the bigger company. But this is a sign Anthropic is converting enterprise and coding use into real dollars fast, and that is worth watching for where budgets go next."
+</div>
+
+<h2>Check yourself</h2>
+
+<details>
+<summary>Why might Anthropic's growth outrank OpenAI's on Ramp's list despite OpenAI's consumer lead?</summary>
+<p>Anthropic's enterprise and coding products appear to be growing business spend faster, even though ChatGPT still leads consumer usage and overall scale.</p>
+</details>
+
+<details>
+<summary>What does Ramp's index actually measure, and why does that matter here?</summary>
+<p>It tracks real business card spend on AI vendors, so it reflects actual money changing hands, not social buzz or user counts.</p>
+</details>
+
+<details>
+<summary>Explain in 30 seconds why Anthropic being ahead in growth doesn't mean it's bigger than OpenAI.</summary>
+<p>A strong answer covers: growth rank measures rate of change, not absolute size; OpenAI can still have more total spend and users; being 12 spots ahead in growth means scaling faster recently, which matters for where budgets trend next.</p>
+</details>
+
+<footer>
+Source: <a href="https://x.com/petergyang/status/2128634684859097546" target="_blank" rel="noopener">Peter Yang's post on X</a>. Brief written 2026-12-04. General background may be dated.
+</footer>
+
+</main>
+</body>
+</html>
