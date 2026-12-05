@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The $500M bet on boring software</title>
+<style>
+:root{
+  --bg:#faf8f4;
+  --card:#ffffff;
+  --ink:#1c1b19;
+  --sub:#5a564e;
+  --line:#e4e0d6;
+  --accent:#a3472f;
+  --accent-soft:#f1e3dc;
+  --established:#2f6b4f;
+  --contested:#9a7b14;
+  --speaker:#a3472f;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#15130f;
+    --card:#201e19;
+    --ink:#ece8e0;
+    --sub:#b2ac9f;
+    --line:#38352c;
+    --accent:#e0896a;
+    --accent-soft:#2d2219;
+    --established:#6fbf96;
+    --contested:#d9b548;
+    --speaker:#e0896a;
+  }
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.55;
+}
+main{
+  max-width:720px;
+  margin:0 auto;
+  padding:16px;
+}
+h1{
+  font-size:1.5rem;
+  line-height:1.3;
+  margin:0 0 6px;
+}
+.tagline{
+  color:var(--accent);
+  font-weight:600;
+  font-size:0.95rem;
+  margin:0 0 24px;
+}
+h2{
+  font-size:1.05rem;
+  margin:36px 0 12px;
+  border-top:1px solid var(--line);
+  padding-top:20px;
+}
+section:first-of-type h2{border-top:none;padding-top:0;}
+p{margin:0 0 12px;}
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:14px 16px;
+  margin-bottom:12px;
+}
+.card h3{
+  margin:0 0 6px;
+  font-size:1rem;
+}
+.card .label{
+  font-size:0.78rem;
+  color:var(--sub);
+  text-transform:uppercase;
+  letter-spacing:0.03em;
+}
+.timeline{
+  list-style:none;
+  margin:0;
+  padding:0;
+  border-left:2px solid var(--line);
+}
+.timeline li{
+  position:relative;
+  padding:0 0 18px 20px;
+}
+.timeline li::before{
+  content:"";
+  position:absolute;
+  left:-6px;
+  top:4px;
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:var(--accent);
+}
+.timeline .when{
+  font-weight:600;
+  font-size:0.85rem;
+  color:var(--accent);
+  display:block;
+}
+.claim{
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:14px 16px;
+  margin-bottom:12px;
+  background:var(--card);
+}
+.tag{
+  display:inline-block;
+  font-size:0.75rem;
+  font-weight:700;
+  padding:2px 9px;
+  border-radius:999px;
+  margin-bottom:8px;
+  color:#fff;
+}
+.tag.established{background:var(--established);}
+.tag.contested{background:var(--contested);}
+.tag.speaker{background:var(--speaker);}
+.claim .reason{
+  font-size:0.88rem;
+  color:var(--sub);
+  margin-top:6px;
+}
+.numbers{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.tile{
+  background:var(--accent-soft);
+  border-radius:10px;
+  padding:12px;
+}
+.tile .big{
+  font-size:1.3rem;
+  font-weight:700;
+  color:var(--accent);
+  display:block;
+  margin-bottom:4px;
+}
+.tile .ctx{
+  font-size:0.82rem;
+  color:var(--sub);
+}
+svg{
+  width:100%;
+  height:auto;
+  display:block;
+  margin:8px 0;
+}
+.script{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-left:4px solid var(--accent);
+  border-radius:8px;
+  padding:14px 16px;
+  font-size:0.95rem;
+}
+details{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:12px 16px;
+  margin-bottom:10px;
+}
+summary{
+  font-weight:600;
+  cursor:pointer;
+}
+details p{margin-top:10px;}
+footer{
+  margin-top:36px;
+  padding-top:16px;
+  border-top:1px solid var(--line);
+  font-size:0.82rem;
+  color:var(--sub);
+}
+footer a{color:var(--accent);}
+.note{
+  font-size:0.8rem;
+  color:var(--sub);
+  font-style:italic;
+  margin-top:16px;
+}
+</style>
+</head>
+<body>
+<main>
+
+<section>
+<h1>A $500 million bet on buying boring software and rebuilding it with AI</h1>
+<p class="tagline">Why this matters: the same AI boom is making it cheap to build software, but a half-billion-dollar deal says the real money is in who already has customers.</p>
+</section>
+
+<section>
+<h2>The situation in 60 seconds</h2>
+<p>Aries Global, a two-year-old company based in London, buys B2B software businesses, rebuilds them using AI, and plans to hold them forever rather than flip them for a profit. It just received $500 million from General Catalyst's Customer Value Fund, and the deal is non-dilutive, meaning Aries gave up no ownership in exchange. The same fund previously gave $1 billion to David Beckham's supplement brand IM8 to cover up to 70% of its marketing spend, also without taking equity. The link between the two: the fund is comfortable advancing large sums against revenue it can already see coming, whether that revenue comes from ad-driven product sales or from software customers who are already paying. The underlying idea is that AI has made writing software cheap, but winning a paying customer has not gotten any cheaper.</p>
+</section>
+
+<section>
+<h2>Who wants what</h2>
+<div class="card">
+<h3>Aries Global</h3>
+<p class="label">Wants</p>
+<p>To buy and permanently hold B2B software businesses, then rebuild them with AI.</p>
+<p class="label">Leverage</p>
+<p>$500 million in non-dilutive capital plus an AI-driven rebuild playbook.</p>
+</div>
+<div class="card">
+<h3>General Catalyst's Customer Value Fund</h3>
+<p class="label">Wants</p>
+<p>To deploy capital against predictable revenue streams without taking equity.</p>
+<p class="label">Leverage</p>
+<p>A large fund and a structure flexible enough to back both acquisitions and marketing spend.</p>
+</div>
+<div class="card">
+<h3>IM8 (David Beckham's supplement brand)</h3>
+<p class="label">Wants</p>
+<p>To scale marketing spend without giving up equity.</p>
+<p class="label">Leverage</p>
+<p>A celebrity brand and consumer sales data that justify the fund's revenue-based advance.</p>
+</div>
+<div class="card">
+<h3>Owners of acquired software businesses</h3>
+<p class="label">Wants</p>
+<p>Liquidity or an exit for the software companies they built.</p>
+<p class="label">Leverage</p>
+<p>Ownership of customer bases and recurring revenue that make them acquisition targets.</p>
+</div>
+</section>
+
+<section>
+<h2>How we got here</h2>
+<ul class="timeline">
+<li><span class="when">Around 2024</span>Aries Global is founded in London around a buy-and-hold B2B software roll-up strategy.</li>
+<li><span class="when">Before December 2026</span>General Catalyst's Customer Value Fund backs IM8 with $1 billion, non-dilutive, to cover up to 70% of its marketing.</li>
+<li><span class="when">December 4, 2026</span>The reel reports Aries Global receiving $500 million non-dilutive from the same fund, for acquisitions.</li>
+</ul>
+</section>
+
+<section>
+<h2>Claims</h2>
+
+<div class="claim">
+<span class="tag speaker">Speaker's view</span>
+<p><strong>Aries Global plans to never sell the software businesses it acquires.</strong></p>
+<p class="reason">Stated as fact by the reel, but it is a forward-looking intention, not a verified outcome.</p>
+</div>
+
+<div class="claim">
+<span class="tag speaker">Speaker's view</span>
+<p><strong>The $500 million funding to Aries is fully non-dilutive.</strong></p>
+<p class="reason">Asserted by the source without documentation of the actual deal terms.</p>
+</div>
+
+<div class="claim">
+<span class="tag speaker">Speaker's view</span>
+<p><strong>General Catalyst's Customer Value Fund put $1 billion behind IM8.</strong></p>
+<p class="reason">A specific figure stated by the reel, not independently verified here.</p>
+</div>
+
+<div class="claim">
+<span class="tag speaker">Speaker's view</span>
+<p><strong>Software is getting cheap to build because of AI, while winning customers stays expensive.</strong></p>
+<p class="reason">Presented as the reel's closing thesis and rationale, not an established industry metric.</p>
+</div>
+
+<div class="claim">
+<span class="tag contested">Contested</span>
+<p><strong>Aries Global is comparable to holding companies like Long Lake and Bending Spoons.</strong></p>
+<p class="reason">Mentioned only as a tag in the source, never explained or substantiated.</p>
+</div>
+
+</section>
+
+<section>
+<h2>Numbers worth remembering</h2>
+<div class="numbers">
+<div class="tile">
+<span class="big">$500M</span>
+<span class="ctx">Non-dilutive funding Aries Global got from the Customer Value Fund for acquisitions.</span>
+</div>
+<div class="tile">
+<span class="big">$1B</span>
+<span class="ctx">What the same fund put behind David Beckham's IM8 supplement brand.</span>
+</div>
+<div class="tile">
+<span class="big">70%</span>
+<span class="ctx">Max share of IM8's marketing spend the fund covers, with no equity taken.</span>
+</div>
+<div class="tile">
+<span class="big">2 yrs</span>
+<span class="ctx">How long Aries Global has existed since founding in London.</span>
+</div>
+</div>
+</section>
+
+<section>
+<h2>The mechanism, visualized</h2>
+<svg viewBox="0 0 320 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram showing the Customer Value Fund advancing capital to two different businesses based on their predictable revenue.">
+  <style>
+    text{font-family:-apple-system,Helvetica,Arial,sans-serif;fill:currentColor;}
+    .box{fill:none;stroke:currentColor;stroke-width:1.5;}
+    .lbl{font-size:11px;}
+    .amt{font-size:13px;font-weight:700;}
+  </style>
+  <g color="#a3472f">
+    <rect x="90" y="10" width="140" height="48" rx="8" class="box"/>
+  </g>
+  <text x="160" y="30" text-anchor="middle" class="lbl" color="#1c1b19">General Catalyst</text>
+  <text x="160" y="46" text-anchor="middle" class="lbl" color="#1c1b19">Customer Value Fund</text>
+
+  <line x1="160" y1="58" x2="90" y2="120" stroke="currentColor" color="#a3472f" stroke-width="1.5"/>
+  <line x1="160" y1="58" x2="230" y2="120" stroke="currentColor" color="#a3472f" stroke-width="1.5"/>
+
+  <rect x="20" y="120" width="140" height="56" rx="8" class="box" color="#a3472f"/>
+  <text x="90" y="142" text-anchor="middle" class="lbl" color="#1c1b19">IM8</text>
+  <text x="90" y="158" text-anchor="middle" class="amt" color="#1c1b19">$1B</text>
+  <text x="90" y="172" text-anchor="middle" class="lbl" color="#5a564e">against ad-driven sales</text>
+
+  <rect x="160" y="120" width="140" height="56" rx="8" class="box" color="#a3472f"/>
+  <text x="230" y="142" text-anchor="middle" class="lbl" color="#1c1b19">Aries Global</text>
+  <text x="230" y="158" text-anchor="middle" class="amt" color="#1c1b19">$500M</text>
+  <text x="230" y="172" text-anchor="middle" class="lbl" color="#5a564e">against SaaS customers</text>
+
+  <text x="160" y="90" text-anchor="middle" class="lbl" color="#5a564e">no equity changes hands either way</text>
+
+  <line x1="90" y1="176" x2="90" y2="215" stroke="currentColor" color="#a3472f" stroke-width="1.5"/>
+  <line x1="230" y1="176" x2="230" y2="215" stroke="currentColor" color="#a3472f" stroke-width="1.5"/>
+
+  <rect x="20" y="215" width="140" height="56" rx="8" class="box" color="#a3472f"/>
+  <text x="90" y="237" text-anchor="middle" class="lbl" color="#1c1b19">Marketing spend</text>
+  <text x="90" y="253" text-anchor="middle" class="lbl" color="#1c1b19">buys new buyers</text>
+  <text x="90" y="267" text-anchor="middle" class="lbl" color="#5a564e">(demand side)</text>
+
+  <rect x="160" y="215" width="140" height="56" rx="8" class="box" color="#a3472f"/>
+  <text x="230" y="237" text-anchor="middle" class="lbl" color="#1c1b19">Acquisitions buy</text>
+  <text x="230" y="253" text-anchor="middle" class="lbl" color="#1c1b19">customers already won</text>
+  <text x="230" y="267" text-anchor="middle" class="lbl" color="#5a564e">(supply side)</text>
+</svg>
+<p style="font-size:0.85rem;color:var(--sub)">Same fund, same move: advance money against revenue that already exists, keep the equity out of it. One route spends on ads to win new customers, the other buys a company that already has them.</p>
+</section>
+
+<section>
+<h2>Explain it to a friend in 30 seconds</h2>
+<div class="script">
+"So there's this fund that doesn't take ownership in companies, it just advances them cash against revenue it can already count on. It gave David Beckham's supplement brand a billion dollars to cover most of its ad spend, because that brand reliably turns ads into sales. Now it just gave 500 million to a company that buys up small software businesses and rebuilds them with AI, because those businesses already have paying customers. Same logic both times: AI made it cheap to build the product, but it didn't make it any cheaper to find someone willing to pay for it, so the smart money is chasing proven customers, not clever code."
+</div>
+</section>
+
+<section>
+<h2>Check yourself</h2>
+
+<details>
+<summary>Why is Aries Global's $500M funding non-dilutive instead of a normal equity investment?</summary>
+<p>Because General Catalyst's Customer Value Fund is structured to advance capital against predictable revenue, like an acquired software company's recurring revenue, rather than taking an ownership stake.</p>
+</details>
+
+<details>
+<summary>Why does buying existing software companies make sense if AI makes building software cheap?</summary>
+<p>Because the expensive, hard part now is winning paying customers, not writing code, and buying an existing business buys its existing customer base directly.</p>
+</details>
+
+<details>
+<summary>Explain to a friend in 30 seconds why the same fund backs both a celebrity's ad budget and a software buyout firm.</summary>
+<p>A strong answer covers: the fund advances money against predictable future revenue rather than taking equity; for IM8 that revenue comes from ad-driven product sales, for Aries it comes from acquired software companies' existing customers; in both cases the fund is betting on proven demand, not on a new idea.</p>
+</details>
+</section>
+
+<p class="note">General background on venture capital and revenue-based financing may be dated.</p>
+
+<footer>
+Source video: <a href="https://www.instagram.com/reel/Dgi6NP3pV_x/" target="_blank" rel="noopener">Instagram reel by Atlas Berry</a><br>
+Brief written: 2026-12-05
+</footer>
+
+</main>
+</body>
+</html>
