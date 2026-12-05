@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loss Charts: OpenAI vs Anthropic</title>
+<style>
+:root{
+  --bg:#f7f5f0;
+  --card:#ffffff;
+  --text:#1c1b19;
+  --muted:#5b5853;
+  --accent:#b5502e;
+  --line:#e3ddd2;
+  --established:#2f6f4e;
+  --contested:#a33a3a;
+  --view:#7a5b1e;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#15130f;
+    --card:#201e19;
+    --text:#ece7dd;
+    --muted:#a9a296;
+    --accent:#e07a4f;
+    --line:#39352c;
+    --established:#5fae84;
+    --contested:#d9736a;
+    --view:#d9b25c;
+  }
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.55;
+  max-width:720px;
+  margin:0 auto;
+  padding:0 16px 40px;
+}
+h1{font-size:1.5rem;line-height:1.3;margin:28px 0 4px;}
+h2{font-size:1.1rem;margin:36px 0 12px;border-top:1px solid var(--line);padding-top:20px;}
+.tagline{color:var(--muted);font-size:0.95rem;margin-bottom:8px;}
+p{margin:10px 0;}
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:14px 16px;
+  margin:12px 0;
+}
+.card h3{margin:0 0 6px;font-size:1rem;}
+.card .label{font-weight:600;color:var(--muted);font-size:0.85rem;}
+.timeline{list-style:none;padding:0;margin:0;border-left:2px solid var(--accent);}
+.timeline li{position:relative;padding:4px 0 18px 20px;}
+.timeline li::before{
+  content:"";
+  position:absolute;
+  left:-6px;
+  top:6px;
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:var(--accent);
+}
+.timeline .when{font-weight:600;font-size:0.9rem;color:var(--muted);}
+.tag{
+  display:inline-block;
+  font-size:0.75rem;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:0.03em;
+  padding:3px 8px;
+  border-radius:5px;
+  margin-bottom:6px;
+}
+.tag.established{background:rgba(47,111,78,0.15);color:var(--established);}
+.tag.contested{background:rgba(163,58,58,0.15);color:var(--contested);}
+.tag.view{background:rgba(122,91,30,0.15);color:var(--view);}
+.numbers{display:flex;flex-wrap:wrap;gap:10px;}
+.tile{
+  flex:1 1 140px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:14px;
+  text-align:center;
+}
+.tile .big{font-size:1.4rem;font-weight:700;color:var(--accent);display:block;}
+.tile .ctx{font-size:0.8rem;color:var(--muted);margin-top:4px;display:block;}
+svg{width:100%;height:auto;display:block;margin:10px 0;}
+details{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:10px 14px;
+  margin:10px 0;
+}
+summary{font-weight:600;cursor:pointer;}
+details p{margin:8px 0 2px;color:var(--muted);}
+.script{
+  background:var(--card);
+  border-left:3px solid var(--accent);
+  padding:12px 16px;
+  border-radius:8px;
+  font-style:italic;
+}
+footer{
+  margin-top:40px;
+  padding-top:16px;
+  border-top:1px solid var(--line);
+  color:var(--muted);
+  font-size:0.85rem;
+}
+footer a{color:var(--accent);}
+</style>
+</head>
+<body>
+
+<h1>Two Labs, One Chart: The Pretraining Loss Face-Off</h1>
+<p class="tagline">Why this matters this week: OpenAI and Anthropic just turned an internal training metric into a public move in the AI race, and the metric itself is shakier than it looks.</p>
+
+<h2>The situation in 60 seconds</h2>
+<p>OpenAI researcher @merettm recently posted a chart showing how OpenAI's pretraining loss has dropped over time. Pretraining loss is a core training number: lower means the model got better at predicting the data it trained on. Anthropic's Chief Science Officer, Jared Kaplan, followed up by sharing Anthropic's own version of that chart, then used the moment to talk about whether loss is actually a good way to tell which lab is ahead in frontier AI, pointing out both what it reveals and where it misleads. The exchange is less about the curve itself and more about two top labs using technical transparency as a form of positioning.</p>
+
+<h2>Who wants what</h2>
+<div class="card">
+  <h3>OpenAI</h3>
+  <p><strong>Wants:</strong> To demonstrate strong, ongoing scaling progress publicly.</p>
+  <p><strong>Leverage:</strong> First mover in sharing this comparison, which sets the framing everyone else reacts to.</p>
+</div>
+<div class="card">
+  <h3>Anthropic</h3>
+  <p><strong>Wants:</strong> To show it is keeping pace with OpenAI on core training metrics, while adding more nuance than a bare chart.</p>
+  <p><strong>Leverage:</strong> CSO-level credibility and a more technical, caveated take on what the metric actually means.</p>
+</div>
+<div class="card">
+  <h3>AI research community and observers</h3>
+  <p><strong>Wants:</strong> Clear, honest signals about which labs are genuinely progressing fastest.</p>
+  <p><strong>Leverage:</strong> Public scrutiny and the ability to cross-check claims against independent benchmarks.</p>
+</div>
+
+<h2>How we got here</h2>
+<ul class="timeline">
+  <li><span class="when">Recently (undated)</span><br>OpenAI's @merettm shares a chart of OpenAI's pretraining loss trend over time.</li>
+  <li><span class="when">December 4, 2026</span><br>Anthropic's Jared Kaplan posts Anthropic's own pretraining loss trend in response.</li>
+  <li><span class="when">December 4, 2026</span><br>Kaplan discusses the advantages and drawbacks of using loss to pace frontier progress.</li>
+</ul>
+
+<h2>Claims</h2>
+<div class="card">
+  <span class="tag established">Established</span>
+  <p>OpenAI shared its pretraining loss trend first. This is stated directly as the trigger for Anthropic's response.</p>
+</div>
+<div class="card">
+  <span class="tag established">Established</span>
+  <p>Jared Kaplan is Anthropic's Chief Science Officer. Stated directly in the source post.</p>
+</div>
+<div class="card">
+  <span class="tag view">Speaker's view</span>
+  <p>Loss is a good way to pace the frontier of AI development. This is Kaplan's framing, and the post itself notes he covers drawbacks too, so it is not presented as settled fact.</p>
+</div>
+<div class="card">
+  <span class="tag contested">Contested</span>
+  <p>Lower pretraining loss directly means a more capable or useful model. The source flags "drawbacks" of loss as a metric, meaning this equivalence does not hold cleanly.</p>
+</div>
+
+<h2>Numbers worth remembering</h2>
+<div class="numbers">
+  <div class="tile"><span class="big">2</span><span class="ctx">frontier labs have now each publicly shared a pretraining loss chart</span></div>
+  <div class="tile"><span class="big">Dec 4</span><span class="ctx">2026, date Anthropic's comparison post went up</span></div>
+  <div class="tile"><span class="big">0</span><span class="ctx">specific loss values given in the post text itself</span></div>
+</div>
+
+<h2>How the mechanism works</h2>
+<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram showing pretraining loss going down while real world capability does not always rise at the same rate">
+  <line x1="30" y1="150" x2="300" y2="150" stroke="var(--line)" stroke-width="2"/>
+  <line x1="30" y1="150" x2="30" y2="20" stroke="var(--line)" stroke-width="2"/>
+  <text x="140" y="172" font-size="11" fill="var(--muted)">training time / compute</text>
+  <text x="10" y="90" font-size="11" fill="var(--muted)" transform="rotate(-90 10 90)">value</text>
+  <path d="M35,30 C100,45 150,90 295,135" fill="none" stroke="var(--accent)" stroke-width="3"/>
+  <text x="200" y="100" font-size="12" fill="var(--accent)" font-weight="700">Pretraining loss (falls smoothly)</text>
+  <path d="M35,140 C120,130 180,80 295,55" fill="none" stroke="var(--text)" stroke-width="3" stroke-dasharray="6,4"/>
+  <text x="140" y="60" font-size="12" fill="var(--text)" font-weight="700">Real capability (uneven, can lag or saturate)</text>
+</svg>
+<p style="font-size:0.85rem;color:var(--muted);">Loss is the solid line, it tends to drop steadily as labs add data and compute. Real world capability, the dashed line, does not move in lockstep, which is the gap Kaplan's "drawbacks" point refers to.</p>
+
+<h2>Explain it to a friend in 30 seconds</h2>
+<p class="script">"OpenAI and Anthropic both just showed off charts of their pretraining loss, basically how well their models predict training data over time. It's a real number and it usually goes down smoothly, which makes it look like clean progress. But low loss doesn't guarantee a smarter or more useful model. It says nothing about safety, real benchmark scores, or whether people actually like using it. So it's a fine way to show you're scaling, but a bad way to prove you're winning."</p>
+
+<h2>Check yourself</h2>
+<details>
+  <summary>Why did Anthropic's CSO publish Anthropic's loss trend right after OpenAI shared theirs?</summary>
+  <p>Likely a response to establish parity and credibility on training progress, matching OpenAI's public signal with one of their own.</p>
+</details>
+<details>
+  <summary>What does "pacing the frontier" mean here?</summary>
+  <p>Using loss trends to judge how fast a lab's models are improving relative to competitors, as a stand-in for who is ahead.</p>
+</details>
+<details>
+  <summary>Why is pretraining loss a flawed way to compare AI labs?</summary>
+  <p>Loss measures prediction accuracy during training, not real-world capability. A model can have great loss numbers while lagging on benchmarks, and loss says nothing about safety, usefulness, or product quality.</p>
+</details>
+
+<footer>
+  Source video: <a href="https://x.com/AnthropicAI/status/2128932614069444731" target="_blank" rel="noopener">x.com/AnthropicAI, Dec 2026</a><br>
+  Brief written: 2026-12-05<br>
+  General background may be dated.
+</footer>
+
+</body>
+</html>
