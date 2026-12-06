@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The crypto flaw two AI labs found and kept quiet</title>
+<style>
+:root{
+  --bg:#f7f5f1;
+  --fg:#1c1c1a;
+  --muted:#5b5a54;
+  --card:#ffffff;
+  --border:#e2ddd3;
+  --accent:#9a4b2f;
+  --accent-soft:#f0e2d8;
+  --established:#2f6b3e;
+  --established-bg:#e4f0e5;
+  --contested:#9a4b2f;
+  --contested-bg:#f6e4da;
+  --view:#5b5a54;
+  --view-bg:#eceae4;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#15140f;
+    --fg:#eee9e0;
+    --muted:#aaa699;
+    --card:#1f1e18;
+    --border:#33312a;
+    --accent:#e0906a;
+    --accent-soft:#3a2a22;
+    --established:#7fc08c;
+    --established-bg:#1f2e22;
+    --contested:#e0906a;
+    --contested-bg:#3a2a22;
+    --view:#aaa699;
+    --view-bg:#2a2821;
+  }
+}
+*{box-sizing:border-box;}
+body{
+  background:var(--bg);
+  color:var(--fg);
+  margin:0;
+  padding:0 16px 48px;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.55;
+}
+main{max-width:720px;margin:0 auto;}
+h1{font-size:1.5rem;line-height:1.3;margin:28px 0 6px;}
+h2{font-size:1.1rem;margin:36px 0 12px;border-bottom:1px solid var(--border);padding-bottom:6px;}
+.standfirst{color:var(--muted);font-size:1rem;margin-bottom:8px;}
+p{margin:10px 0;}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin:12px 0;}
+.card h3{margin:0 0 6px;font-size:1rem;}
+.card .label{font-size:.85rem;color:var(--muted);}
+.timeline{position:relative;margin:16px 0;padding-left:20px;border-left:2px solid var(--border);}
+.timeline .entry{margin-bottom:18px;position:relative;}
+.timeline .entry::before{content:"";position:absolute;left:-26px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--accent);}
+.timeline .when{font-weight:600;font-size:.85rem;color:var(--accent);}
+.timeline .what{margin-top:2px;}
+.tag{display:inline-block;font-size:.75rem;font-weight:600;padding:2px 8px;border-radius:999px;margin-bottom:6px;letter-spacing:.02em;}
+.tag.established{color:var(--established);background:var(--established-bg);}
+.tag.contested{color:var(--contested);background:var(--contested-bg);}
+.tag.view{color:var(--view);background:var(--view-bg);}
+.claim p{margin:4px 0;}
+.claim .why{color:var(--muted);font-size:.9rem;}
+.tiles{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0;}
+.tile{flex:1 1 140px;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;}
+.tile .big{font-size:1.4rem;font-weight:700;color:var(--accent);}
+.tile .ctx{font-size:.85rem;color:var(--muted);margin-top:4px;}
+svg{width:100%;height:auto;display:block;margin:12px 0;}
+.script{background:var(--accent-soft);border-radius:10px;padding:16px;font-size:.98rem;}
+details{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin:10px 0;}
+summary{font-weight:600;cursor:pointer;}
+details p{margin:8px 0 2px;color:var(--muted);}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--border);font-size:.85rem;color:var(--muted);}
+footer a{color:var(--accent);}
+.note{font-size:.8rem;color:var(--muted);}
+</style>
+</head>
+<body>
+<main>
+
+<h1>Two AI labs found a crack in old crypto math, then went to the government instead of the public</h1>
+<p class="standfirst">Why this matters this week: it's the first time AI labs have used unreleased models to surface a real cryptographic weakness, and chosen quiet disclosure over publishing it.</p>
+
+<h2>The situation in 60 seconds</h2>
+<p>While testing unreleased AI models, researchers at Anthropic and OpenAI independently found weaknesses in the math underlying some current internet cryptography. Both labs discovered the same class of flaw without knowing the other was looking. The weaknesses are old, theoretical, and not an active danger right now, and they don't touch the newer post-quantum cryptography (PQC) standards, which are built on different math. Both companies reported the findings to the US government rather than publishing details. On December 2, 2026, the NSA referenced this work in an advisory pushing faster adoption of post-quantum systems. Anthropic and OpenAI are now speeding up their own migration, aiming to finish by the first half of 2027.</p>
+
+<h2>Who wants what</h2>
+
+<div class="card">
+<h3>Anthropic</h3>
+<p><strong>Wants:</strong> Responsible disclosure, faster move to post-quantum crypto, proof that careful AI capability testing works.</p>
+<p class="label"><strong>Leverage:</strong> Direct access to the models and the original findings, plus a working relationship with the US government.</p>
+</div>
+
+<div class="card">
+<h3>OpenAI</h3>
+<p><strong>Wants:</strong> The same disclosure and migration goals, plus shared credibility on the issue.</p>
+<p class="label"><strong>Leverage:</strong> An independent confirmation of the same weakness, which makes the case harder to dismiss.</p>
+</div>
+
+<div class="card">
+<h3>US government / NSA / CISA</h3>
+<p><strong>Wants:</strong> Protect national infrastructure and speed up the national post-quantum transition.</p>
+<p class="label"><strong>Leverage:</strong> Regulatory authority and a public advisory platform.</p>
+</div>
+
+<div class="card">
+<h3>Unnamed foreign or adversarial labs</h3>
+<p><strong>Wants:</strong> Possibly find and exploit the same weaknesses first.</p>
+<p class="label"><strong>Leverage:</strong> Anthropic and OpenAI explicitly note that American labs aren't the only ones capable of this kind of research.</p>
+</div>
+
+<h2>How we got here</h2>
+<div class="timeline">
+  <div class="entry">
+    <div class="when">Recent months, 2026</div>
+    <div class="what">Anthropic and OpenAI separately find cryptographic weaknesses while testing unreleased models.</div>
+  </div>
+  <div class="entry">
+    <div class="when">After discovery</div>
+    <div class="what">Both companies report the findings to the US government and work out how and when to disclose.</div>
+  </div>
+  <div class="entry">
+    <div class="when">December 2, 2026</div>
+    <div class="what">NSA publishes an advisory urging immediate transition to post-quantum cryptography, referencing these discoveries.</div>
+  </div>
+  <div class="entry">
+    <div class="when">Early December 2026</div>
+    <div class="what">Cryptographer Shafi Goldwasser publishes commentary arguing that restricting legitimate research won't stop adversaries from finding the same things.</div>
+  </div>
+  <div class="entry">
+    <div class="when">December 6, 2026</div>
+    <div class="what">Anthropic and OpenAI issue a joint statement, committing to finish their own post-quantum migration by the first half of 2027.</div>
+  </div>
+</div>
+
+<h2>Claims, labeled</h2>
+
+<div class="card claim">
+<span class="tag established">Established</span>
+<p>The weaknesses have always existed in the underlying math.</p>
+<p class="why">Stated directly by both companies as a fact about the nature of the flaw.</p>
+</div>
+
+<div class="card claim">
+<span class="tag established">Established</span>
+<p>These findings do not affect NIST's post-quantum cryptography standards.</p>
+<p class="why">Explicitly stated in the source as a factual clarification, since PQC uses different math.</p>
+</div>
+
+<div class="card claim">
+<span class="tag established">Established</span>
+<p>Migration timelines have been moved up to the first half of 2027.</p>
+<p class="why">Stated as a concrete commitment by both companies in the joint statement.</p>
+</div>
+
+<div class="card claim">
+<span class="tag view">Speaker's view</span>
+<p>The weaknesses are not an immediate threat to the public.</p>
+<p class="why">This is the companies' own risk assessment, not independently verified by an outside party.</p>
+</div>
+
+<div class="card claim">
+<span class="tag view">Speaker's view</span>
+<p>Slowing legitimate AI research won't stop adversaries from making the same discoveries.</p>
+<p class="why">This is cryptographer Shafi Goldwasser's opinion, cited in the statement, not a settled fact.</p>
+</div>
+
+<div class="card claim">
+<span class="tag view">Speaker's view</span>
+<p>Testing models for cryptographic capability before release is best practice.</p>
+<p class="why">This is the companies' own framing of their safety process, not an outcome of external audit.</p>
+</div>
+
+<h2>Numbers worth remembering</h2>
+<div class="tiles">
+  <div class="tile">
+    <div class="big">H1 2027</div>
+    <div class="ctx">New target date for Anthropic and OpenAI to finish migrating their own systems to post-quantum cryptography.</div>
+  </div>
+  <div class="tile">
+    <div class="big">Dec 2</div>
+    <div class="ctx">Date the NSA publicly referenced these discoveries in its post-quantum advisory.</div>
+  </div>
+  <div class="tile">
+    <div class="big">2 labs</div>
+    <div class="ctx">Anthropic and OpenAI found the same class of weakness independently, without coordinating.</div>
+  </div>
+</div>
+
+<h2>The mechanism, visualized</h2>
+<svg viewBox="0 0 320 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Timeline flow from discovery to migration">
+  <style>
+    .box{fill:var(--card);stroke:var(--border);stroke-width:1;}
+    .lbl{font-family:-apple-system,sans-serif;font-size:11px;fill:var(--fg);}
+    .sub{font-family:-apple-system,sans-serif;font-size:9px;fill:var(--muted);}
+    .arrow{stroke:var(--accent);stroke-width:2;marker-end:url(#arrowhead);}
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="var(--accent)"/>
+    </marker>
+  </defs>
+
+  <rect x="20" y="10" width="280" height="40" rx="8" class="box"/>
+  <text x="160" y="27" text-anchor="middle" class="lbl">Unreleased models tested</text>
+  <text x="160" y="41" text-anchor="middle" class="sub">Anthropic and OpenAI, separately</text>
+
+  <line x1="160" y1="50" x2="160" y2="70" class="arrow"/>
+
+  <rect x="20" y="72" width="280" height="40" rx="8" class="box"/>
+  <text x="160" y="89" text-anchor="middle" class="lbl">Same weakness class found</text>
+  <text x="160" y="103" text-anchor="middle" class="sub">Old math flaw, not new, not PQC</text>
+
+  <line x1="160" y1="112" x2="160" y2="132" class="arrow"/>
+
+  <rect x="20" y="134" width="280" height="40" rx="8" class="box"/>
+  <text x="160" y="151" text-anchor="middle" class="lbl">Reported to US government</text>
+  <text x="160" y="165" text-anchor="middle" class="sub">No public exploit details</text>
+
+  <line x1="160" y1="174" x2="160" y2="194" class="arrow"/>
+
+  <rect x="20" y="196" width="280" height="40" rx="8" class="box"/>
+  <text x="160" y="213" text-anchor="middle" class="lbl">NSA advisory, Dec 2, 2026</text>
+  <text x="160" y="227" text-anchor="middle" class="sub">Urges faster PQC adoption</text>
+
+  <line x1="160" y1="236" x2="160" y2="256" class="arrow"/>
+
+  <rect x="20" y="258" width="280" height="38" rx="8" class="box"/>
+  <text x="160" y="275" text-anchor="middle" class="lbl">Migration moved up to H1 2027</text>
+  <text x="160" y="289" text-anchor="middle" class="sub">Critical systems migrated first</text>
+</svg>
+
+<h2>Explain it to a friend in 30 seconds</h2>
+<div class="script">
+<p>"So Anthropic and OpenAI were testing unreleased AI models, and separately, both found the same old weakness in the math behind some current internet encryption. It's not an active danger and it doesn't touch the newer post-quantum standards everyone's already moving toward. Instead of publishing the details, both companies told the US government, and now they're speeding up switching their own systems to post-quantum crypto, aiming to finish by mid-2027."</p>
+</div>
+
+<h2>Check yourself</h2>
+
+<details>
+<summary>Why did Anthropic and OpenAI go to the US government first instead of publishing their findings?</summary>
+<p>They wanted controlled, coordinated disclosure so defenders could act before details became public and exploitable.</p>
+</details>
+
+<details>
+<summary>Why doesn't this affect NIST's post-quantum cryptography standards?</summary>
+<p>PQC standards are built on different mathematical foundations than the systems where the weaknesses were found.</p>
+</details>
+
+<details>
+<summary>Explain to a friend in 30 seconds why two AI companies found the same crypto flaw and kept it quiet.</summary>
+<p>A strong answer covers: AI models tested for capability surfaced an old math weakness in some current cryptography; it's not an immediate danger and doesn't touch new post-quantum standards; both companies reported it to the government and are speeding up migrating their own systems rather than publishing exploit details.</p>
+</details>
+
+<footer>
+<p>Source: <a href="https://www.anthropic.com/news/joint-statement-cryptography">Anthropic and OpenAI joint statement</a>. Brief written 2026-12-06. General background on post-quantum cryptography may be dated.</p>
+</footer>
+
+</main>
+</body>
+</html>
