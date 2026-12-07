@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coinbase's Code Red: Is Your Bitcoin Safe?</title>
+<style>
+:root{
+  --bg:#f7f6f3;
+  --card:#ffffff;
+  --text:#1c1c1c;
+  --muted:#5a5a5a;
+  --border:#e2dfd8;
+  --accent:#b5461f;
+  --accent-bg:#f5e4db;
+  --est-bg:#e4f0e3; --est-text:#2f5f2a;
+  --con-bg:#fbe8d9; --con-text:#8a4a10;
+  --view-bg:#eae4f5; --view-text:#4b3480;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#15130f;
+    --card:#201d18;
+    --text:#ece7df;
+    --muted:#a39a8d;
+    --border:#38332b;
+    --accent:#e07a4a;
+    --accent-bg:#3a2a1f;
+    --est-bg:#1f3322; --est-text:#8fd184;
+    --con-bg:#3a2b17; --con-text:#e3a564;
+    --view-bg:#2b2440; --view-text:#bca6e8;
+  }
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.55;
+}
+main{
+  max-width:720px;
+  margin:0 auto;
+  padding:20px 16px 48px;
+}
+h1{
+  font-size:1.5rem;
+  line-height:1.3;
+  margin:0 0 6px;
+}
+h2{
+  font-size:1.1rem;
+  margin:36px 0 12px;
+  padding-bottom:6px;
+  border-bottom:2px solid var(--border);
+}
+.tagline{
+  color:var(--accent);
+  font-weight:600;
+  font-size:0.95rem;
+  margin:0 0 20px;
+}
+p{margin:0 0 12px;}
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:14px 16px;
+  margin-bottom:12px;
+}
+.card h3{margin:0 0 6px;font-size:1rem;}
+.card .label{
+  font-size:0.8rem;
+  color:var(--muted);
+  font-weight:600;
+}
+.timeline{
+  list-style:none;
+  margin:0;
+  padding:0;
+  border-left:2px solid var(--accent);
+}
+.timeline li{
+  position:relative;
+  padding:0 0 18px 20px;
+}
+.timeline li::before{
+  content:"";
+  position:absolute;
+  left:-6px;
+  top:4px;
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:var(--accent);
+}
+.timeline .when{
+  font-weight:600;
+  font-size:0.85rem;
+  color:var(--accent);
+  display:block;
+}
+.claim{
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:12px 14px;
+  margin-bottom:12px;
+  background:var(--card);
+}
+.tag{
+  display:inline-block;
+  font-size:0.75rem;
+  font-weight:700;
+  padding:2px 9px;
+  border-radius:999px;
+  margin-bottom:6px;
+}
+.tag.est{background:var(--est-bg);color:var(--est-text);}
+.tag.con{background:var(--con-bg);color:var(--con-text);}
+.tag.view{background:var(--view-bg);color:var(--view-text);}
+.claim p{margin:4px 0 0;font-size:0.92rem;color:var(--muted);}
+.claim strong{color:var(--text);font-weight:600;}
+.numgrid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.numtile{
+  background:var(--accent-bg);
+  border-radius:10px;
+  padding:12px;
+}
+.numtile .big{
+  font-size:1.15rem;
+  font-weight:700;
+  color:var(--accent);
+  display:block;
+  margin-bottom:4px;
+}
+.numtile .ctx{
+  font-size:0.8rem;
+  color:var(--muted);
+}
+svg{width:100%;height:auto;display:block;margin:10px 0;}
+.script{
+  background:var(--accent-bg);
+  border-left:4px solid var(--accent);
+  border-radius:8px;
+  padding:14px 16px;
+  font-style:italic;
+}
+details{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:10px 14px;
+  margin-bottom:10px;
+}
+summary{
+  font-weight:600;
+  cursor:pointer;
+}
+details p{margin:8px 0 0;color:var(--muted);}
+footer{
+  margin-top:40px;
+  padding-top:16px;
+  border-top:1px solid var(--border);
+  font-size:0.82rem;
+  color:var(--muted);
+}
+footer a{color:var(--accent);}
+.note{
+  font-size:0.8rem;
+  color:var(--muted);
+  margin-top:-4px;
+}
+</style>
+</head>
+<body>
+<main>
+
+<h1>Coinbase's Reported Code Red: Is Your Bitcoin Really Safe?</h1>
+<p class="tagline">Bitcoin just fell from $125,000 to the low $40,000s, and the scariest headline wasn't the price.</p>
+
+<h2>The situation in 60 seconds</h2>
+<p>Over the weekend, Bitcoin crashed from around $125,000 down into the low $40,000s before settling near $46,410. Most of that move was leveraged traders getting forced out of positions as fear spread, not a single event. The fear got worse after Coinbase's CEO, Brian Armstrong, declared a security "Code Red," tied to worry that advancing AI could one day break the cryptography that protects crypto wallets. He admitted there is no immediate threat, comparing it to an invading force still far from the border. Meanwhile, large leveraged holders, especially Michael Saylor's MicroStrategy, are sitting on huge paper losses, which makes the whole market more fragile if prices keep sliding.</p>
+
+<h2>Who wants what</h2>
+
+<div class="card">
+<h3>Coinbase / Brian Armstrong</h3>
+<p><strong>Wants:</strong> Get ahead of a future crypto-security crisis without triggering panic.</p>
+<p class="label">Leverage: Controls roughly $377 billion in customer Bitcoin in custody and sets industry tone.</p>
+</div>
+
+<div class="card">
+<h3>Michael Saylor / MicroStrategy</h3>
+<p><strong>Wants:</strong> A Bitcoin price recovery to offset paper losses.</p>
+<p class="label">Leverage: Holds 852,500 BTC, but heavy leverage makes the position a risk amplifier for the whole market.</p>
+</div>
+
+<div class="card">
+<h3>NSA / US government</h3>
+<p><strong>Wants:</strong> Get ahead of cryptographic vulnerabilities before adversaries exploit them.</p>
+<p class="label">Leverage: Regulatory and national security authority; can prompt AI labs to pause related research.</p>
+</div>
+
+<div class="card">
+<h3>AI labs (Anthropic, Google)</h3>
+<p><strong>Wants:</strong> Balance open research against security risk.</p>
+<p class="label">Leverage: Control the frontier AI capabilities that could theoretically break existing cryptography.</p>
+</div>
+
+<div class="card">
+<h3>Retail and institutional investors</h3>
+<p><strong>Wants:</strong> Price stability or a buying opportunity.</p>
+<p class="label">Leverage: Collective buying or selling, often amplified by leverage, moves price sharply.</p>
+</div>
+
+<h2>How we got here</h2>
+<ul class="timeline">
+<li><span class="when">October 2026</span>Anthropic pauses cryptography-related research at the NSA's request.</li>
+<li><span class="when">November 2026</span>Google halts cryptography research; Anthropic raises post-quantum security concerns.</li>
+<li><span class="when">December 2, 2026</span>NSA warns that AI advances pose a significant threat to existing cryptographic systems.</li>
+<li><span class="when">December 4, 2026</span>Bitcoin drops 14% to $43,000 following the NSA warning.</li>
+<li><span class="when">Weekend before December 7, 2026</span>Bitcoin falls further intraday to $41,000-43,000 before settling near $46,410; Coinbase declares "Code Red."</li>
+</ul>
+
+<h2>Claims, sorted by how solid they are</h2>
+
+<div class="claim">
+<span class="tag con">Contested</span>
+<p><strong>AI or quantum computing could soon break Bitcoin's cryptography.</strong> Coinbase's own CEO said there is no immediate threat. This is a flagged future risk, not a proven break.</p>
+</div>
+
+<div class="claim">
+<span class="tag est">Established</span>
+<p><strong>Coinbase declared a "Code Red."</strong> Directly reported and discussed, sourced to Yahoo Finance by the panel.</p>
+</div>
+
+<div class="claim">
+<span class="tag est">Established</span>
+<p><strong>NSA warned on December 2, 2026 that AI poses a significant threat to cryptographic systems.</strong> Stated plainly as a government warning in the timeline.</p>
+</div>
+
+<div class="claim">
+<span class="tag view">Speaker's view</span>
+<p><strong>The crash was caused by fear and leverage, not an actual hack.</strong> This is Tom Ellsworth's interpretation. No confirmed exploit or stolen funds tied to AI-broken cryptography was reported.</p>
+</div>
+
+<div class="claim">
+<span class="tag view">Speaker's view</span>
+<p><strong>Institutions will keep buying Bitcoin to project stability.</strong> Marisa's prediction, not backed by data in the segment.</p>
+</div>
+
+<div class="claim">
+<span class="tag est">Established</span>
+<p><strong>MicroStrategy is down roughly 88 percent from peak with about $27 billion in paper losses.</strong> Given with specific figures: 852,500 BTC at an average cost of $75,424 per coin.</p>
+</div>
+
+<h2>Numbers worth remembering</h2>
+<div class="numgrid">
+<div class="numtile"><span class="big">$125k &rarr; ~$46.4k</span><span class="ctx">Bitcoin's weekend price range, dipping as low as $41,000-43,000</span></div>
+<div class="numtile"><span class="big">852,500 BTC</span><span class="ctx">MicroStrategy's holding, avg cost $75,424 per coin, about $27B paper loss</span></div>
+<div class="numtile"><span class="big">$377 billion</span><span class="ctx">Bitcoin held in custody by Coinbase</span></div>
+<div class="numtile"><span class="big">Fear &amp; Greed: 34</span><span class="ctx">Plus VIX at 23, both pointing to elevated market fear</span></div>
+<div class="numtile"><span class="big">14% drop</span><span class="ctx">Fall to $43,000 by December 4, following the NSA warning</span></div>
+</div>
+
+<h2>How the price fell</h2>
+<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bar chart showing Bitcoin falling from $125,000 to $46,410 over the weekend">
+  <line x1="30" y1="10" x2="30" y2="170" stroke="currentColor" stroke-opacity="0.3"/>
+  <line x1="30" y1="170" x2="310" y2="170" stroke="currentColor" stroke-opacity="0.3"/>
+  <rect x="40" y="18" width="40" height="152" fill="#b5461f" opacity="0.9"/>
+  <text x="60" y="190" font-size="9" text-anchor="middle" fill="currentColor">Fri</text>
+  <text x="60" y="14" font-size="9" text-anchor="middle" fill="currentColor">$125k</text>
+
+  <rect x="100" y="79" width="40" height="91" fill="#b5461f" opacity="0.75"/>
+  <text x="120" y="190" font-size="9" text-anchor="middle" fill="currentColor">Sat</text>
+  <text x="120" y="75" font-size="9" text-anchor="middle" fill="currentColor">$65k</text>
+
+  <rect x="160" y="121" width="40" height="49" fill="#b5461f" opacity="0.6"/>
+  <text x="180" y="190" font-size="9" text-anchor="middle" fill="currentColor">Sun low</text>
+  <text x="180" y="117" font-size="9" text-anchor="middle" fill="currentColor">$42k</text>
+
+  <rect x="220" y="110" width="40" height="60" fill="#b5461f" opacity="0.6"/>
+  <text x="240" y="190" font-size="9" text-anchor="middle" fill="currentColor">Mon</text>
+  <text x="240" y="106" font-size="9" text-anchor="middle" fill="currentColor">$46.4k</text>
+
+  <text x="170" y="8" font-size="9" text-anchor="middle" fill="currentColor" opacity="0.6">Not to scale, bars sized to figures in the brief</text>
+</svg>
+
+<h2>Explain it to a friend in 30 seconds</h2>
+<p class="script">"Bitcoin crashed over the weekend, from $125,000 down to the low $40,000s, settling around $46,400. Most of that was leveraged traders getting wiped out as fear spread. It got worse because Coinbase's CEO called a security Code Red over AI possibly breaking crypto's encryption someday, but he was clear there's no actual threat right now, just a warning to get ahead of. So the price drop was real, the hack wasn't."</p>
+
+<h2>Check yourself</h2>
+
+<details>
+<summary>Why did Coinbase declare a "Code Red" this week?</summary>
+<p>It is about AI potentially breaking the cryptography that secures wallets someday, a future risk flagged by the NSA and AI labs pausing related research. Coinbase's own CEO said there is no immediate threat.</p>
+</details>
+
+<details>
+<summary>Who are the main players reacting to this scare, and what does each want?</summary>
+<p>Coinbase/Armstrong wants to get ahead of the risk without panicking users. Saylor/MicroStrategy wants price recovery despite heavy leverage. The NSA wants cryptographic systems secured before AI breaks them. AI labs are balancing research against security. Investors want stability or a buying opportunity.</p>
+</details>
+
+<details>
+<summary>Why did Bitcoin actually crash this weekend?</summary>
+<p>Leveraged positions unwound into fear, with price falling from $125,000 to the low $40,000s before settling near $46,410. Coinbase's security warning fed the panic, even though no actual hack was confirmed.</p>
+</details>
+
+<footer>
+<p>Source video: <a href="https://www.youtube.com/watch?v=mSk8ZeBrOBs" target="_blank" rel="noopener">Coinbase's Reported Code Red (Valuetainment)</a><br>
+Brief written: 2026-12-07<br>
+General background may be dated.</p>
+</footer>
+
+</main>
+</body>
+</html>
