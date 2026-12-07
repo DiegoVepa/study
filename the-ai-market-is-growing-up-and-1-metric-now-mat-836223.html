@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revenue Run Rate: The New AI Metric</title>
+<style>
+:root{
+  --bg:#f7f5f1;
+  --card:#ffffff;
+  --text:#1b1b1b;
+  --muted:#5a5a5a;
+  --accent:#b5462a;
+  --line:#e2ddd3;
+  --established:#2f6f3e;
+  --contested:#b5462a;
+  --speaker:#8a6d00;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#151412;
+    --card:#201f1c;
+    --text:#eceae5;
+    --muted:#a8a39a;
+    --accent:#e07a52;
+    --line:#39352e;
+    --established:#6fbf7f;
+    --contested:#e07a52;
+    --speaker:#d9b84a;
+  }
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.55;
+}
+main{
+  max-width:720px;
+  margin:0 auto;
+  padding:16px;
+}
+h1{
+  font-size:1.5rem;
+  margin:0 0 4px;
+  line-height:1.25;
+}
+.tagline{
+  color:var(--accent);
+  font-weight:600;
+  margin:0 0 24px;
+  font-size:0.95rem;
+}
+h2{
+  font-size:1.05rem;
+  border-top:1px solid var(--line);
+  padding-top:20px;
+  margin-top:28px;
+  margin-bottom:12px;
+}
+p{margin:0 0 12px;}
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:14px;
+  margin-bottom:10px;
+}
+.card h3{
+  margin:0 0 6px;
+  font-size:0.98rem;
+}
+.card .label{
+  font-size:0.82rem;
+  color:var(--muted);
+  display:block;
+  margin-bottom:2px;
+}
+.timeline{
+  list-style:none;
+  margin:0;
+  padding:0;
+  border-left:2px solid var(--accent);
+}
+.timeline li{
+  position:relative;
+  padding:0 0 18px 18px;
+}
+.timeline li::before{
+  content:"";
+  position:absolute;
+  left:-6px;
+  top:4px;
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:var(--accent);
+}
+.timeline .when{
+  font-weight:600;
+  font-size:0.88rem;
+  color:var(--muted);
+  display:block;
+}
+.claim{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:14px;
+  margin-bottom:10px;
+}
+.tag{
+  display:inline-block;
+  font-size:0.72rem;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:0.03em;
+  padding:3px 8px;
+  border-radius:5px;
+  margin-bottom:8px;
+}
+.tag.established{background:rgba(47,111,62,0.15);color:var(--established);}
+.tag.contested{background:rgba(181,70,42,0.15);color:var(--contested);}
+.tag.speaker{background:rgba(138,109,0,0.15);color:var(--speaker);}
+.claim p{margin:0;}
+.claim .reason{color:var(--muted);font-size:0.9rem;margin-top:6px;}
+.numbers{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.tile{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:12px;
+}
+.tile .big{
+  font-size:1.3rem;
+  font-weight:700;
+  color:var(--accent);
+  display:block;
+}
+.tile .ctx{
+  font-size:0.82rem;
+  color:var(--muted);
+}
+svg{width:100%;height:auto;display:block;}
+.script{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-left:4px solid var(--accent);
+  border-radius:8px;
+  padding:14px;
+  font-size:0.95rem;
+}
+details{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:12px 14px;
+  margin-bottom:10px;
+}
+summary{
+  font-weight:600;
+  cursor:pointer;
+}
+details p{margin-top:10px;margin-bottom:0;color:var(--muted);}
+footer{
+  margin-top:32px;
+  padding-top:16px;
+  border-top:1px solid var(--line);
+  font-size:0.82rem;
+  color:var(--muted);
+}
+footer a{color:var(--accent);}
+.note{font-size:0.82rem;color:var(--muted);margin-top:4px;}
+</style>
+</head>
+<body>
+<main>
+
+<h1>Revenue run rate just became the metric that decides AI valuations</h1>
+<p class="tagline">Why this matters this week: investors stopped paying for a story and started paying for the number on the revenue chart.</p>
+
+<h2>The situation in 60 seconds</h2>
+<p>AI investors used to fund potential. Now they are pricing deals mainly on revenue run rate, which is a company's most recent month or quarter of revenue multiplied out to a yearly figure. Cognition's valuation nearly doubled in three months, from $48 billion to $78 billion, as its run rate reportedly passed $1.4 billion. Meanwhile OpenAI, the clear market leader, reportedly saw its run rate stall for two months, and its new funding round shrank by $10 billion. At the early stage, startups like Lovable, Higgsfield, and Microagi are now racing to hit $100 million in run rate within months of launching, and that speed is becoming the new bragging right among founders.</p>
+
+<h2>Who wants what</h2>
+
+<div class="card">
+<span class="label">Cognition</span>
+<h3>Wants: a higher valuation and continued investor confidence</h3>
+<p>Leverage: a fast-growing run rate reportedly past $1.4 billion.</p>
+</div>
+
+<div class="card">
+<span class="label">OpenAI</span>
+<h3>Wants: to hold or grow its valuation in a new funding round</h3>
+<p>Leverage: market-leading brand and scale, weakened by a reportedly flat run rate.</p>
+</div>
+
+<div class="card">
+<span class="label">Early-stage startups (Lovable, Higgsfield, Microagi)</span>
+<h3>Wants: to prove fast monetization and attract funding</h3>
+<p>Leverage: speed to a $100 million run rate milestone.</p>
+</div>
+
+<div class="card">
+<span class="label">AI investors and VCs</span>
+<h3>Wants: proof of durable revenue before deploying more capital</h3>
+<p>Leverage: control over deal terms, and the willingness to shrink a round when growth disappoints.</p>
+</div>
+
+<h2>How we got here</h2>
+<ul class="timeline">
+<li><span class="when">Earlier in 2026</span>Cognition is valued at $48 billion.</li>
+<li><span class="when">3 months later</span>Cognition's valuation reaches $78 billion as its run rate passes $1.4 billion.</li>
+<li><span class="when">Past 2 months</span>OpenAI's revenue run rate reportedly stays flat.</li>
+<li><span class="when">Recently</span>OpenAI's funding round reportedly shrinks by $10 billion.</li>
+<li><span class="when">About 6 to 8 months after launch</span>Lovable, Higgsfield, and Microagi each reportedly hit $100 million in run rate.</li>
+</ul>
+
+<h2>Claims, sorted by how solid they are</h2>
+
+<div class="claim">
+<span class="tag established">Established</span>
+<p>Cognition's valuation moved from $48 billion to $78 billion in 3 months.</p>
+<p class="reason">Stated directly as a factual figure in the source reel.</p>
+</div>
+
+<div class="claim">
+<span class="tag contested">Contested</span>
+<p>Cognition's run rate passed $1.4 billion.</p>
+<p class="reason">Presented as fact, but private AI companies' run rate figures are usually self-reported and not independently audited.</p>
+</div>
+
+<div class="claim">
+<span class="tag contested">Contested</span>
+<p>OpenAI's run rate stayed flat for 2 months, and its funding round shrank by $10 billion.</p>
+<p class="reason">Both framed with "reportedly," meaning they come from unnamed sources, not confirmed company data.</p>
+</div>
+
+<div class="claim">
+<span class="tag contested">Contested</span>
+<p>Lovable, Higgsfield, and Microagi each hit $100 million run rate within 6 to 8 months.</p>
+<p class="reason">Early-stage run rate claims are commonly self-disclosed by the companies themselves and can reflect short-term spikes rather than steady income.</p>
+</div>
+
+<div class="claim">
+<span class="tag speaker">Speaker's view</span>
+<p>Revenue run rate is now the single most important metric for AI valuations, and revenue itself has become the new vanity metric for founders.</p>
+<p class="reason">This is the video's framing and closing interpretation, not a verified industry-wide standard.</p>
+</div>
+
+<h2>Numbers worth remembering</h2>
+<div class="numbers">
+<div class="tile">
+<span class="big">$48B to $78B</span>
+<span class="ctx">Cognition's valuation jump in 3 months</span>
+</div>
+<div class="tile">
+<span class="big">$1.4B</span>
+<span class="ctx">Cognition's reported run rate</span>
+</div>
+<div class="tile">
+<span class="big">$10B</span>
+<span class="ctx">How much OpenAI's funding round reportedly shrank</span>
+</div>
+<div class="tile">
+<span class="big">$100M</span>
+<span class="ctx">Run rate milestone Lovable (8 mo), Higgsfield (7 mo), Microagi (6 mo) each claim to have hit</span>
+</div>
+</div>
+
+<h2>The mechanism, in one picture</h2>
+<svg viewBox="0 0 320 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Chart comparing run rate change to valuation change for Cognition and OpenAI, plus months to $100M run rate for three early startups">
+<style>
+  text{font-family:-apple-system,Helvetica,Arial,sans-serif;fill:currentColor;}
+  .ax{stroke:#8a857a;stroke-width:1;}
+  .bar1{fill:#2f6f3e;}
+  .bar2{fill:#b5462a;}
+</style>
+<text x="10" y="18" font-size="12" font-weight="700">Run rate up, valuation up</text>
+<line class="ax" x1="40" y1="30" x2="40" y2="110"/>
+<line class="ax" x1="40" y1="110" x2="300" y2="110"/>
+<rect x="60" y="100" width="40" height="10" class="bar1"/>
+<text x="60" y="95" font-size="10">Run rate +$1.4B</text>
+<rect x="60" y="40" width="80" height="10" class="bar2"/>
+<text x="60" y="35" font-size="10">Valuation +$30B</text>
+<text x="60" y="122" font-size="10" fill="#5a5a5a">Cognition, 3 months</text>
+
+<text x="10" y="150" font-size="12" font-weight="700">Run rate flat, valuation down</text>
+<line class="ax" x1="40" y1="162" x2="40" y2="200"/>
+<line class="ax" x1="40" y1="200" x2="300" y2="200"/>
+<rect x="60" y="190" width="10" height="10" class="bar1"/>
+<text x="75" y="198" font-size="10">Run rate: flat, 2 months</text>
+<rect x="60" y="170" width="50" height="10" class="bar2"/>
+<text x="115" y="178" font-size="10">Round shrinks $10B</text>
+<text x="60" y="212" font-size="10" fill="#5a5a5a">OpenAI</text>
+
+<text x="10" y="240" font-size="12" font-weight="700">Race to $100M run rate</text>
+<line class="ax" x1="40" y1="250" x2="300" y2="250"/>
+<rect x="60" y="238" width="60" height="8" class="bar1"/>
+<text x="125" y="245" font-size="10">Microagi, 6 mo</text>
+<rect x="60" y="222" width="70" height="8" class="bar1"/>
+<text x="135" y="229" font-size="10">Higgsfield, 7 mo</text>
+<rect x="60" y="206" width="80" height="8" class="bar1"/>
+<text x="145" y="213" font-size="10">Lovable, 8 mo</text>
+</svg>
+
+<h2>Explain it to a friend in 30 seconds</h2>
+<p class="script">"Run rate just means you take last month's revenue and multiply it by twelve to see what a company would earn in a year if nothing changed. AI investors used to fund big stories about the future. Now they want that number, fast. Cognition's run rate passed $1.4 billion and its valuation nearly doubled in three months. But OpenAI's run rate reportedly sat flat for two months, and its new funding round shrank by $10 billion, even though it's the market leader. So now even brand-new startups like Lovable, Higgsfield, and Microagi are racing to hit $100 million in run rate within months, because that speed is the new flex. The catch: run rate can be inflated by a one-time deal or a short spike, so a high number doesn't always mean steady, repeatable income."</p>
+
+<h2>Check yourself</h2>
+
+<details>
+<summary>Why are investors now valuing AI startups mainly on revenue run rate instead of hype?</summary>
+<p>Because growth stories alone no longer justify huge valuations. Investors want proof of real, fast-growing revenue before committing more capital.</p>
+</details>
+
+<details>
+<summary>Why did OpenAI's funding round shrink even though it is the clear market leader?</summary>
+<p>Because its revenue run rate reportedly stayed flat for two months, showing that even leaders lose pricing power once growth stalls.</p>
+</details>
+
+<details>
+<summary>What is the one thing to remember about run rate itself, not just the examples?</summary>
+<p>Run rate is just last month's or quarter's revenue projected out for a year. It can include one-time deals or heavy discounting, so a high run rate doesn't guarantee durable, repeatable income.</p>
+</details>
+
+<p class="note">Open question worth sitting with: if run rate is the new flashy number, how do you tell a durable run rate from one inflated by a short-term spike?</p>
+
+<footer>
+Source video: <a href="https://www.instagram.com/reel/DgoI4H9pD4q/">instagram.com/reel/DgoI4H9pD4q</a> by Atlas Berry (@atlasberry008).<br>
+Brief written: 2026-12-07.<br>
+General background may be dated.
+</footer>
+
+</main>
+</body>
+</html>
