@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fed Rate Hike: Economists vs. Trump</title>
+<style>
+:root{
+  --bg:#faf8f4;
+  --card:#ffffff;
+  --text:#1c1b19;
+  --muted:#5c5852;
+  --accent:#9a4b2f;
+  --border:#e4ddd2;
+  --established:#2f6b3a;
+  --contested:#9a4b2f;
+  --speaker:#8a6d00;
+  --chiptext:#ffffff;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#15130f;
+    --card:#201e18;
+    --text:#f2eee5;
+    --muted:#b8b1a4;
+    --accent:#e08a5f;
+    --border:#39352b;
+    --established:#6fbf7a;
+    --contested:#e08a5f;
+    --speaker:#e0c45f;
+    --chiptext:#15130f;
+  }
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.55;
+}
+main{
+  max-width:720px;
+  margin:0 auto;
+  padding:16px;
+}
+h1{
+  font-size:1.5rem;
+  line-height:1.3;
+  margin:0 0 6px;
+}
+h2{
+  font-size:1.1rem;
+  margin:28px 0 10px;
+  border-bottom:1px solid var(--border);
+  padding-bottom:6px;
+}
+.subtitle{
+  color:var(--muted);
+  font-size:0.95rem;
+  margin:0 0 20px;
+}
+p{margin:0 0 12px;}
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:14px 16px;
+  margin-bottom:12px;
+}
+.player-name{
+  font-weight:600;
+  margin-bottom:4px;
+}
+.player-label{
+  font-size:0.78rem;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:0.03em;
+}
+.timeline{
+  position:relative;
+  margin-left:10px;
+  padding-left:20px;
+  border-left:2px solid var(--border);
+}
+.timeline-item{
+  margin-bottom:18px;
+  position:relative;
+}
+.timeline-item::before{
+  content:"";
+  position:absolute;
+  left:-26px;
+  top:4px;
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:var(--accent);
+}
+.timeline-when{
+  font-weight:600;
+  font-size:0.85rem;
+  color:var(--muted);
+}
+.claim{
+  margin-bottom:14px;
+  padding:12px 14px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:var(--card);
+}
+.label-chip{
+  display:inline-block;
+  font-size:0.72rem;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:0.03em;
+  padding:3px 9px;
+  border-radius:999px;
+  color:var(--chiptext);
+  margin-bottom:8px;
+}
+.label-established{background:var(--established);}
+.label-contested{background:var(--contested);}
+.label-speaker{background:var(--speaker);}
+.claim-text{
+  font-weight:600;
+  margin-bottom:4px;
+}
+.claim-note{
+  color:var(--muted);
+  font-size:0.92rem;
+}
+.tiles{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.tile{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:14px 16px;
+}
+.tile-num{
+  font-size:1.05rem;
+  font-weight:700;
+  color:var(--accent);
+  margin-bottom:4px;
+}
+.tile-context{
+  color:var(--muted);
+  font-size:0.92rem;
+}
+svg{
+  width:100%;
+  height:auto;
+  display:block;
+  margin:10px 0;
+}
+.script-box{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-left:4px solid var(--accent);
+  border-radius:8px;
+  padding:14px 16px;
+  font-style:italic;
+}
+details{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:12px 16px;
+  margin-bottom:12px;
+}
+summary{
+  font-weight:600;
+  cursor:pointer;
+}
+details p{
+  margin:10px 0 0;
+  color:var(--muted);
+}
+footer{
+  margin-top:32px;
+  padding-top:16px;
+  border-top:1px solid var(--border);
+  color:var(--muted);
+  font-size:0.85rem;
+}
+footer a{
+  color:var(--accent);
+}
+.note-bg{
+  font-size:0.85rem;
+  color:var(--muted);
+  margin-top:4px;
+}
+</style>
+</head>
+<body>
+<main>
+
+<h1>Almost every economist expects a Fed rate hike. Trump says otherwise.</h1>
+<p class="subtitle">Why this matters this week: it is another round in a recurring fight over who really calls the shots on interest rates.</p>
+
+<h2>The situation in 60 seconds</h2>
+<p>Bloomberg reports that nearly all economists expect the Federal Reserve to raise interest rates. President Trump is making a different argument. The post does not explain what his reasoning is, only that it breaks from the mainstream view. This fits a pattern: Trump has repeatedly pushed back on the Fed in the past, usually favoring lower rates over higher ones.</p>
+
+<h2>Who wants what</h2>
+
+<div class="card">
+  <div class="player-name">Federal Reserve</div>
+  <div class="player-label">Wants</div>
+  <p>To set rate policy based on its own reading of inflation and employment data.</p>
+  <div class="player-label">Leverage</div>
+  <p>Independent legal authority over monetary policy decisions.</p>
+</div>
+
+<div class="card">
+  <div class="player-name">Economists (broad consensus)</div>
+  <div class="player-label">Wants</div>
+  <p>Accurate forecasting based on standard economic indicators.</p>
+  <div class="player-label">Leverage</div>
+  <p>They shape market expectations and the public narrative around the decision.</p>
+</div>
+
+<div class="card">
+  <div class="player-name">Donald Trump</div>
+  <div class="player-label">Wants</div>
+  <p>An outcome that matches his own economic argument. The post does not spell out what that argument is.</p>
+  <div class="player-label">Leverage</div>
+  <p>Public pressure and a long history of publicly challenging Fed decisions.</p>
+</div>
+
+<h2>How we got here</h2>
+<div class="timeline">
+  <div class="timeline-item">
+    <div class="timeline-when">Ongoing</div>
+    <p>The Fed sets rates at scheduled meetings based on inflation and labor market data.</p>
+  </div>
+  <div class="timeline-item">
+    <div class="timeline-when">First Trump term and beyond</div>
+    <p>Trump has a track record of publicly pressuring the Fed and its chair over rate decisions.</p>
+  </div>
+  <div class="timeline-item">
+    <div class="timeline-when">December 7, 2026</div>
+    <p>Bloomberg posts that almost all economists expect a hike, while Trump argues differently. No further detail is given in the post itself.</p>
+  </div>
+</div>
+
+<h2>Claims</h2>
+
+<div class="claim">
+  <span class="label-chip label-established">Established</span>
+  <div class="claim-text">Almost all economists expect a Fed rate hike.</div>
+  <div class="claim-note">Stated directly in the Bloomberg post as the consensus view.</div>
+</div>
+
+<div class="claim">
+  <span class="label-chip label-established">Established</span>
+  <div class="claim-text">Trump is making a different argument than that consensus.</div>
+  <div class="claim-note">Stated directly in the headline, though the content of his argument is not given.</div>
+</div>
+
+<div class="claim">
+  <span class="label-chip label-contested">Contested</span>
+  <div class="claim-text">What exactly Trump's argument is.</div>
+  <div class="claim-note">Not disclosed in this source. Only the full article behind the link would explain it.</div>
+</div>
+
+<h2>Numbers worth remembering</h2>
+<div class="tiles">
+  <div class="tile">
+    <div class="tile-num">Near 100% consensus</div>
+    <div class="tile-context">The post frames "almost all economists" as expecting a hike, no exact percentage given.</div>
+  </div>
+  <div class="tile">
+    <div class="tile-num">1 dissenting voice</div>
+    <div class="tile-context">Trump's position stands apart from that near unanimous view.</div>
+  </div>
+  <div class="tile">
+    <div class="tile-num">0.25 points, typically</div>
+    <div class="tile-context">General background, not this source: Fed moves usually come in quarter point steps.</div>
+  </div>
+</div>
+
+<h2>The mechanism, visualized</h2>
+<svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram showing economist consensus pointing to a rate hike while Trump argues a different direction">
+  <rect x="10" y="20" width="140" height="40" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.3"/>
+  <text x="80" y="44" text-anchor="middle" font-size="12" fill="currentColor">Shared data</text>
+
+  <line x1="80" y1="60" x2="80" y2="90" stroke="currentColor" stroke-opacity="0.4" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="10" y="90" width="140" height="40" rx="8" fill="#9a4b2f" fill-opacity="0.15" stroke="#9a4b2f"/>
+  <text x="80" y="114" text-anchor="middle" font-size="12" fill="currentColor">Almost all economists</text>
+
+  <line x1="150" y1="110" x2="190" y2="150" stroke="currentColor" stroke-opacity="0.4" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="190" y="150" width="120" height="30" rx="8" fill="#2f6b3a" fill-opacity="0.2" stroke="#2f6b3a"/>
+  <text x="250" y="170" text-anchor="middle" font-size="12" fill="currentColor">Forecast: rate hike</text>
+
+  <rect x="170" y="10" width="140" height="40" rx="8" fill="#8a6d00" fill-opacity="0.15" stroke="#8a6d00"/>
+  <text x="240" y="34" text-anchor="middle" font-size="12" fill="currentColor">Trump's argument</text>
+
+  <line x1="240" y1="50" x2="250" y2="150" stroke="#8a6d00" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrow-amber)"/>
+
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="currentColor" fill-opacity="0.5"/>
+    </marker>
+    <marker id="arrow-amber" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#8a6d00"/>
+    </marker>
+  </defs>
+</svg>
+<p class="note-bg">Same inputs tend to produce the same forecast. Trump's argument runs on a separate track, cutting toward the same decision point from a different direction.</p>
+
+<h2>Explain it to a friend in 30 seconds</h2>
+<div class="script-box">
+  "The Fed sets interest rates, and almost every economist expects them to raise rates soon. Higher rates mean borrowing gets more expensive, which usually slows spending. Trump is arguing against that outcome, though we don't know his exact reasoning yet. The Fed is supposed to be independent of the White House specifically so politics doesn't drive that call, which is why this kind of public disagreement keeps coming up."
+</div>
+
+<h2>Check yourself</h2>
+
+<details>
+  <summary>Why would almost all economists agree on a Fed rate hike at the same time?</summary>
+  <p>They typically rely on shared data like inflation and employment reports, so similar inputs produce similar forecasts.</p>
+</details>
+
+<details>
+  <summary>Why might a president want the Fed to move differently than economists expect?</summary>
+  <p>Presidents often prioritize short-term growth, borrowing costs, or political optics over the Fed's inflation-focused mandate.</p>
+</details>
+
+<details>
+  <summary>Explain to a friend in 30 seconds why Fed rate decisions matter to someone running a small business.</summary>
+  <p>A strong answer covers: rates set the cost of borrowing, higher rates mean pricier loans and slower spending, lower rates make borrowing cheaper, and the Fed is supposed to be independent from political pressure to keep inflation in check.</p>
+</details>
+
+<footer>
+  <p>Source video: <a href="https://x.com/business/status/2129956641038598526" target="_blank" rel="noopener">Bloomberg (@business) on X</a></p>
+  <p>Brief written: 2026-12-08</p>
+  <p>General background may be dated.</p>
+</footer>
+
+</main>
+</body>
+</html>
