@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A24 and the AI money</title>
+<style>
+:root{
+  --bg:#faf8f4;
+  --text:#1c1a17;
+  --muted:#5c564c;
+  --card:#ffffff;
+  --border:#e4ddd1;
+  --accent:#9a4b2f;
+  --est-bg:#e7f0e3;
+  --est-text:#2f5a2a;
+  --con-bg:#fbe9d8;
+  --con-text:#8a4d14;
+  --view-bg:#eee3f2;
+  --view-text:#5b3270;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#15130f;
+    --text:#ecE7dd;
+    --muted:#a69d8e;
+    --card:#1f1c17;
+    --border:#332e26;
+    --accent:#e08a5f;
+    --est-bg:#20321d;
+    --est-text:#8fcf84;
+    --con-bg:#3a2a14;
+    --con-text:#e0a85f;
+    --view-bg:#2c2232;
+    --view-text:#cfa6e6;
+  }
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.55;
+}
+main{
+  max-width:720px;
+  margin:0 auto;
+  padding:20px 16px 48px;
+}
+h1{
+  font-size:1.5rem;
+  line-height:1.3;
+  margin:0 0 6px;
+}
+h2{
+  font-size:1.05rem;
+  margin:36px 0 12px;
+  color:var(--accent);
+  border-bottom:1px solid var(--border);
+  padding-bottom:6px;
+}
+.subtitle{
+  color:var(--muted);
+  font-size:0.95rem;
+  margin:0 0 4px;
+}
+p{margin:0 0 12px;}
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:14px 16px;
+  margin-bottom:12px;
+}
+.card h3{
+  margin:0 0 6px;
+  font-size:1rem;
+}
+.card .label{
+  font-size:0.8rem;
+  color:var(--muted);
+  display:block;
+  margin-top:4px;
+}
+.timeline{
+  position:relative;
+  margin:0;
+  padding-left:20px;
+  border-left:2px solid var(--border);
+}
+.timeline-item{
+  position:relative;
+  margin-bottom:18px;
+  padding-left:14px;
+}
+.timeline-item::before{
+  content:"";
+  position:absolute;
+  left:-24px;
+  top:4px;
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:var(--accent);
+}
+.timeline-when{
+  font-weight:600;
+  font-size:0.85rem;
+  color:var(--accent);
+  display:block;
+  margin-bottom:2px;
+}
+.claim{
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:14px 16px;
+  margin-bottom:12px;
+  background:var(--card);
+}
+.tag{
+  display:inline-block;
+  font-size:0.75rem;
+  font-weight:600;
+  padding:3px 9px;
+  border-radius:999px;
+  margin-bottom:8px;
+}
+.tag.est{background:var(--est-bg);color:var(--est-text);}
+.tag.con{background:var(--con-bg);color:var(--con-text);}
+.tag.view{background:var(--view-bg);color:var(--view-text);}
+.claim p{margin:0;}
+.claim .why{
+  color:var(--muted);
+  font-size:0.88rem;
+  margin-top:6px;
+}
+.numbers{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.num-tile{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:14px 10px;
+  text-align:center;
+}
+.num-tile .big{
+  font-size:1.3rem;
+  font-weight:700;
+  color:var(--accent);
+  display:block;
+}
+.num-tile .ctx{
+  font-size:0.78rem;
+  color:var(--muted);
+  display:block;
+  margin-top:4px;
+}
+svg{
+  width:100%;
+  height:auto;
+  display:block;
+  margin:8px 0;
+}
+.script{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-left:4px solid var(--accent);
+  border-radius:8px;
+  padding:14px 16px;
+  font-style:italic;
+}
+details{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:12px 16px;
+  margin-bottom:10px;
+}
+summary{
+  font-weight:600;
+  cursor:pointer;
+}
+details p{
+  margin:10px 0 0;
+  color:var(--muted);
+}
+footer{
+  margin-top:40px;
+  padding-top:16px;
+  border-top:1px solid var(--border);
+  font-size:0.82rem;
+  color:var(--muted);
+}
+footer a{color:var(--accent);}
+.note{
+  font-size:0.82rem;
+  color:var(--muted);
+  margin-top:-4px;
+}
+</style>
+</head>
+<body>
+<main>
+
+<h1>A24 and the AI money</h1>
+<p class="subtitle">Why this matters this week: the investors funding Anthropic just bought a board seat at the studio most likely to put AI's story on screen.</p>
+
+<h2>The situation in 60 seconds</h2>
+<p>A24, the indie studio behind awards-season films, just raised $400 million at a $5 billion valuation. The round was led by XN, a venture firm that also backed Anthropic, the AI company behind Claude. XN's founder now sits on A24's board. Google put in about $75 million earlier this year, and earlier backers include Stripes and Thrive Capital. A24 already runs an AI lab building tools for filmmakers, led by a former Adobe executive, and it has proven it can turn a tech story into a hit: its Elizabeth Holmes documentary made more than ten times its $7 million budget.</p>
+
+<h2>Who wants what</h2>
+
+<div class="card">
+<h3>A24</h3>
+<p>Wants capital and AI tooling to keep scaling production and stay culturally influential.</p>
+<span class="label">Leverage: awards-season credibility, a proven profitable tech-story title (the Holmes doc), strong filmmaker relationships.</span>
+</div>
+
+<div class="card">
+<h3>XN (led by Gaurav Kapadia)</h3>
+<p>Wants exposure to both AI infrastructure and the media layer that tells AI's story.</p>
+<span class="label">Leverage: deep ties to Anthropic, now holds a board seat at A24.</span>
+</div>
+
+<div class="card">
+<h3>Google</h3>
+<p>Wants a foothold in entertainment content alongside its AI platform push.</p>
+<span class="label">Leverage: $75 million invested, broader AI and cloud ecosystem.</span>
+</div>
+
+<div class="card">
+<h3>Thrive Capital / Stripes</h3>
+<p>Wants return on earlier equity bets in A24.</p>
+<span class="label">Leverage: early investor positions and prior board influence.</span>
+</div>
+
+<div class="card">
+<h3>A24's AI lab (run by a former Adobe exec)</h3>
+<p>Wants to build AI tools that filmmakers actually use.</p>
+<span class="label">Leverage: insider access to A24's production pipeline.</span>
+</div>
+
+<h2>How we got here</h2>
+<div class="timeline">
+  <div class="timeline-item">
+    <span class="timeline-when">Earlier (undated)</span>
+    <span>Stripes and Thrive Capital lead earlier funding rounds in A24.</span>
+  </div>
+  <div class="timeline-item">
+    <span class="timeline-when">Summer 2026</span>
+    <span>Google invests about $75 million in A24.</span>
+  </div>
+  <div class="timeline-item">
+    <span class="timeline-when">Recently (undated)</span>
+    <span>A24 launches an AI lab for filmmaker tools, led by a former Adobe executive.</span>
+  </div>
+  <div class="timeline-item">
+    <span class="timeline-when">Reported December 2026</span>
+    <span>A24 closes a $400 million round at a $5 billion valuation led by XN. XN's founder joins A24's board.</span>
+  </div>
+</div>
+
+<h2>Claims, sorted by how solid they are</h2>
+
+<div class="claim">
+  <span class="tag est">Established</span>
+  <p>A24 raised $400 million at a $5 billion valuation, led by XN.</p>
+  <p class="why">Stated directly as the reported deal terms.</p>
+</div>
+
+<div class="claim">
+  <span class="tag est">Established</span>
+  <p>XN also backed Anthropic.</p>
+  <p class="why">Stated directly in the source.</p>
+</div>
+
+<div class="claim">
+  <span class="tag est">Established</span>
+  <p>XN's founder now sits on A24's board.</p>
+  <p class="why">Stated directly in the source.</p>
+</div>
+
+<div class="claim">
+  <span class="tag est">Established</span>
+  <p>Google invested about $75 million in A24 this summer.</p>
+  <p class="why">Stated directly in the source.</p>
+</div>
+
+<div class="claim">
+  <span class="tag est">Established</span>
+  <p>A24 has an AI lab building tools for filmmakers, run by a former Adobe exec.</p>
+  <p class="why">Stated directly in the source.</p>
+</div>
+
+<div class="claim">
+  <span class="tag est">Established</span>
+  <p>The Elizabeth Holmes documentary made more than ten times its $7 million budget.</p>
+  <p class="why">Stated directly in the source as a performance figure.</p>
+</div>
+
+<div class="claim">
+  <span class="tag view">Speaker's view</span>
+  <p>A24 is being funded by the same people funding AI.</p>
+  <p class="why">An interpretive framing drawn from overlapping investors, not a statement A24 itself made.</p>
+</div>
+
+<div class="claim">
+  <span class="tag view">Speaker's view</span>
+  <p>This makes A24 the natural studio to tell tech's stories.</p>
+  <p class="why">A conclusion the narrator draws, not something A24 or its investors confirmed.</p>
+</div>
+
+<h2>Numbers worth remembering</h2>
+<div class="numbers">
+  <div class="num-tile">
+    <span class="big">$400M</span>
+    <span class="ctx">New round, led by XN</span>
+  </div>
+  <div class="num-tile">
+    <span class="big">$5B</span>
+    <span class="ctx">A24's new valuation</span>
+  </div>
+  <div class="num-tile">
+    <span class="big">$75M</span>
+    <span class="ctx">Google's investment, summer 2026</span>
+  </div>
+  <div class="num-tile">
+    <span class="big">10x+</span>
+    <span class="ctx">Return on the $7M Holmes documentary</span>
+  </div>
+</div>
+
+<h2>How the money connects</h2>
+<svg viewBox="0 0 320 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram showing XN and Google investing in both Anthropic and A24, with XN also holding an A24 board seat">
+  <style>
+    .lbl{font-family:-apple-system,Helvetica,Arial,sans-serif;font-size:11px;fill:var(--text,#1c1a17);}
+    .sub{font-family:-apple-system,Helvetica,Arial,sans-serif;font-size:9px;fill:#5c564c;}
+    .box{fill:#ffffff;stroke:#e4ddd1;stroke-width:1;rx:8;}
+    .acc{stroke:#9a4b2f;stroke-width:2;fill:none;}
+  </style>
+  <rect x="10" y="10" width="110" height="40" rx="8" class="box" fill="#ffffff" stroke="#e4ddd1"/>
+  <text x="65" y="28" class="lbl" text-anchor="middle">XN</text>
+  <text x="65" y="40" class="sub" text-anchor="middle">(Gaurav Kapadia)</text>
+
+  <rect x="200" y="10" width="110" height="40" rx="8" fill="#ffffff" stroke="#e4ddd1"/>
+  <text x="255" y="28" class="lbl" text-anchor="middle">Google</text>
+  <text x="255" y="40" class="sub" text-anchor="middle">invested $75M</text>
+
+  <rect x="10" y="110" width="110" height="40" rx="8" fill="#ffffff" stroke="#e4ddd1"/>
+  <text x="65" y="128" class="lbl" text-anchor="middle">Anthropic</text>
+  <text x="65" y="140" class="sub" text-anchor="middle">makes Claude</text>
+
+  <rect x="105" y="190" width="120" height="50" rx="8" fill="#ffffff" stroke="#9a4b2f" stroke-width="2"/>
+  <text x="165" y="210" class="lbl" text-anchor="middle" font-weight="700">A24</text>
+  <text x="165" y="223" class="sub" text-anchor="middle">$5B valuation</text>
+  <text x="165" y="234" class="sub" text-anchor="middle">+ board seat for XN</text>
+
+  <line x1="65" y1="50" x2="65" y2="108" class="acc"/>
+  <text x="70" y="82" class="sub">funds</text>
+
+  <line x1="100" y1="50" x2="140" y2="188" class="acc"/>
+  <text x="140" y="130" class="sub">funds + board seat</text>
+
+  <line x1="255" y1="50" x2="195" y2="188" class="acc"/>
+  <text x="235" y="130" class="sub">funds</text>
+</svg>
+
+<h2>Explain it to a friend in 30 seconds</h2>
+<p class="script">"So XN, the firm that helped fund Anthropic, just put $400 million into A24, the movie studio, at a $5 billion valuation, and now sits on A24's board. Google also put in $75 million. A24 already made a huge profit off the Elizabeth Holmes documentary, so the same money that's building AI is now positioned to help shape how AI's own story gets told on screen."</p>
+
+<h2>Check yourself</h2>
+
+<details>
+  <summary>Who led A24's new funding round, and what else does that firm fund?</summary>
+  <p>XN led the $400 million round at a $5 billion valuation. XN also backed Anthropic, and its founder now sits on A24's board.</p>
+</details>
+
+<details>
+  <summary>Why would Google and AI-focused investors want a stake in a film studio like A24?</summary>
+  <p>It gives them influence over entertainment content and narrative. A24 already profits from tech stories (the Holmes documentary) and runs an AI filmmaking tools lab.</p>
+</details>
+
+<details>
+  <summary>Explain to a friend in 30 seconds why AI investors are now funding a movie studio.</summary>
+  <p>A strong answer covers: XN and Google also fund AI labs like Anthropic; A24 proved profitable on tech stories (the Holmes documentary made over ten times its budget); AI investors now have a board seat, suggesting interest in shaping how AI's story gets told on screen.</p>
+</details>
+
+<footer>
+  <p>Source video: <a href="https://www.instagram.com/reel/Dguje6SRWt4/" target="_blank" rel="noopener">Instagram reel by Atlas Berry (@atlasberry008)</a></p>
+  <p>Brief written: 2026-12-09</p>
+  <p>General background may be dated.</p>
+</footer>
+
+</main>
+</body>
+</html>
