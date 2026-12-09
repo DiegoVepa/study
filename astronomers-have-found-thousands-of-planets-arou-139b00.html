@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI, old data, and a new dwarf planet candidate</title>
+<style>
+:root{
+  --bg:#faf9f6;
+  --text:#1c1b19;
+  --muted:#5b5850;
+  --card:#ffffff;
+  --border:#e4e0d6;
+  --accent:#9a5b2e;
+  --established:#2f6e4a;
+  --contested:#a33b3b;
+  --view:#9a5b2e;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#15140f;
+    --text:#ece8df;
+    --muted:#a8a296;
+    --card:#1e1c16;
+    --border:#38352b;
+    --accent:#d99b5f;
+    --established:#6fbf8c;
+    --contested:#e38080;
+    --view:#d99b5f;
+  }
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.55;
+}
+main{
+  max-width:720px;
+  margin:0 auto;
+  padding:24px 16px 48px;
+}
+h1{
+  font-size:1.5rem;
+  line-height:1.3;
+  margin:0 0 6px;
+}
+h2{
+  font-size:1.1rem;
+  margin:36px 0 12px;
+  border-bottom:1px solid var(--border);
+  padding-bottom:6px;
+}
+.tagline{
+  color:var(--accent);
+  font-size:0.95rem;
+  margin:0 0 20px;
+}
+p{margin:0 0 12px;}
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:14px 16px;
+  margin-bottom:12px;
+}
+.card h3{
+  margin:0 0 6px;
+  font-size:1rem;
+}
+.card .label{
+  font-size:0.8rem;
+  color:var(--muted);
+  display:block;
+  margin-bottom:2px;
+}
+.timeline{
+  list-style:none;
+  margin:0;
+  padding:0;
+  border-left:2px solid var(--border);
+}
+.timeline li{
+  position:relative;
+  padding:0 0 18px 20px;
+}
+.timeline li::before{
+  content:"";
+  position:absolute;
+  left:-6px;
+  top:4px;
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:var(--accent);
+}
+.timeline .when{
+  font-size:0.8rem;
+  color:var(--muted);
+  display:block;
+}
+.claim{
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:12px 14px;
+  margin-bottom:10px;
+  background:var(--card);
+}
+.tag{
+  display:inline-block;
+  font-size:0.72rem;
+  font-weight:600;
+  padding:2px 8px;
+  border-radius:20px;
+  margin-bottom:6px;
+  color:#fff;
+}
+.tag.established{background:var(--established);}
+.tag.contested{background:var(--contested);}
+.tag.view{background:var(--view);}
+.claim .reason{
+  color:var(--muted);
+  font-size:0.88rem;
+  margin:4px 0 0;
+}
+.tiles{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+.tile{
+  flex:1 1 150px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:14px;
+  text-align:center;
+}
+.tile .big{
+  font-size:1.4rem;
+  font-weight:700;
+  color:var(--accent);
+  display:block;
+}
+.tile .ctx{
+  font-size:0.82rem;
+  color:var(--muted);
+}
+svg{
+  width:100%;
+  height:auto;
+  display:block;
+  margin:8px 0;
+}
+.script{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-left:4px solid var(--accent);
+  border-radius:8px;
+  padding:14px 16px;
+  font-style:italic;
+}
+details{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:10px 14px;
+  margin-bottom:10px;
+}
+summary{
+  cursor:pointer;
+  font-weight:600;
+}
+details p{
+  margin:10px 0 0;
+  color:var(--muted);
+}
+footer{
+  margin-top:40px;
+  padding-top:16px;
+  border-top:1px solid var(--border);
+  font-size:0.82rem;
+  color:var(--muted);
+}
+footer a{
+  color:var(--accent);
+}
+.note{
+  font-size:0.8rem;
+  color:var(--muted);
+  margin-top:4px;
+}
+</style>
+</head>
+<body>
+<main>
+
+<h1>Thousands of planets out there. Only a few dozen out here.</h1>
+<p class="tagline">Why this matters this week: a galaxy researcher pointed Claude at old public telescope data and surfaced a dwarf planet candidate nobody had flagged, showing AI can mine data we already have, not just process new data.</p>
+
+<h2>The situation in 60 seconds</h2>
+<p>Astronomers have confirmed thousands of planets orbiting other stars. But in our own solar system, past Neptune, only a few dozen large bodies have ever been found. Nolan Koblischke, a PhD student who normally studies galaxies, used Claude to dig through public telescope data that already existed. He found a candidate for a new dwarf planet that had gone unnoticed. It is not confirmed yet, but it suggests AI tools can be used to re-examine archives specialists have already looked at, and still find something new.</p>
+
+<h2>Who wants what</h2>
+<div class="card">
+  <h3>Nolan Koblischke</h3>
+  <span class="label">Wants</span>
+  <p>To identify undiscovered bodies in the outer solar system.</p>
+  <span class="label">Leverage</span>
+  <p>Access to public telescope archives, plus Claude to help analyze them.</p>
+</div>
+<div class="card">
+  <h3>Anthropic / Claude</h3>
+  <span class="label">Wants</span>
+  <p>To show Claude being useful in real scientific discovery.</p>
+  <span class="label">Leverage</span>
+  <p>A reasoning model applied to combing through astronomical data.</p>
+</div>
+<div class="card">
+  <h3>Astronomy community</h3>
+  <span class="label">Wants</span>
+  <p>Confirmed new trans-Neptunian objects to understand the outer solar system better.</p>
+  <span class="label">Leverage</span>
+  <p>Peer review and follow-up telescope observations needed before anything counts as confirmed.</p>
+</div>
+
+<h2>How we got here</h2>
+<ul class="timeline">
+  <li><span class="when">Past decades</span>Large sky surveys and exoplanet missions catalog thousands of planets around other stars.</li>
+  <li><span class="when">Past decades</span>Only a few dozen large trans-Neptunian objects confirmed in our own solar system, despite public data covering that region.</li>
+  <li><span class="when">Recently</span>Koblischke, trained in galaxy research, applies Claude to public telescope data looking for missed objects.</li>
+  <li><span class="when">2026-12-08</span>Anthropic announces the resulting dwarf planet candidate on X.</li>
+</ul>
+
+<h2>Claims</h2>
+<div class="claim">
+  <span class="tag established">Established</span>
+  <p>Thousands of exoplanets have been confirmed around other stars.</p>
+  <p class="reason">Well-documented result of decades of exoplanet surveys.</p>
+</div>
+<div class="claim">
+  <span class="tag established">Established</span>
+  <p>Only a few dozen large bodies beyond Neptune have been found in our solar system.</p>
+  <p class="reason">Consistent with known counts of confirmed trans-Neptunian objects.</p>
+</div>
+<div class="claim">
+  <span class="tag established">Established</span>
+  <p>Koblischke's usual research area is galaxies, not solar system objects.</p>
+  <p class="reason">Stated directly in the source post.</p>
+</div>
+<div class="claim">
+  <span class="tag view">Speaker's view</span>
+  <p>Claude helped find a new dwarf planet candidate in public telescope data.</p>
+  <p class="reason">This is Anthropic's framing. The exact role Claude played in the analysis is not detailed beyond the post.</p>
+</div>
+<div class="claim">
+  <span class="tag contested">Contested</span>
+  <p>The object found is a genuine new dwarf planet.</p>
+  <p class="reason">It is explicitly described as a "candidate," meaning it is not yet confirmed.</p>
+</div>
+
+<h2>Numbers worth remembering</h2>
+<div class="tiles">
+  <div class="tile">
+    <span class="big">1,000s</span>
+    <span class="ctx">confirmed exoplanets around other stars</span>
+  </div>
+  <div class="tile">
+    <span class="big">~dozens</span>
+    <span class="ctx">known large trans-Neptunian objects in our own solar system</span>
+  </div>
+</div>
+
+<h2>The core mechanism</h2>
+<svg viewBox="0 0 320 200" role="img" aria-label="Flow diagram showing public telescope data going through Claude to a dwarf planet candidate, pending confirmation">
+  <rect x="10" y="20" width="110" height="50" rx="8" fill="none" stroke="var(--border)" stroke-width="2"/>
+  <text x="65" y="40" text-anchor="middle" font-size="11" fill="var(--text)">Public telescope</text>
+  <text x="65" y="54" text-anchor="middle" font-size="11" fill="var(--text)">data (already exists)</text>
+
+  <line x1="120" y1="45" x2="150" y2="45" stroke="var(--accent)" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="150" y="20" width="110" height="50" rx="8" fill="none" stroke="var(--accent)" stroke-width="2"/>
+  <text x="205" y="40" text-anchor="middle" font-size="11" fill="var(--text)">Claude scans for</text>
+  <text x="205" y="54" text-anchor="middle" font-size="11" fill="var(--text)">faint, slow motion</text>
+
+  <line x1="205" y1="70" x2="205" y2="100" stroke="var(--accent)" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="90" y="100" width="150" height="50" rx="8" fill="none" stroke="var(--border)" stroke-width="2"/>
+  <text x="165" y="120" text-anchor="middle" font-size="11" fill="var(--text)">Dwarf planet</text>
+  <text x="165" y="134" text-anchor="middle" font-size="11" fill="var(--text)">candidate flagged</text>
+
+  <line x1="165" y1="150" x2="165" y2="170" stroke="var(--muted)" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrow2)"/>
+
+  <text x="165" y="188" text-anchor="middle" font-size="11" fill="var(--muted)">Pending astronomer follow-up and confirmation</text>
+
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="var(--accent)"/>
+    </marker>
+    <marker id="arrow2" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="var(--muted)"/>
+    </marker>
+  </defs>
+</svg>
+
+<h2>Explain it to a friend in 30 seconds</h2>
+<p class="script">"So the telescope images already existed, nobody needed to point a new telescope at anything. A PhD student used Claude to go through that old public data looking for the pattern a distant, slow-moving object leaves against the background stars. It flagged something astronomers had missed, a possible new dwarf planet beyond Neptune. It is still just a candidate though, it needs follow-up observations before anyone calls it confirmed."</p>
+
+<h2>Check yourself</h2>
+<details>
+  <summary>Who is Nolan Koblischke and what did he use Claude for?</summary>
+  <p>A PhD student who studies galaxies. He used Claude to analyze public telescope data and flag a new dwarf planet candidate beyond Neptune that had gone unnoticed.</p>
+</details>
+<details>
+  <summary>Why are there only a few dozen known large bodies beyond Neptune, versus thousands of exoplanets?</summary>
+  <p>That region of our own solar system is faint and the objects move slowly, and much of the public telescope data covering it has never been fully analyzed, unlike the systematic planet hunting done around other stars.</p>
+</details>
+<details>
+  <summary>How can an AI model like Claude help find a new dwarf planet in old data?</summary>
+  <p>The telescope images already existed publicly. Claude was used to comb through them for the faint, moving-object pattern a distant body leaves. It surfaced a candidate humans hadn't flagged. It is still a candidate, not a confirmed planet, pending follow-up observation.</p>
+</details>
+
+<footer>
+  Source: <a href="https://x.com/AnthropicAI/status/2130380794904317956" target="_blank" rel="noopener">Anthropic on X, 2026-12-08</a>.
+  <br>Brief written: 2026-12-09.
+  <p class="note">General background may be dated.</p>
+</footer>
+
+</main>
+</body>
+</html>
