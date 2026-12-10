@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Did AI Kill Google Search?</title>
+<style>
+:root{
+  --bg:#faf8f4;
+  --card:#ffffff;
+  --text:#1c1b19;
+  --muted:#5c5a55;
+  --accent:#b4552f;
+  --border:#e4ddd2;
+  --established:#2f6b4f;
+  --contested:#a8491f;
+  --view:#6b5a1f;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#15130f;
+    --card:#201e19;
+    --text:#ecE7dd;
+    --muted:#a39d8f;
+    --accent:#e08a5d;
+    --border:#39352c;
+    --established:#6fbf96;
+    --contested:#e08a5d;
+    --view:#d8c56a;
+  }
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.55;
+}
+main{
+  max-width:720px;
+  margin:0 auto;
+  padding:24px 16px 48px;
+}
+h1{
+  font-size:1.6rem;
+  line-height:1.3;
+  margin:0 0 6px;
+}
+h2{
+  font-size:1.05rem;
+  margin:36px 0 12px;
+  color:var(--accent);
+  letter-spacing:.02em;
+  text-transform:uppercase;
+}
+p{margin:0 0 12px;}
+.tagline{
+  color:var(--muted);
+  font-size:0.95rem;
+  margin-bottom:28px;
+}
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:14px 16px;
+  margin-bottom:12px;
+}
+.card h3{
+  margin:0 0 6px;
+  font-size:1rem;
+}
+.card .label{
+  font-size:0.8rem;
+  color:var(--muted);
+  display:block;
+  margin-top:6px;
+}
+.timeline{
+  border-left:2px solid var(--border);
+  padding-left:16px;
+  margin-left:4px;
+}
+.timeline-item{
+  margin-bottom:18px;
+  position:relative;
+}
+.timeline-item::before{
+  content:"";
+  position:absolute;
+  left:-21px;
+  top:4px;
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:var(--accent);
+}
+.timeline-when{
+  font-weight:600;
+  font-size:0.85rem;
+  color:var(--accent);
+  display:block;
+  margin-bottom:2px;
+}
+.claim{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:14px 16px;
+  margin-bottom:12px;
+}
+.tag{
+  display:inline-block;
+  font-size:0.72rem;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+  padding:3px 8px;
+  border-radius:5px;
+  margin-bottom:8px;
+}
+.tag.established{background:rgba(47,107,79,0.15);color:var(--established);}
+.tag.contested{background:rgba(168,73,31,0.15);color:var(--contested);}
+.tag.view{background:rgba(107,90,31,0.15);color:var(--view);}
+.claim-text{font-weight:600;margin-bottom:4px;}
+.claim-reason{color:var(--muted);font-size:0.9rem;margin:0;}
+.numbers{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:12px;
+}
+.tile{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:16px;
+}
+.tile .big{
+  font-size:1.6rem;
+  font-weight:700;
+  color:var(--accent);
+  display:block;
+}
+.tile .ctx{
+  color:var(--muted);
+  font-size:0.88rem;
+  margin-top:4px;
+}
+svg{width:100%;height:auto;display:block;}
+.script-box{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-left:4px solid var(--accent);
+  border-radius:8px;
+  padding:14px 16px;
+  font-size:0.96rem;
+}
+details{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:12px 16px;
+  margin-bottom:10px;
+}
+summary{
+  font-weight:600;
+  cursor:pointer;
+}
+details p{margin:10px 0 0;color:var(--muted);}
+footer{
+  margin-top:40px;
+  padding-top:16px;
+  border-top:1px solid var(--border);
+  font-size:0.82rem;
+  color:var(--muted);
+}
+footer a{color:var(--accent);}
+.note{
+  font-size:0.8rem;
+  color:var(--muted);
+  margin-top:6px;
+}
+</style>
+</head>
+<body>
+<main>
+
+<h1>Every time Google drops, the same headline comes back</h1>
+<p class="tagline">Why this matters this week: Google's stock dipped again, and the "AI killed search" claim is back in your feed. Here is what the numbers actually say.</p>
+
+<h2>The situation in 60 seconds</h2>
+<p>Whenever Google stock wobbles, one story repeats everywhere: AI chatbots are stealing search traffic and Google is fading. Marketer Neil Patel argues the opposite. He points to Google's own reported numbers: search queries growing at their fastest pace in five years, and $127.6 billion in quarterly revenue, marking a 13th straight quarter of double digit growth. His real warning isn't that Google is dying. It's that marketers are still running old SEO playbooks while search itself is quietly being rebuilt around AI.</p>
+
+<h2>Who wants what</h2>
+
+<div class="card">
+<h3>Neil Patel (marketer)</h3>
+<p>Wants to correct what he sees as a false narrative and push marketers to rebuild SEO strategy for the AI era.</p>
+<span class="label">Leverage: a large, trusted voice in digital marketing, plus the growth and revenue figures he cites.</span>
+</div>
+
+<div class="card">
+<h3>Google / Alphabet</h3>
+<p>Wants to keep dominating search while folding AI features into results without losing ad revenue.</p>
+<span class="label">Leverage: massive existing market share, ad infrastructure, and AI Overviews built directly into search.</span>
+</div>
+
+<div class="card">
+<h3>AI chat and search tools (ChatGPT, Perplexity)</h3>
+<p>Want to capture a growing share of how people look up information.</p>
+<span class="label">Leverage: conversational interfaces some users prefer over a page of links.</span>
+</div>
+
+<div class="card">
+<h3>SEO practitioners and marketers</h3>
+<p>Want clarity on whether to keep investing in traditional SEO or shift tactics for an AI-influenced search landscape.</p>
+<span class="label">Leverage: ability to move budget and content strategy quickly once they know what's working.</span>
+</div>
+
+<h2>How we got here</h2>
+<div class="timeline">
+  <div class="timeline-item">
+    <span class="timeline-when">2022 to 2023</span>
+    ChatGPT's rise sparks a broad "Google is being disrupted" narrative across tech and marketing circles.
+  </div>
+  <div class="timeline-item">
+    <span class="timeline-when">2024 to 2025</span>
+    Google integrates AI Overviews and AI-generated summaries directly into search results.
+  </div>
+  <div class="timeline-item">
+    <span class="timeline-when">Recent quarters</span>
+    Google reports its 13th consecutive quarter of double digit revenue growth, per Patel's figures.
+  </div>
+  <div class="timeline-item">
+    <span class="timeline-when">2026-12-10</span>
+    Patel posts the reel citing $127.6B in quarterly revenue and five-year-high query growth to argue Google isn't declining.
+  </div>
+</div>
+
+<h2>Claims, labeled</h2>
+
+<div class="claim">
+  <span class="tag contested">Contested</span>
+  <p class="claim-text">"AI is killing Google search"</p>
+  <p class="claim-reason">This is the narrative Patel is explicitly arguing against, not something established or proven in the clip.</p>
+</div>
+
+<div class="claim">
+  <span class="tag view">Speaker's view</span>
+  <p class="claim-text">Search queries are growing at the fastest rate in five years</p>
+  <p class="claim-reason">Stated by Patel with no independent source or dataset shown in the clip.</p>
+</div>
+
+<div class="claim">
+  <span class="tag view">Speaker's view</span>
+  <p class="claim-text">Google made $127.6 billion in quarterly revenue</p>
+  <p class="claim-reason">Presented as fact by Patel but not corroborated here by an earnings report or filing.</p>
+</div>
+
+<div class="claim">
+  <span class="tag view">Speaker's view</span>
+  <p class="claim-text">This is the 13th straight quarter of double digit growth</p>
+  <p class="claim-reason">Same single-source limitation as the revenue figure above.</p>
+</div>
+
+<div class="claim">
+  <span class="tag view">Speaker's view</span>
+  <p class="claim-text">The real risk is running an old search strategy while a new version of Google rolls out</p>
+  <p class="claim-reason">This is Patel's interpretation and marketing advice, not a neutral fact.</p>
+</div>
+
+<h2>Numbers worth remembering</h2>
+<div class="numbers">
+  <div class="tile">
+    <span class="big">$127.6B</span>
+    <span class="ctx">Google's cited quarterly revenue, per Patel, not independently verified here.</span>
+  </div>
+  <div class="tile">
+    <span class="big">13</span>
+    <span class="ctx">Consecutive quarters of double digit revenue growth, per Patel.</span>
+  </div>
+  <div class="tile">
+    <span class="big">5-year high</span>
+    <span class="ctx">How Patel describes current search query growth, with no baseline given.</span>
+  </div>
+</div>
+
+<h2>The core mechanism</h2>
+<svg viewBox="0 0 320 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram showing the narrative gap between the AI-killed-Google claim and Google's reported growth, leading to the real risk of outdated SEO strategy.">
+  <style>
+    .box{fill:none;stroke-width:1.5;}
+    .lbl{font-size:11px;fill:var(--text);font-family:-apple-system,sans-serif;}
+    .sub{font-size:9.5px;fill:var(--muted);font-family:-apple-system,sans-serif;}
+    .arrow{stroke:var(--muted);stroke-width:1.5;fill:none;}
+  </style>
+  <rect x="20" y="10" width="280" height="50" rx="8" class="box" stroke="#a8491f" fill="rgba(168,73,31,0.08)"/>
+  <text x="160" y="30" text-anchor="middle" class="lbl" font-weight="700">Common claim</text>
+  <text x="160" y="46" text-anchor="middle" class="sub">"AI chatbots are killing Google search"</text>
+
+  <line x1="160" y1="60" x2="160" y2="80" class="arrow"/>
+  <polygon points="160,86 155,76 165,76" fill="var(--muted)"/>
+
+  <rect x="20" y="88" width="130" height="60" rx="8" class="box" stroke="#2f6b4f" fill="rgba(47,107,79,0.08)"/>
+  <text x="85" y="108" text-anchor="middle" class="lbl" font-weight="700">Queries</text>
+  <text x="85" y="124" text-anchor="middle" class="sub">5-year high</text>
+  <text x="85" y="138" text-anchor="middle" class="sub">growth rate</text>
+
+  <rect x="170" y="88" width="130" height="60" rx="8" class="box" stroke="#2f6b4f" fill="rgba(47,107,79,0.08)"/>
+  <text x="235" y="108" text-anchor="middle" class="lbl" font-weight="700">Revenue</text>
+  <text x="235" y="124" text-anchor="middle" class="sub">$127.6B / quarter</text>
+  <text x="235" y="138" text-anchor="middle" class="sub">13th double digit quarter</text>
+
+  <line x1="85" y1="148" x2="160" y2="172" class="arrow"/>
+  <line x1="235" y1="148" x2="160" y2="172" class="arrow"/>
+  <polygon points="160,178 153,166 167,166" fill="var(--muted)"/>
+
+  <rect x="20" y="180" width="280" height="68" rx="8" class="box" stroke="#b4552f" fill="rgba(180,85,47,0.1)"/>
+  <text x="160" y="200" text-anchor="middle" class="lbl" font-weight="700">The real risk</text>
+  <text x="160" y="217" text-anchor="middle" class="sub">Not Google disappearing.</text>
+  <text x="160" y="231" text-anchor="middle" class="sub">Old SEO playbooks used on a</text>
+  <text x="160" y="243" text-anchor="middle" class="sub">search engine being rebuilt around AI.</text>
+</svg>
+
+<h2>Explain it to a friend in 30 seconds</h2>
+<div class="script-box">
+"Everyone keeps saying AI killed Google search. But Neil Patel points out Google just did $127.6 billion in a single quarter, its 13th straight quarter of double digit growth, and search queries are reportedly growing at their fastest pace in five years. Those are his numbers, not independently confirmed, but the direction is the point: people aren't searching less. What's actually risky is marketers still using pre-AI SEO tactics while search results themselves are being reshaped by AI. The danger isn't Google fading away, it's getting caught flat footed by how search works now."
+</div>
+
+<h2>Check yourself</h2>
+
+<details>
+<summary>Why does Patel say Google isn't dying despite all the AI search hype?</summary>
+<p>Because query growth and revenue are both accelerating, not shrinking, according to his cited numbers.</p>
+</details>
+
+<details>
+<summary>What does Patel actually say the real risk to marketers is?</summary>
+<p>Running a strategy built for the old Google while a new, AI-shaped version of search is rolling out underneath it.</p>
+</details>
+
+<details>
+<summary>Explain in 30 seconds why AI chatbots haven't killed Google search volume.</summary>
+<p>A strong answer covers: the "AI kills Google" narrative is common but unproven by the numbers Patel cites, search queries are reportedly growing at a 5 year high, Google's revenue keeps growing double digit, and the real shift is in how search works, not whether people still search.</p>
+</details>
+
+<footer>
+  Source video: <a href="https://www.instagram.com/reel/DgxOqwsBLO1/" target="_blank" rel="noopener">Instagram reel by Neil Patel (@neilpatel)</a><br>
+  Brief written: 2026-12-10<br>
+  General background may be dated.
+</footer>
+
+</main>
+</body>
+</html>
