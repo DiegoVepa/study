@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NY Fed Restarts Reserve Purchases</title>
+<style>
+  :root{
+    --bg:#f7f6f3;
+    --card:#ffffff;
+    --text:#1a1a1a;
+    --muted:#5a5a5a;
+    --accent:#1d5c63;
+    --accent-soft:#e4efee;
+    --line:#dcd8d0;
+    --established:#2e7d4f;
+    --established-bg:#e6f3ea;
+    --contested:#b2650f;
+    --contested-bg:#fbeadb;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#14161a;
+      --card:#1e2127;
+      --text:#eceae6;
+      --muted:#a3a0998;
+      --accent:#6fb3b8;
+      --accent-soft:#1f3436;
+      --line:#33363c;
+      --established:#6fcf97;
+      --established-bg:#1c2e24;
+      --contested:#e3a45e;
+      --contested-bg:#332416;
+    }
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.55;
+  }
+  .wrap{
+    max-width:720px;
+    margin:0 auto;
+    padding:20px 16px 48px;
+  }
+  h1{
+    font-size:1.5rem;
+    margin:0 0 6px;
+    line-height:1.3;
+  }
+  .tagline{
+    color:var(--accent);
+    font-weight:600;
+    margin:0 0 28px;
+    font-size:0.98rem;
+  }
+  h2{
+    font-size:1.1rem;
+    margin:36px 0 12px;
+    border-bottom:2px solid var(--accent-soft);
+    padding-bottom:6px;
+  }
+  p{margin:0 0 12px;}
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:14px 16px;
+    margin-bottom:12px;
+  }
+  .card h3{
+    margin:0 0 8px;
+    font-size:1rem;
+  }
+  .card .row{
+    display:flex;
+    gap:8px;
+    margin-bottom:4px;
+    font-size:0.92rem;
+  }
+  .card .row b{
+    flex:0 0 72px;
+    color:var(--muted);
+    font-weight:600;
+  }
+  .timeline{
+    position:relative;
+    margin-left:10px;
+    padding-left:20px;
+    border-left:2px solid var(--accent-soft);
+  }
+  .tl-item{
+    position:relative;
+    margin-bottom:18px;
+  }
+  .tl-item::before{
+    content:"";
+    position:absolute;
+    left:-26px;
+    top:4px;
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:var(--accent);
+  }
+  .tl-when{
+    font-weight:700;
+    font-size:0.88rem;
+    color:var(--accent);
+    display:block;
+    margin-bottom:2px;
+  }
+  .tl-what{
+    font-size:0.94rem;
+  }
+  .claim{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:14px 16px;
+    margin-bottom:12px;
+  }
+  .claim p{margin:8px 0 0;font-size:0.92rem;color:var(--muted);}
+  .label{
+    display:inline-block;
+    font-size:0.75rem;
+    font-weight:700;
+    letter-spacing:0.03em;
+    text-transform:uppercase;
+    padding:3px 9px;
+    border-radius:20px;
+  }
+  .label.established{background:var(--established-bg);color:var(--established);}
+  .label.contested{background:var(--contested-bg);color:var(--contested);}
+  .claim-text{
+    display:block;
+    margin-top:8px;
+    font-size:0.98rem;
+    font-weight:600;
+  }
+  .tiles{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+  .tile{
+    flex:1 1 140px;
+    background:var(--accent-soft);
+    border-radius:10px;
+    padding:14px;
+  }
+  .tile .num{
+    font-size:1.5rem;
+    font-weight:800;
+    color:var(--accent);
+    display:block;
+  }
+  .tile .ctx{
+    font-size:0.85rem;
+    color:var(--muted);
+    margin-top:4px;
+    display:block;
+  }
+  svg{
+    width:100%;
+    height:auto;
+    display:block;
+    margin:8px 0;
+  }
+  .script{
+    background:var(--card);
+    border-left:4px solid var(--accent);
+    border-radius:6px;
+    padding:14px 16px;
+    font-size:0.95rem;
+  }
+  details{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:12px 16px;
+    margin-bottom:10px;
+  }
+  summary{
+    font-weight:600;
+    cursor:pointer;
+    font-size:0.96rem;
+  }
+  details p{
+    margin-top:10px;
+    font-size:0.92rem;
+    color:var(--muted);
+  }
+  footer{
+    margin-top:40px;
+    padding-top:16px;
+    border-top:1px solid var(--line);
+    font-size:0.82rem;
+    color:var(--muted);
+  }
+  footer a{color:var(--accent);}
+  .note{
+    font-size:0.82rem;
+    color:var(--muted);
+    margin-top:4px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>NY Fed to Restart Reserve Management Purchases</h1>
+  <p class="tagline">Why it matters this week: the Fed just flipped from draining cash out of the banking system to putting it back in, and it insists this has nothing to do with interest rates.</p>
+
+  <h2>The situation in 60 seconds</h2>
+  <p>The New York Fed, which handles the Federal Reserve's market operations, said it will start buying securities again to manage how much cash (called reserves) banks keep parked at the Fed. For the past few years the Fed had been doing the opposite, letting its balance sheet shrink after the huge pandemic buying spree. That shrinking left reserves tighter, and tight reserves can cause short-term borrowing rates to spike unexpectedly. The Fed is calling this restart a technical fix to keep the plumbing of the financial system running smoothly, not a shift in interest rate policy.</p>
+
+  <h2>Who wants what</h2>
+  <div class="card">
+    <h3>New York Fed (markets desk)</h3>
+    <div class="row"><b>Wants</b><span>Smooth, stable short-term funding markets with no rate spikes.</span></div>
+    <div class="row"><b>Leverage</b><span>Can buy or sell Treasury securities directly to add or drain reserves.</span></div>
+  </div>
+  <div class="card">
+    <h3>Federal Reserve Board / FOMC</h3>
+    <div class="row"><b>Wants</b><span>Financial stability without looking like it is easing monetary policy.</span></div>
+    <div class="row"><b>Leverage</b><span>Sets the overall policy stance and the public messaging around these operations.</span></div>
+  </div>
+  <div class="card">
+    <h3>Banks and money market funds</h3>
+    <div class="row"><b>Wants</b><span>Enough reserves and liquidity to meet daily funding needs without rate spikes.</span></div>
+    <div class="row"><b>Leverage</b><span>They are the ones in the repo and reserve markets the Fed is trying to stabilize.</span></div>
+  </div>
+  <div class="card">
+    <h3>US Treasury Department</h3>
+    <div class="row"><b>Wants</b><span>Smooth demand for the bills and bonds it issues to fund government borrowing.</span></div>
+    <div class="row"><b>Leverage</b><span>Controls the supply and mix of debt that the Fed is able to buy.</span></div>
+  </div>
+
+  <h2>How we got here</h2>
+  <div class="timeline">
+    <div class="tl-item">
+      <span class="tl-when">September 2019</span>
+      <span class="tl-what">A repo market squeeze pushed short-term rates sharply higher. The Fed started buying Treasury bills to rebuild reserves.</span>
+    </div>
+    <div class="tl-item">
+      <span class="tl-when">2020</span>
+      <span class="tl-what">The pandemic triggered large-scale quantitative easing, massively expanding the Fed's balance sheet.</span>
+    </div>
+    <div class="tl-item">
+      <span class="tl-when">2022 to 2025</span>
+      <span class="tl-what">The Fed ran quantitative tightening, letting its balance sheet shrink and reserves decline.</span>
+    </div>
+    <div class="tl-item">
+      <span class="tl-when">Late 2025</span>
+      <span class="tl-what">The Fed signaled an end to balance sheet runoff as reserves approached tighter levels.</span>
+    </div>
+    <div class="tl-item">
+      <span class="tl-when">December 2026</span>
+      <span class="tl-what">The NY Fed announced it will restart reserve management purchases.</span>
+    </div>
+  </div>
+
+  <h2>Claims on the table</h2>
+  <div class="claim">
+    <span class="label established">Established</span>
+    <span class="claim-text">The NY Fed will resume buying securities to manage reserve levels.</span>
+    <p>Directly stated in the Reuters headline.</p>
+  </div>
+  <div class="claim">
+    <span class="label contested">Contested</span>
+    <span class="claim-text">This is purely a technical operation, not a shift in monetary policy stance.</span>
+    <p>This is the Fed's typical framing for such programs, but markets and economists often debate whether the effect functions like easing anyway.</p>
+  </div>
+  <div class="claim">
+    <span class="label contested">Contested</span>
+    <span class="claim-text">The move is a response to stress or scarcity in short-term funding markets.</span>
+    <p>Not stated in the source. This is inferred from the pattern of similar past Fed actions.</p>
+  </div>
+  <div class="claim">
+    <span class="label contested">Contested</span>
+    <span class="claim-text">This action resembles what the Fed did in 2019 after the repo market squeeze.</span>
+    <p>A reasonable historical comparison, but the source gives no direct confirmation of the Fed's stated reasoning this time.</p>
+  </div>
+
+  <h2>Numbers worth remembering</h2>
+  <div class="tiles">
+    <div class="tile">
+      <span class="num">$60B/mo</span>
+      <span class="ctx">Roughly what the Fed bought monthly in the 2019 program, for scale only.</span>
+    </div>
+    <div class="tile">
+      <span class="num">Unstated</span>
+      <span class="ctx">The size, pace, and target reserve level for this December 2026 restart have not been published.</span>
+    </div>
+  </div>
+
+  <h2>How the mechanism works</h2>
+  <svg viewBox="0 0 320 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram showing how Fed balance sheet shrinkage led to reserve scarcity, and how the restart of purchases reverses it">
+    <defs>
+      <marker id="arrow" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+        <path d="M0,0 L8,4 L0,8 Z" fill="currentColor"></path>
+      </marker>
+    </defs>
+    <style>
+      text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;fill:var(--text);}
+      .box{fill:var(--card);stroke:var(--line);stroke-width:1.5;}
+      .boxA{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5;}
+      .lbl{font-size:12px;}
+      .sub{font-size:10px;fill:var(--muted);}
+      line,path.arrow{stroke:var(--accent);stroke-width:2;}
+    </style>
+
+    <rect x="20" y="10" width="280" height="44" rx="8" class="box"></rect>
+    <text x="160" y="29" text-anchor="middle" class="lbl">2022 to 2025: Fed shrinks balance sheet (QT)</text>
+    <text x="160" y="44" text-anchor="middle" class="sub">Fed lets maturing bonds roll off</text>
+
+    <line x1="160" y1="54" x2="160" y2="80" class="arrow" marker-end="url(#arrow)" color="var(--accent)"></line>
+
+    <rect x="20" y="82" width="280" height="44" rx="8" class="box"></rect>
+    <text x="160" y="101" text-anchor="middle" class="lbl">Bank reserves drop</text>
+    <text x="160" y="116" text-anchor="middle" class="sub">Less cash cushion sitting at the Fed</text>
+
+    <line x1="160" y1="126" x2="160" y2="152" class="arrow" marker-end="url(#arrow)" color="var(--accent)"></line>
+
+    <rect x="20" y="154" width="280" height="44" rx="8" class="box"></rect>
+    <text x="160" y="173" text-anchor="middle" class="lbl">Risk: short-term funding stress</text>
+    <text x="160" y="188" text-anchor="middle" class="sub">Repo rates can spike, as in Sept 2019</text>
+
+    <line x1="160" y1="198" x2="160" y2="224" class="arrow" marker-end="url(#arrow)" color="var(--accent)"></line>
+
+    <rect x="20" y="226" width="280" height="44" rx="8" class="boxA"></rect>
+    <text x="160" y="245" text-anchor="middle" class="lbl">Dec 2026: NY Fed restarts purchases</text>
+    <text x="160" y="260" text-anchor="middle" class="sub">Buys securities, typically Treasury bills</text>
+
+    <line x1="160" y1="270" x2="160" y2="296" class="arrow" marker-end="url(#arrow)" color="var(--accent)"></line>
+
+    <rect x="20" y="298" width="280" height="44" rx="8" class="box"></rect>
+    <text x="160" y="317" text-anchor="middle" class="lbl">Reserves restored</text>
+    <text x="160" y="332" text-anchor="middle" class="sub">Cash cushion rebuilt in the banking system</text>
+
+    <line x1="160" y1="342" x2="160" y2="368" class="arrow" marker-end="url(#arrow)" color="var(--accent)"></line>
+
+    <rect x="20" y="370" width="280" height="44" rx="8" class="box"></rect>
+    <text x="160" y="389" text-anchor="middle" class="lbl">Goal: stable short-term funding rates</text>
+    <text x="160" y="404" text-anchor="middle" class="sub">Fed says this is plumbing, not stimulus</text>
+  </svg>
+
+  <h2>Explain it to a friend in 30 seconds</h2>
+  <div class="script">
+    <p>"The Fed spent years shrinking its balance sheet, which also shrank the pile of cash banks keep on reserve. That pile got too small, and small reserves can make short-term borrowing rates spike, like they did back in 2019. So the New York Fed is starting to buy securities again, mostly Treasury bills, to top the pile back up. They're calling it a technical fix for market plumbing, not a change to interest rate policy, but it's worth watching whether markets treat it that way anyway."</p>
+  </div>
+
+  <h2>Check yourself</h2>
+  <details>
+    <summary>Why would the NY Fed need to start buying securities again after years of shrinking its balance sheet?</summary>
+    <p>Because years of balance sheet runoff left bank reserves too scarce, causing stress in short-term funding markets.</p>
+  </details>
+  <details>
+    <summary>Who wants the Fed to keep bank reserves ample, and what do they get from it?</summary>
+    <p>Banks and money market players want it, since scarce reserves can spike short-term borrowing costs and freeze funding.</p>
+  </details>
+  <details>
+    <summary>Explain what reserve management purchases are and why they're not called QE.</summary>
+    <p>A strong answer covers: the Fed buys short-term securities to keep bank reserves steady, it's framed as plumbing maintenance not stimulus, and it differs from QE because the goal is stability, not lowering long-term rates or boosting growth.</p>
+  </details>
+
+  <footer>
+    <p>Source video: <a href="https://x.com/Reuters/status/2131635173754012076" target="_blank" rel="noopener">Reuters on X</a></p>
+    <p>Brief written: 2026-12-12</p>
+    <p class="note">General background may be dated.</p>
+  </footer>
+
+</div>
+</body>
+</html>
