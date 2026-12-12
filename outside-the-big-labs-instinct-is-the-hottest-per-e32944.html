@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instinct vs WhatsApp: the channel problem</title>
+<style>
+:root{
+  --bg:#faf8f4;
+  --card:#ffffff;
+  --text:#1c1c1c;
+  --muted:#5a5a5a;
+  --line:#e2ddd3;
+  --accent:#a44a2e;
+  --accent-soft:#f3e2d8;
+  --est:#2f6f4f;
+  --est-bg:#e4f0e8;
+  --con:#a44a2e;
+  --con-bg:#f6e4dc;
+  --view:#5a5a8e;
+  --view-bg:#e6e4f2;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#15130f;
+    --card:#201d18;
+    --text:#ece7de;
+    --muted:#a8a097;
+    --line:#39352c;
+    --accent:#e08a5e;
+    --accent-soft:#3a2a20;
+    --est:#7fc79c;
+    --est-bg:#1f3026;
+    --con:#e08a5e;
+    --con-bg:#3a2a20;
+    --view:#b3b0e0;
+    --view-bg:#2a2838;
+  }
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.55;
+}
+main{
+  max-width:720px;
+  margin:0 auto;
+  padding:16px 16px 40px;
+}
+h1{
+  font-size:1.5rem;
+  margin:0 0 6px;
+  line-height:1.3;
+}
+h2{
+  font-size:1.05rem;
+  margin:28px 0 10px;
+  color:var(--accent);
+  border-bottom:1px solid var(--line);
+  padding-bottom:6px;
+}
+.tagline{
+  color:var(--muted);
+  font-size:0.95rem;
+  margin:0 0 20px;
+}
+p{margin:0 0 12px;}
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:14px 16px;
+  margin-bottom:12px;
+}
+.card h3{
+  margin:0 0 6px;
+  font-size:1rem;
+}
+.card .label{
+  font-size:0.8rem;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:0.03em;
+}
+.timeline{
+  list-style:none;
+  margin:0;
+  padding:0;
+  border-left:2px solid var(--accent);
+}
+.timeline li{
+  position:relative;
+  padding:0 0 18px 20px;
+}
+.timeline li::before{
+  content:"";
+  position:absolute;
+  left:-7px;
+  top:4px;
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  background:var(--accent);
+}
+.timeline .when{
+  font-weight:600;
+  font-size:0.9rem;
+  display:block;
+}
+.timeline .what{
+  color:var(--muted);
+  font-size:0.95rem;
+}
+.claim{
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:14px 16px;
+  margin-bottom:12px;
+  background:var(--card);
+}
+.claim p{margin:8px 0 0;font-size:0.95rem;color:var(--muted);}
+.tag{
+  display:inline-block;
+  font-size:0.78rem;
+  font-weight:600;
+  padding:3px 10px;
+  border-radius:999px;
+}
+.tag.established{background:var(--est-bg);color:var(--est);}
+.tag.contested{background:var(--con-bg);color:var(--con);}
+.tag.view{background:var(--view-bg);color:var(--view);}
+.tiles{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.tile{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:14px;
+  text-align:center;
+}
+.tile .big{
+  font-size:1.5rem;
+  font-weight:700;
+  color:var(--accent);
+  display:block;
+}
+.tile .ctx{
+  font-size:0.82rem;
+  color:var(--muted);
+  display:block;
+  margin-top:4px;
+}
+svg{
+  width:100%;
+  height:auto;
+  display:block;
+  margin:10px 0;
+}
+.script{
+  background:var(--accent-soft);
+  border-radius:10px;
+  padding:14px 16px;
+  font-style:italic;
+}
+details{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:12px 16px;
+  margin-bottom:10px;
+}
+summary{
+  font-weight:600;
+  cursor:pointer;
+}
+details p{
+  margin:10px 0 0;
+  color:var(--muted);
+}
+footer{
+  margin-top:30px;
+  padding-top:14px;
+  border-top:1px solid var(--line);
+  font-size:0.85rem;
+  color:var(--muted);
+}
+footer a{color:var(--accent);}
+.small-note{
+  font-size:0.82rem;
+  color:var(--muted);
+  margin-top:4px;
+}
+</style>
+</head>
+<body>
+<main>
+
+<h1>Instinct lost WhatsApp. Meta's own agent didn't.</h1>
+<p class="tagline">Why this matters this week: a $10B AI agent just got reminded that the platform it depends on can cut it off overnight, and the company doing the cutting kept its own competing agent in place.</p>
+
+<h2>The situation in 60 seconds</h2>
+<p>Instinct is an AI agent company valued at $10 billion. Starting December 14, 2026, it loses access to WhatsApp in the US and most countries. Meta says this is a rules issue, but Meta's own built-in assistant, Muse, stays fully in place inside WhatsApp. Instinct still works on iMessage, Google Messages, Signal and Telegram, and it just launched its own standalone app this week. The catch: its founder says people who text Instinct through chat apps stick around far more than people who use the app, so the app is a hedge, not the main plan.</p>
+
+<h2>Who wants what</h2>
+<div class="card">
+  <h3>Instinct</h3>
+  <p><span class="label">Wants:</span> Keep the widest messaging reach while building a channel it fully controls.</p>
+  <p><span class="label">Leverage:</span> Strong chat-based engagement, five messaging platforms before the cut, and a new standalone app.</p>
+</div>
+<div class="card">
+  <h3>Meta</h3>
+  <p><span class="label">Wants:</span> Control who operates on WhatsApp and keep Muse as the default assistant inside its own platform.</p>
+  <p><span class="label">Leverage:</span> Owns WhatsApp's rules and API access, so it can remove any third-party agent unilaterally.</p>
+</div>
+<div class="card">
+  <h3>Apple</h3>
+  <p><span class="label">Wants:</span> Not stated in the source. This is speculation about where Instinct could end up.</p>
+  <p><span class="label">Leverage:</span> Owns iMessage, a channel Instinct still has, which makes a future deal plausible.</p>
+</div>
+<div class="card">
+  <h3>Users</h3>
+  <p><span class="label">Wants:</span> Reach their AI assistant wherever they already chat, without installing another app.</p>
+  <p><span class="label">Leverage:</span> Their own behavior, chat over app, is the evidence Instinct uses to argue it is sticky.</p>
+</div>
+
+<h2>How we got here</h2>
+<ul class="timeline">
+  <li>
+    <span class="when">Before December 2026</span>
+    <span class="what">Instinct builds integrations across WhatsApp, iMessage, Google Messages, Signal and Telegram.</span>
+  </li>
+  <li>
+    <span class="when">Week of December 8, 2026</span>
+    <span class="what">Instinct launches its own standalone app.</span>
+  </li>
+  <li>
+    <span class="when">December 14, 2026</span>
+    <span class="what">Instinct loses WhatsApp access in the US and most other countries, per Meta's stated rules.</span>
+  </li>
+  <li>
+    <span class="when">Ongoing</span>
+    <span class="what">Meta's own agent Muse remains built into WhatsApp, untouched.</span>
+  </li>
+</ul>
+
+<h2>Claims, sorted by how solid they are</h2>
+<div class="claim">
+  <span class="tag established">Established</span>
+  <p>Instinct is valued at $10 billion. Stated directly as fact in the source.</p>
+</div>
+<div class="claim">
+  <span class="tag contested">Contested</span>
+  <p>Meta is removing Instinct from WhatsApp purely to enforce platform rules. This is Meta's stated reason, but Muse staying in place hints at a competitive motive too. The real reason is not independently confirmed. Background: Meta has a history of restricting third-party bots on WhatsApp's Business API over spam, data use, or unauthorized automation, so a genuine rules violation is plausible on its own.</p>
+</div>
+<div class="claim">
+  <span class="tag view">Speaker's view</span>
+  <p>People who text Instinct engage and stick around much more than app users. This is the founder's own statement, not an independently verified figure.</p>
+</div>
+<div class="claim">
+  <span class="tag view">Speaker's view</span>
+  <p>Instinct could end up at Apple. The source frames this explicitly as speculation, using language like "don't be surprised if."</p>
+</div>
+
+<h2>Numbers worth remembering</h2>
+<div class="tiles">
+  <div class="tile">
+    <span class="big">$10B</span>
+    <span class="ctx">Instinct's stated valuation</span>
+  </div>
+  <div class="tile">
+    <span class="big">Dec 14</span>
+    <span class="ctx">2026 date WhatsApp access ends</span>
+  </div>
+  <div class="tile">
+    <span class="big">4</span>
+    <span class="ctx">messaging apps Instinct keeps: iMessage, Google Messages, Signal, Telegram</span>
+  </div>
+  <div class="tile">
+    <span class="big">1</span>
+    <span class="ctx">standalone app, launched the same week</span>
+  </div>
+</div>
+
+<h2>The mechanism: who controls the channel</h2>
+<svg viewBox="0 0 320 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram of Instinct's channels, showing WhatsApp cut off while four other channels and its own app remain">
+  <style>
+    text{font-family:-apple-system,Helvetica,Arial,sans-serif;font-size:11px;fill:var(--text);}
+    .boxline{stroke:var(--line);fill:var(--card);stroke-width:1;}
+    .cut{stroke:var(--con);stroke-width:2;fill:var(--con-bg);}
+    .ok{stroke:var(--est);stroke-width:1.5;fill:var(--est-bg);}
+    .own{stroke:var(--accent);stroke-width:2;fill:var(--accent-soft);}
+    .lbl{font-size:10px;fill:var(--muted);}
+  </style>
+  <rect x="100" y="10" width="120" height="30" rx="6" class="boxline"/>
+  <text x="160" y="29" text-anchor="middle" font-weight="600">Instinct</text>
+
+  <line x1="160" y1="40" x2="60" y2="70" stroke="var(--con)" stroke-width="2"/>
+  <rect x="10" y="70" width="100" height="34" rx="6" class="cut"/>
+  <text x="60" y="88" text-anchor="middle">WhatsApp</text>
+  <text x="60" y="100" text-anchor="middle" class="lbl">cut Dec 14</text>
+
+  <line x1="160" y1="40" x2="250" y2="70" stroke="var(--est)" stroke-width="1.5"/>
+  <rect x="210" y="70" width="100" height="34" rx="6" class="ok"/>
+  <text x="260" y="88" text-anchor="middle">iMessage</text>
+  <text x="260" y="100" text-anchor="middle" class="lbl">kept</text>
+
+  <line x1="160" y1="40" x2="160" y2="120" stroke="var(--est)" stroke-width="1.5"/>
+  <rect x="110" y="120" width="100" height="34" rx="6" class="ok"/>
+  <text x="160" y="138" text-anchor="middle">Google Msgs</text>
+  <text x="160" y="150" text-anchor="middle" class="lbl">kept</text>
+
+  <line x1="160" y1="40" x2="70" y2="170" stroke="var(--est)" stroke-width="1.5"/>
+  <rect x="20" y="170" width="100" height="34" rx="6" class="ok"/>
+  <text x="70" y="188" text-anchor="middle">Signal</text>
+  <text x="70" y="200" text-anchor="middle" class="lbl">kept</text>
+
+  <line x1="160" y1="40" x2="250" y2="170" stroke="var(--est)" stroke-width="1.5"/>
+  <rect x="200" y="170" width="100" height="34" rx="6" class="ok"/>
+  <text x="250" y="188" text-anchor="middle">Telegram</text>
+  <text x="250" y="200" text-anchor="middle" class="lbl">kept</text>
+
+  <line x1="160" y1="40" x2="160" y2="230" stroke="var(--accent)" stroke-width="2"/>
+  <rect x="90" y="230" width="140" height="40" rx="6" class="own"/>
+  <text x="160" y="250" text-anchor="middle" font-weight="600">Instinct's own app</text>
+  <text x="160" y="263" text-anchor="middle" class="lbl">owned channel, less sticky so far</text>
+</svg>
+<p class="small-note">Red: channel revoked by its owner. Green: rented channels Instinct still has, each revocable by its own platform. Orange: the one channel Instinct fully controls.</p>
+
+<h2>Explain it to a friend in 30 seconds</h2>
+<p class="script">"You know how Instinct is this huge AI assistant you could text on WhatsApp? Meta just kicked it off, starting December 14, while keeping its own version, Muse, built right into WhatsApp. Instinct still works on iMessage, Google Messages, Signal and Telegram, and it just launched its own app too. But here's the thing: if you build your product on someone else's platform, they can cut you off whenever they want. That's the real lesson here, not just this one app getting banned."</p>
+
+<h2>Check yourself</h2>
+<details>
+  <summary>Why would Meta call cutting Instinct off WhatsApp a rules issue instead of a competitive move?</summary>
+  <p>Meta can enforce platform rules on third-party bots while also protecting its own built-in agent Muse from a competitor. Both motives can be true at once, and the public reason does not rule out the competitive one.</p>
+</details>
+<details>
+  <summary>What does Instinct actually gain by launching its own app the same week it loses WhatsApp?</summary>
+  <p>A channel nobody else can revoke. The app is slower to adopt and the founder admits it engages less than chat, but it is insurance against losing distribution through any single platform's rules.</p>
+</details>
+<details>
+  <summary>Why does "if you rent the inbox, you don't own the user" matter for any AI product?</summary>
+  <p>Building on someone else's platform, WhatsApp, an app store, an API, means your access can be revoked on their terms, not yours. Owning the channel, your own app, your own number, your own data, means your user relationship survives platform decisions. The tradeoff is reach now versus control later.</p>
+</details>
+
+<footer>
+  Source: <a href="https://www.instagram.com/reel/Dg2ZwFehm2Q/" target="_blank" rel="noopener">Instagram reel by Atlas Berry (@atlasberry008)</a><br>
+  Brief written: 2026-12-12<br>
+  General background may be dated.
+</footer>
+
+</main>
+</body>
+</html>

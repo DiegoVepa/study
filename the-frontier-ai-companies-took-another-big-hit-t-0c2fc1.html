@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rate hikes vs. the AI buildout</title>
+<style>
+:root{
+  --bg:#f7f5f1;
+  --card:#ffffff;
+  --text:#1c1b19;
+  --muted:#5c5952;
+  --accent:#9a4b2e;
+  --line:#e2ddd3;
+  --established:#2f6b3a;
+  --established-bg:#e7f1e6;
+  --view:#9a4b2e;
+  --view-bg:#f4e5dc;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#15130f;
+    --card:#211e19;
+    --text:#ece7de;
+    --muted:#aba497;
+    --accent:#d98a5f;
+    --line:#352f27;
+    --established:#7cc48a;
+    --established-bg:#1f2b1f;
+    --view:#d98a5f;
+    --view-bg:#2e241d;
+  }
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.55;
+}
+main{
+  max-width:720px;
+  margin:0 auto;
+  padding:24px 16px 48px;
+}
+h1{
+  font-size:1.6rem;
+  margin:0 0 4px;
+  line-height:1.25;
+}
+.subhead{
+  color:var(--muted);
+  font-size:1rem;
+  margin:0 0 28px;
+}
+h2{
+  font-size:1.05rem;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+  color:var(--muted);
+  margin:36px 0 12px;
+}
+p{margin:0 0 12px;}
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:14px 16px;
+  margin-bottom:12px;
+}
+.card .who{
+  font-weight:600;
+  margin-bottom:6px;
+}
+.card .label{
+  color:var(--muted);
+  font-size:.85rem;
+}
+.timeline{
+  border-left:2px solid var(--line);
+  margin:0 0 8px;
+  padding:0;
+  list-style:none;
+}
+.timeline li{
+  position:relative;
+  padding:0 0 18px 20px;
+}
+.timeline li::before{
+  content:"";
+  position:absolute;
+  left:-6px;
+  top:4px;
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:var(--accent);
+}
+.timeline .when{
+  font-size:.85rem;
+  color:var(--muted);
+  display:block;
+  margin-bottom:2px;
+}
+.tag{
+  display:inline-block;
+  font-size:.75rem;
+  font-weight:600;
+  padding:2px 9px;
+  border-radius:999px;
+  margin-bottom:8px;
+}
+.tag.established{color:var(--established);background:var(--established-bg);}
+.tag.view{color:var(--view);background:var(--view-bg);}
+.claim-text{font-weight:600;margin-bottom:4px;}
+.claim-why{color:var(--muted);font-size:.9rem;margin:0;}
+.numbers{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-bottom:8px;
+}
+.tile{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:14px 12px;
+  text-align:center;
+}
+.tile .big{
+  font-size:1.4rem;
+  font-weight:700;
+  color:var(--accent);
+  display:block;
+}
+.tile .ctx{
+  font-size:.8rem;
+  color:var(--muted);
+  display:block;
+  margin-top:4px;
+}
+svg{width:100%;height:auto;display:block;margin:8px 0;}
+.script{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-left:3px solid var(--accent);
+  border-radius:8px;
+  padding:14px 16px;
+  font-style:italic;
+}
+details{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:10px 14px;
+  margin-bottom:10px;
+}
+summary{
+  cursor:pointer;
+  font-weight:600;
+}
+details p{margin:10px 0 0;color:var(--muted);}
+footer{
+  margin-top:40px;
+  padding-top:16px;
+  border-top:1px solid var(--line);
+  font-size:.85rem;
+  color:var(--muted);
+}
+footer a{color:var(--accent);}
+footer p{margin:0 0 6px;}
+</style>
+</head>
+<body>
+<main>
+
+<h1>The frontier AI companies took another hit this week</h1>
+<p class="subhead">A quarter point rate move just quietly added hundreds of millions to the AI buildout's bill.</p>
+
+<h2>The situation, in 60 seconds</h2>
+<p>A reel claims the Fed just raised interest rates by 25 basis points, a quarter of a percentage point. The speaker uses a simple example to make the point land: on $100 billion of borrowed money, a 0.25% rate increase adds about $250 million a year in extra interest payments. The argument is that this kind of financing cost, not debates about AI hype or whether there is a bubble, is the more concrete and immediate threat to continued data center spending. The math does not care whether the technology is good. It just raises the bill.</p>
+
+<h2>Who wants what</h2>
+<div class="card">
+  <div class="who">Federal Reserve</div>
+  <p>Wants to manage inflation and the broader economy through interest rate policy.<br><span class="label">Leverage: sets the benchmark rate that flows into every other borrowing cost, including corporate debt.</span></p>
+</div>
+<div class="card">
+  <div class="who">AI and hyperscale companies building data centers</div>
+  <p>Want to keep expanding infrastructure for AI growth at low financing cost.<br><span class="label">Leverage: scale, revenue, and investor confidence that support how much they can borrow.</span></p>
+</div>
+<div class="card">
+  <div class="who">Lenders and bondholders</div>
+  <p>Want a return on the capital they provide to fund data center debt.<br><span class="label">Leverage: they set loan and bond terms, and they benefit directly when rates rise.</span></p>
+</div>
+<div class="card">
+  <div class="who">Investors and markets watching AI spending</div>
+  <p>Want confidence that AI capital spending will eventually pay off.<br><span class="label">Leverage: capital allocation decisions and how they react in stock prices to earnings and debt costs.</span></p>
+</div>
+
+<h2>How we got here</h2>
+<ul class="timeline">
+  <li>
+    <span class="when">Ongoing</span>
+    Data center buildouts are framed, in the video's example, as being financed in part through large scale borrowing.
+  </li>
+  <li>
+    <span class="when">2026-12-12</span>
+    The video claims the Fed raised interest rates by 25 basis points.
+  </li>
+  <li>
+    <span class="when">Same moment</span>
+    The speaker runs the $100 billion example, showing roughly $250 million more in interest owed per year.
+  </li>
+</ul>
+
+<h2>Claims</h2>
+<div class="card">
+  <span class="tag view">Speaker's view</span>
+  <div class="claim-text">The Fed raised interest rates by 25 basis points.</div>
+  <p class="claim-why">Only asserted by the speaker in the reel. No independent confirmation is given in the source, and it falls outside what can be verified here.</p>
+</div>
+<div class="card">
+  <span class="tag established">Established</span>
+  <div class="claim-text">A 25 basis point increase on $100 billion of debt equals about $250 million more in annual interest.</div>
+  <p class="claim-why">This is plain arithmetic, 0.25% of $100 billion, true regardless of whether this specific rate hike happened.</p>
+</div>
+<div class="card">
+  <span class="tag view">Speaker's view</span>
+  <div class="claim-text">Rate hikes are a bigger risk to AI spending than other debated AI risks.</div>
+  <p class="claim-why">This is the speaker's framing and opinion. The clip does not back it with comparative data.</p>
+</div>
+<div class="card">
+  <span class="tag view">Speaker's view</span>
+  <div class="claim-text">AI data center buildouts are financed substantially through debt.</div>
+  <p class="claim-why">Presented as a premise in the example, with no sourcing given. It lines up with a real, widely discussed trend of tech companies using debt to fund AI infrastructure, but the specific scale here is illustrative, not documented.</p>
+</div>
+
+<h2>Numbers worth remembering</h2>
+<div class="numbers">
+  <div class="tile">
+    <span class="big">0.25%</span>
+    <span class="ctx">25 basis points, the rate increase cited in the video</span>
+  </div>
+  <div class="tile">
+    <span class="big">$100B</span>
+    <span class="ctx">The example debt load used to illustrate the point</span>
+  </div>
+  <div class="tile">
+    <span class="big">$250M</span>
+    <span class="ctx">Extra interest per year that increase implies on that debt</span>
+  </div>
+  <div class="tile">
+    <span class="big">14.7K</span>
+    <span class="ctx">Plays on the original reel, for scale of reach</span>
+  </div>
+</div>
+
+<h2>The mechanism, visualized</h2>
+<svg viewBox="0 0 600 320" role="img" aria-label="Flow diagram: a 0.25 percent rate increase applied to 100 billion dollars of debt produces about 250 million dollars more in interest per year">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="6" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L6,3 L0,6 Z" fill="var(--accent)"></path>
+    </marker>
+  </defs>
+  <rect x="40" y="20" width="520" height="64" rx="10" fill="var(--card)" stroke="var(--line)"></rect>
+  <text x="300" y="46" text-anchor="middle" font-size="16" font-weight="600" fill="var(--text)">$100 billion borrowed for data centers</text>
+  <text x="300" y="68" text-anchor="middle" font-size="12" fill="var(--muted)">example used in the video</text>
+
+  <line x1="300" y1="84" x2="300" y2="124" stroke="var(--accent)" stroke-width="2" marker-end="url(#arrow)"></line>
+
+  <rect x="40" y="128" width="520" height="64" rx="10" fill="var(--card)" stroke="var(--line)"></rect>
+  <text x="300" y="154" text-anchor="middle" font-size="16" font-weight="600" fill="var(--text)">Fed raises rates by 0.25 percentage points</text>
+  <text x="300" y="176" text-anchor="middle" font-size="12" fill="var(--muted)">25 basis points, per the video's claim</text>
+
+  <line x1="300" y1="192" x2="300" y2="232" stroke="var(--accent)" stroke-width="2" marker-end="url(#arrow)"></line>
+
+  <rect x="40" y="236" width="520" height="64" rx="10" fill="var(--view-bg)" stroke="var(--accent)"></rect>
+  <text x="300" y="262" text-anchor="middle" font-size="16" font-weight="700" fill="var(--accent)">+$250 million a year in interest</text>
+  <text x="300" y="284" text-anchor="middle" font-size="12" fill="var(--muted)">0.25% of $100 billion, basic math</text>
+</svg>
+
+<h2>Explain it to a friend in 30 seconds</h2>
+<p class="script">"AI data centers are partly funded with borrowed money. The Fed just raised interest rates by a quarter point. That small move raises the cost of servicing that debt by hundreds of millions of dollars a year once you get to the scale these companies borrow at. That squeeze can slow down future buildout, and it has nothing to do with whether the AI technology itself actually works."</p>
+
+<h2>Check yourself</h2>
+<details>
+  <summary>Who gains and who loses when rates rise on debt this size?</summary>
+  <p>Lenders earn more on existing and new loans. Borrowers like AI and cloud companies face sharply higher interest expense.</p>
+</details>
+<details>
+  <summary>Why does a small move like 25 basis points matter so much here?</summary>
+  <p>Because the debt amounts involved are enormous, so even a tiny percentage change turns into hundreds of millions of dollars.</p>
+</details>
+<details>
+  <summary>Why could rate hikes be a real threat to the AI boom?</summary>
+  <p>AI data centers are partly funded with borrowed money. Interest rates just went up. That raises the cost of servicing that debt by hundreds of millions per year at scale, and that squeeze can slow future buildout regardless of how good the AI technology itself is.</p>
+</details>
+
+<footer>
+  <p>Source video: <a href="https://www.instagram.com/reel/Dg1BP59J1WY/">instagram.com/reel/Dg1BP59J1WY</a>, by Edward S Honour (@edhonour)</p>
+  <p>Brief written 2026-12-12</p>
+  <p>General background may be dated.</p>
+</footer>
+
+</main>
+</body>
+</html>
