@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why AI Valuations Are Crashing</title>
+<style>
+  :root{
+    --bg:#faf8f4;
+    --card:#ffffff;
+    --text:#1c1b1a;
+    --muted:#5b5752;
+    --accent:#a6462a;
+    --border:#e5e0d8;
+    --est:#2f6b3a;
+    --con:#9a7c1a;
+    --view:#a6462a;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#17150f;
+      --card:#201d17;
+      --text:#f0ece2;
+      --muted:#b4ad9f;
+      --accent:#e08a5e;
+      --border:#352f25;
+      --est:#7bc48a;
+      --con:#e0c25e;
+      --view:#e08a5e;
+    }
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.55;
+    max-width:720px;
+    margin:0 auto;
+    padding:16px;
+  }
+  h1{font-size:1.5rem;margin:0 0 4px;}
+  h2{font-size:1.1rem;margin:2rem 0 0.6rem;border-bottom:1px solid var(--border);padding-bottom:4px;}
+  .tag{color:var(--accent);font-weight:600;font-size:0.95rem;margin:0 0 1.2rem;}
+  p{margin:0.6rem 0;}
+  .card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:14px 16px;
+    margin:10px 0;
+  }
+  .card strong{display:block;margin-bottom:4px;}
+  .card .want{color:var(--text);}
+  .card .lev{color:var(--muted);font-size:0.92rem;margin-top:4px;}
+  .timeline{list-style:none;margin:0;padding:0;border-left:2px solid var(--border);}
+  .timeline li{position:relative;padding:0 0 1rem 18px;margin-left:4px;}
+  .timeline li::before{
+    content:"";
+    position:absolute;
+    left:-7px;top:4px;
+    width:10px;height:10px;
+    border-radius:50%;
+    background:var(--accent);
+  }
+  .timeline .when{font-weight:600;display:block;font-size:0.9rem;color:var(--muted);}
+  .claim{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:14px 16px;
+    margin:10px 0;
+  }
+  .label{
+    display:inline-block;
+    font-size:0.78rem;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:0.03em;
+    padding:2px 8px;
+    border-radius:6px;
+    margin-bottom:8px;
+  }
+  .label.established{background:rgba(47,107,58,0.15);color:var(--est);}
+  .label.contested{background:rgba(154,124,26,0.15);color:var(--con);}
+  .label.view{background:rgba(166,70,42,0.15);color:var(--view);}
+  .claim .reason{color:var(--muted);font-size:0.92rem;margin-top:6px;}
+  .tiles{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+  }
+  .tile{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:12px;
+    text-align:center;
+  }
+  .tile .big{
+    font-size:1.3rem;
+    font-weight:700;
+    color:var(--accent);
+    display:block;
+  }
+  .tile .ctx{
+    font-size:0.82rem;
+    color:var(--muted);
+    margin-top:4px;
+    display:block;
+  }
+  svg{width:100%;height:auto;display:block;margin:12px 0;}
+  .script{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-left:3px solid var(--accent);
+    border-radius:8px;
+    padding:14px 16px;
+    font-style:italic;
+  }
+  details{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:10px 14px;
+    margin:10px 0;
+  }
+  summary{font-weight:600;cursor:pointer;}
+  details p{margin-top:8px;color:var(--muted);}
+  footer{
+    margin-top:2.5rem;
+    padding-top:1rem;
+    border-top:1px solid var(--border);
+    font-size:0.85rem;
+    color:var(--muted);
+  }
+  footer a{color:var(--accent);}
+</style>
+</head>
+<body>
+
+<h1>Why AI Valuations Are Crashing (And What's Next)</h1>
+<p class="tag">Why this matters this week: the price investors are paying for AI labs and the price the market pays for AI hardware are now telling opposite stories.</p>
+
+<h2>The situation in 60 seconds</h2>
+<p>Anthropic and OpenAI are reporting valuations in the trillions of dollars, up from tens of billions just last year. At the same time, the chip and memory stocks that actually power AI data centers, Nvidia, Micron, Sandisk, have fallen 50 to 77 percent from their 2026 highs. Betting markets now put real odds, around one in five, on OpenAI or Anthropic filing for bankruptcy before 2030. Lawmakers are separately pushing a bill that would require ID checks before downloading certain AI models tied to foreign adversaries. And Anthropic's CEO is publicly arguing that AI's problems are not simple bugs to patch, they are a feature of how unpredictable these systems are.</p>
+
+<h2>Who wants what</h2>
+
+<div class="card">
+  <strong>Anthropic (Dario Amodei)</strong>
+  <span class="want">Wants: keep raising capital and defend AI's safety and complexity narrative while its valuation climbs.</span>
+  <span class="lev">Leverage: reported $1.64T valuation, frontier model lineup, mainstream media platform.</span>
+</div>
+
+<div class="card">
+  <strong>OpenAI</strong>
+  <span class="want">Wants: grow revenue fast enough to justify a reported $1.25T valuation and avoid the bankruptcy odds betting markets are pricing in.</span>
+  <span class="lev">Leverage: largest consumer AI brand (ChatGPT), high enterprise deal volume.</span>
+</div>
+
+<div class="card">
+  <strong>Reps. Gottheimer and Moolenaar (TRACE Act sponsors)</strong>
+  <span class="want">Want: stop foreign adversaries, China, Russia, Iran, North Korea, from accessing certain US-built AI models.</span>
+  <span class="lev">Leverage: bipartisan bill, fines up to $50,000 per violation for noncompliant platforms.</span>
+</div>
+
+<div class="card">
+  <strong>Chip and memory makers (Nvidia, Micron, Sandisk)</strong>
+  <span class="want">Want: keep investors believing AI infrastructure demand will keep growing.</span>
+  <span class="lev">Leverage: they control the GPU and storage supply AI labs depend on, though falling stock prices suggest the market doubts near-term demand.</span>
+</div>
+
+<div class="card">
+  <strong>Open-weight model community (Hugging Face and similar)</strong>
+  <span class="want">Wants: keep free, unrestricted access to downloadable AI models.</span>
+  <span class="lev">Leverage: can move to alternative or offshore platforms if one gets restricted, making enforcement hard.</span>
+</div>
+
+<h2>How we got here</h2>
+<ul class="timeline">
+  <li><span class="when">April 2025</span>Anthropic reportedly valued at roughly $61.5 billion.</li>
+  <li><span class="when">Mid-2026</span>Memory and chip stocks, including Sandisk, Micron, and Nvidia, hit their 2026 peaks.</li>
+  <li><span class="when">2026</span>The bipartisan TRACE Act is proposed, targeting ID checks for AI model downloads tied to foreign adversaries.</li>
+  <li><span class="when">November 2026</span>Sandisk down 77%, Micron down 56%, Nvidia down 50% from their 2026 peaks.</li>
+  <li><span class="when">December 2026</span>Anthropic valuation reported at $1.64T, OpenAI at $1.25T, while prediction markets price real bankruptcy odds for both by 2029.</li>
+</ul>
+
+<h2>Claims, sorted by how solid they are</h2>
+
+<div class="claim">
+  <span class="label established">Established</span>
+  <p>The TRACE Act would require platforms to verify identities before letting people download certain AI models from adversary-linked sources, with fines up to $50,000 per violation.</p>
+  <p class="reason">Described as an actual named bipartisan bill. Bill text and status can still change, so check where it stands before citing it as law.</p>
+</div>
+
+<div class="claim">
+  <span class="label established">Established</span>
+  <p>Sandisk is down 77%, Micron down 56%, and Nvidia down 50% from their 2026 peaks.</p>
+  <p class="reason">Presented as stock price facts. Prices move daily, so this reflects a specific point in time, not today's number.</p>
+</div>
+
+<div class="claim">
+  <span class="label contested">Contested</span>
+  <p>OpenAI has a 22% chance of bankruptcy by end of 2029, Anthropic a 21% chance.</p>
+  <p class="reason">These are PolyMarket betting odds, which reflect what bettors think, not audited financials or confirmed signs of distress.</p>
+</div>
+
+<div class="claim">
+  <span class="label contested">Contested</span>
+  <p>Anthropic's valuation rose from $61.5B in April 2025 to a reported $1.64T in 2026, with OpenAI at $1.25T.</p>
+  <p class="reason">Private company valuations come from funding rounds or secondary sales, not public filings, so exact figures are hard to independently verify.</p>
+</div>
+
+<div class="claim">
+  <span class="label view">Speaker's view</span>
+  <p>AI's problems are not simple bugs, because the systems are inherently complex and unpredictable.</p>
+  <p class="reason">Direct quote from Anthropic's CEO Dario Amodei, who has a financial interest in framing AI unpredictability as inherent rather than a result of his own company's choices.</p>
+</div>
+
+<div class="claim">
+  <span class="label view">Speaker's view</span>
+  <p>AI labs and the government are coordinating to restrict open-weight models because labs need revenue and the government wants to block risky discoveries.</p>
+  <p class="reason">Sourced from a single tweet, presented as speculation. No lab or agency has confirmed this.</p>
+</div>
+
+<h2>Numbers worth remembering</h2>
+<div class="tiles">
+  <div class="tile"><span class="big">$1.64T</span><span class="ctx">Anthropic's reported 2026 valuation, up from $61.5B in April 2025</span></div>
+  <div class="tile"><span class="big">$1.25T</span><span class="ctx">OpenAI's reported 2026 valuation</span></div>
+  <div class="tile"><span class="big">-77%</span><span class="ctx">Sandisk stock, down from its 2026 peak</span></div>
+  <div class="tile"><span class="big">-56%</span><span class="ctx">Micron stock, down from its 2026 peak</span></div>
+  <div class="tile"><span class="big">-50%</span><span class="ctx">Nvidia stock, down from its 2026 peak</span></div>
+  <div class="tile"><span class="big">~21%</span><span class="ctx">PolyMarket odds either OpenAI or Anthropic goes bankrupt by 2029</span></div>
+</div>
+
+<h2>The core mechanism, in one picture</h2>
+<svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Chart comparing rising AI valuations to falling chip stocks">
+  <line x1="40" y1="10" x2="40" y2="190" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+  <line x1="40" y1="190" x2="310" y2="190" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+
+  <polyline points="50,170 150,120 260,20" fill="none" stroke="#a6462a" stroke-width="3"/>
+  <circle cx="50" cy="170" r="3" fill="#a6462a"/>
+  <circle cx="150" cy="120" r="3" fill="#a6462a"/>
+  <circle cx="260" cy="20" r="3" fill="#a6462a"/>
+  <text x="262" y="16" font-size="11" fill="#a6462a" text-anchor="end">Anthropic valuation</text>
+  <text x="262" y="30" font-size="10" fill="#a6462a" text-anchor="end">$61.5B to $1.64T</text>
+
+  <polyline points="50,40 150,80 260,160" fill="none" stroke="#5b5752" stroke-width="3" stroke-dasharray="5,4"/>
+  <circle cx="50" cy="40" r="3" fill="#5b5752"/>
+  <circle cx="150" cy="80" r="3" fill="#5b5752"/>
+  <circle cx="260" cy="160" r="3" fill="#5b5752"/>
+  <text x="262" y="176" font-size="11" fill="#5b5752" text-anchor="end">Chip stocks</text>
+  <text x="262" y="190" font-size="10" fill="#5b5752" text-anchor="end">down 50 to 77%</text>
+
+  <text x="50" y="205" font-size="10" fill="currentColor" text-anchor="middle">2025</text>
+  <text x="150" y="205" font-size="10" fill="currentColor" text-anchor="middle">mid 2026</text>
+  <text x="260" y="205" font-size="10" fill="currentColor" text-anchor="middle">now</text>
+</svg>
+
+<h2>Explain it to a friend in 30 seconds</h2>
+<p class="script">"So AI companies like Anthropic and OpenAI say they're worth over a trillion dollars now, way more than last year. But the stocks that make the chips those companies actually need, like Nvidia and Micron, have been falling hard, down 50 to 77 percent. That's weird, because if AI demand was really that strong, chip stocks should be rising too. On top of that, betting markets are giving about a one in five chance that OpenAI or Anthropic goes bankrupt before 2030. A valuation is just what the last investor agreed to pay, it's not proof the business is actually making money."</p>
+
+<h2>Check yourself</h2>
+
+<details>
+  <summary>Why are chip and memory stocks falling while AI lab valuations rise?</summary>
+  <p>Valuations are private funding-round bets on future dominance. Chip stocks reflect current market confidence in near-term AI infrastructure spending and revenue. The two aren't the same signal, and they can move in opposite directions.</p>
+</details>
+
+<details>
+  <summary>Who wants the TRACE Act passed, and what would it require?</summary>
+  <p>Bipartisan sponsors Reps. Gottheimer and Moolenaar. It would require platforms like Hugging Face and GitHub to verify user identity before allowing downloads of certain AI models linked to foreign adversaries, China, Russia, Iran, North Korea, with fines up to $50,000 per violation.</p>
+</details>
+
+<details>
+  <summary>Why do some people think AI valuations could be a bubble?</summary>
+  <p>Valuations are rising on hype and funding rounds while actual revenue and profitability are unproven. Prediction markets are pricing real bankruptcy odds for the top labs. Meanwhile hardware stocks that should benefit from sustained AI infrastructure demand are instead falling, suggesting the market itself is skeptical.</p>
+</details>
+
+<footer>
+  Source video: <a href="https://www.youtube.com/watch?v=FJVbhPg4XaE" target="_blank" rel="noopener">God Mode Podcast, YouTube</a><br>
+  Brief written: 2026-12-14<br>
+  General background may be dated.
+</footer>
+
+</body>
+</html>
