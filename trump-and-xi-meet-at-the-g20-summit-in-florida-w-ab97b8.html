@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trump and Xi at the G20: What's Really at Stake</title>
+<style>
+  :root{
+    --bg:#f7f5f0;
+    --card:#ffffff;
+    --text:#1c1b19;
+    --muted:#5c594f;
+    --accent:#a8441c;
+    --line:#e2ddd0;
+    --est-bg:#e6efe6; --est-text:#2b5c2b;
+    --con-bg:#f5e9d6; --con-text:#8a5a12;
+    --view-bg:#eae3f2; --view-text:#5a3a7a;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#17150f;
+      --card:#221f18;
+      --text:#eee9dd;
+      --muted:#b4ac98;
+      --accent:#e08754;
+      --line:#3a3627;
+      --est-bg:#20321f; --est-text:#8fd08f;
+      --con-bg:#3a2e17; --con-text:#e0b060;
+      --view-bg:#2c2338; --view-text:#c7a8e8;
+    }
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.55;
+  }
+  main{
+    max-width:720px;
+    margin:0 auto;
+    padding:20px 16px 48px;
+  }
+  h1{
+    font-size:1.5rem;
+    margin:0 0 6px;
+    line-height:1.3;
+  }
+  .tagline{
+    color:var(--accent);
+    font-weight:600;
+    margin:0 0 28px;
+    font-size:0.98rem;
+  }
+  h2{
+    font-size:1.05rem;
+    margin:36px 0 12px;
+    padding-bottom:6px;
+    border-bottom:1px solid var(--line);
+  }
+  p{margin:0 0 12px;}
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:14px 16px;
+    margin-bottom:12px;
+  }
+  .card h3{
+    margin:0 0 8px;
+    font-size:1rem;
+  }
+  .card .label{
+    font-size:0.8rem;
+    color:var(--muted);
+    text-transform:uppercase;
+    letter-spacing:0.03em;
+  }
+  .card .val{
+    margin:2px 0 10px;
+  }
+  .timeline{
+    list-style:none;
+    margin:0;
+    padding:0;
+    border-left:2px solid var(--accent);
+  }
+  .timeline li{
+    padding:0 0 18px 18px;
+    position:relative;
+  }
+  .timeline li::before{
+    content:"";
+    position:absolute;
+    left:-7px;
+    top:4px;
+    width:12px;
+    height:12px;
+    border-radius:50%;
+    background:var(--accent);
+  }
+  .timeline .when{
+    font-weight:600;
+    font-size:0.85rem;
+    color:var(--accent);
+    display:block;
+    margin-bottom:2px;
+  }
+  .claim{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:14px 16px;
+    margin-bottom:12px;
+  }
+  .tag{
+    display:inline-block;
+    font-size:0.75rem;
+    font-weight:700;
+    padding:3px 9px;
+    border-radius:20px;
+    margin-bottom:8px;
+    text-transform:uppercase;
+    letter-spacing:0.02em;
+  }
+  .tag.established{background:var(--est-bg);color:var(--est-text);}
+  .tag.contested{background:var(--con-bg);color:var(--con-text);}
+  .tag.view{background:var(--view-bg);color:var(--view-text);}
+  .claim .reason{
+    color:var(--muted);
+    font-size:0.92rem;
+    margin:0;
+  }
+  .tiles{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .tile{
+    flex:1 1 140px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:14px;
+  }
+  .tile .big{
+    font-size:1.4rem;
+    font-weight:700;
+    color:var(--accent);
+    display:block;
+    margin-bottom:4px;
+  }
+  .tile .ctx{
+    font-size:0.85rem;
+    color:var(--muted);
+  }
+  svg{
+    width:100%;
+    height:auto;
+    display:block;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:10px;
+  }
+  .script{
+    background:var(--card);
+    border-left:4px solid var(--accent);
+    border-radius:0 10px 10px 0;
+    padding:14px 16px;
+    font-style:italic;
+    margin-bottom:12px;
+  }
+  details{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:12px 16px;
+    margin-bottom:10px;
+  }
+  summary{
+    font-weight:600;
+    cursor:pointer;
+  }
+  details p{
+    margin:10px 0 0;
+    color:var(--muted);
+  }
+  footer{
+    margin-top:40px;
+    padding-top:16px;
+    border-top:1px solid var(--line);
+    font-size:0.85rem;
+    color:var(--muted);
+  }
+  footer a{
+    color:var(--accent);
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <h1>Trump and Xi at the G20: What's Really at Stake</h1>
+  <p class="tagline">Why this matters this week: the two biggest economies just sat down in Florida, and almost nobody expected a deal.</p>
+
+  <h2>The situation in 60 seconds</h2>
+  <p>Trump and Xi met on the sidelines of the G20 summit in Florida. This was not a standalone US-China summit; it was a meeting squeezed in while both leaders were already at the same event. Reuters reported that expectations for an actual trade breakthrough were low going in. Its coverage, through the Morning Bid podcast, treated the meeting mostly as a markets story: what tariffs and trade terms might do to prices and companies, not as a diplomatic milestone.</p>
+
+  <h2>Who wants what</h2>
+  <div class="card">
+    <h3>Trump / US administration</h3>
+    <div class="label">Wants</div>
+    <div class="val">Trade terms favorable to US industry and leverage over China on tariffs and market access.</div>
+    <div class="label">Leverage</div>
+    <div class="val">Tariff authority and access to the US consumer market.</div>
+  </div>
+  <div class="card">
+    <h3>Xi / China</h3>
+    <div class="label">Wants</div>
+    <div class="val">Reduced tariff pressure and stability for Chinese exporters and manufacturers.</div>
+    <div class="label">Leverage</div>
+    <div class="val">Control over global manufacturing supply chains and key exports like rare earths.</div>
+  </div>
+  <div class="card">
+    <h3>Global markets / investors</h3>
+    <div class="label">Wants</div>
+    <div class="val">Predictability and reduced tariff-driven volatility.</div>
+    <div class="label">Leverage</div>
+    <div class="val">React through capital flows, currency moves, and stock price swings that pressure both governments.</div>
+  </div>
+
+  <h2>How we got here</h2>
+  <ul class="timeline">
+    <li>
+      <span class="when">General background</span>
+      The US and China have cycled through tariff escalations and partial trade truces for several years, with tariffs used as a negotiating tool on both sides.
+    </li>
+    <li>
+      <span class="when">General background</span>
+      G20 summits have repeatedly become the venue for Trump-Xi sideline meetings, since both leaders attend regardless of the state of bilateral relations.
+    </li>
+    <li>
+      <span class="when">December 14, 2026</span>
+      Trump and Xi meet at the G20 summit in Florida. Reuters reports low expectations for a trade breakthrough.
+    </li>
+  </ul>
+
+  <h2>Claims</h2>
+  <div class="claim">
+    <span class="tag established">Established</span>
+    <p><strong>Expectations for a trade breakthrough were low going in.</strong></p>
+    <p class="reason">Reuters stated this directly in its own post.</p>
+  </div>
+  <div class="claim">
+    <span class="tag established">Established</span>
+    <p><strong>The meeting took place at the G20 summit in Florida.</strong></p>
+    <p class="reason">Stated directly in the source post.</p>
+  </div>
+  <div class="claim">
+    <span class="tag established">Established</span>
+    <p><strong>Markets have a direct stake in the outcome.</strong></p>
+    <p class="reason">The Reuters podcast segment is explicitly framed around what's at stake for markets.</p>
+  </div>
+  <div class="claim">
+    <span class="tag contested">Contested</span>
+    <p><strong>A trade breakthrough would lead to lower tariffs on both sides.</strong></p>
+    <p class="reason">Not stated in the source. It's a common assumption in trade talks, but nothing here confirms it.</p>
+  </div>
+  <div class="claim">
+    <span class="tag view">Speaker's view</span>
+    <p><strong>Low expectations mean the meeting was largely symbolic rather than substantive.</strong></p>
+    <p class="reason">This is an inference drawn from how Reuters framed the story, not something Reuters stated outright.</p>
+  </div>
+
+  <h2>Numbers worth remembering</h2>
+  <div class="tiles">
+    <div class="tile">
+      <span class="big">0</span>
+      <span class="ctx">confirmed deal terms. The source reports no specific agreement, only low expectations.</span>
+    </div>
+    <div class="tile">
+      <span class="big">G20</span>
+      <span class="ctx">the multilateral forum hosting this meeting. Not a dedicated US-China summit.</span>
+    </div>
+    <div class="tile">
+      <span class="big">Years</span>
+      <span class="ctx">tariffs have been the primary tool in US-China trade disputes since 2018, as general background.</span>
+    </div>
+  </div>
+
+  <h2>The core mechanism</h2>
+  <svg viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg">
+    <style>
+      .lbl{font:12px -apple-system,sans-serif;fill:var(--text,#1c1b19);}
+      .sub{font:10px -apple-system,sans-serif;fill:#5c594f;}
+      .box{fill:#ffffff;stroke:#a8441c;stroke-width:1.5;}
+      .arrow{stroke:#a8441c;stroke-width:2;marker-end:url(#arr);}
+    </style>
+    <defs>
+      <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+        <path d="M0,0 L6,3 L0,6 Z" fill="#a8441c"/>
+      </marker>
+    </defs>
+    <rect class="box" x="10" y="15" width="130" height="44" rx="8"/>
+    <text class="lbl" x="75" y="34" text-anchor="middle">Low expectations</text>
+    <text class="sub" x="75" y="48" text-anchor="middle">set before the meeting</text>
+
+    <line class="arrow" x1="75" y1="59" x2="75" y2="90"/>
+
+    <rect class="box" x="10" y="92" width="130" height="44" rx="8"/>
+    <text class="lbl" x="75" y="111" text-anchor="middle">G20 sideline meeting</text>
+    <text class="sub" x="75" y="125" text-anchor="middle">Trump and Xi, Florida</text>
+
+    <line class="arrow" x1="75" y1="136" x2="75" y2="167"/>
+
+    <rect class="box" x="10" y="169" width="130" height="44" rx="8"/>
+    <text class="lbl" x="75" y="188" text-anchor="middle">No breakthrough</text>
+    <text class="sub" x="75" y="202" text-anchor="middle">or a small one</text>
+
+    <line class="arrow" x1="140" y1="191" x2="170" y2="191"/>
+
+    <rect class="box" x="172" y="169" width="118" height="44" rx="8"/>
+    <text class="lbl" x="231" y="185" text-anchor="middle">Markets react</text>
+    <text class="sub" x="231" y="199" text-anchor="middle">to the gap vs. expectations</text>
+  </svg>
+
+  <h2>Explain it to a friend in 30 seconds</h2>
+  <div class="script">
+    "Trump and Xi met at the G20 in Florida, but it wasn't its own summit, just a sideline meeting. Reuters said going in that nobody expected a real trade breakthrough. The reason people care anyway is that tariffs and trade terms directly hit company costs and supply chains, so markets price in what they expect before the meeting even happens. If the outcome matches what everyone already expected, little changes. If it's worse or better than expected, that gap is what actually moves markets, deal or no deal."
+  </div>
+
+  <h2>Check yourself</h2>
+  <details>
+    <summary>Why were expectations for a trade breakthrough low going in?</summary>
+    <p>The brief doesn't give a specific reason beyond Reuters stating directly that expectations were low. Worth asking: was this based on prior failed talks, political posturing from one side, or something else not mentioned in the source.</p>
+  </details>
+  <details>
+    <summary>What does each side actually want, and what leverage backs that up?</summary>
+    <p>The US wants trade terms favorable to its industry and leverage over China on tariffs and market access, backed by tariff authority and access to the US consumer market. China wants reduced tariff pressure and stability for its exporters, backed by control over global manufacturing supply chains and key exports like rare earths.</p>
+  </details>
+  <details>
+    <summary>Explain to a friend in 30 seconds why markets care about a Trump-Xi meeting even without a deal.</summary>
+    <p>A strong answer covers: tariffs and trade terms directly affect company costs and supply chains, markets price in expectations ahead of time, and a "no breakthrough" outcome can still move markets if it changes expectations about future tariffs or tensions.</p>
+  </details>
+
+  <footer>
+    Source: <a href="https://x.com/Reuters/status/2132453086618681629" target="_blank" rel="noopener">Reuters on X</a> &middot; Brief written December 14, 2026 &middot; General background may be dated.
+  </footer>
+
+</main>
+</body>
+</html>

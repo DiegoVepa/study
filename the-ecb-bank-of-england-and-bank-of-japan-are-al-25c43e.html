@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three Central Banks, One Week</title>
+<style>
+:root{
+  --bg:#f7f6f3;
+  --card:#ffffff;
+  --text:#1c1c1c;
+  --muted:#5b5b5b;
+  --accent:#8a3b2e;
+  --line:#e2ddd3;
+  --established:#2f6b3a;
+  --established-bg:#e6f0e7;
+  --contested:#9b6a00;
+  --contested-bg:#f5ecd6;
+  --view:#6b4f9c;
+  --view-bg:#ece6f5;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#15130f;
+    --card:#201d18;
+    --text:#ece7df;
+    --muted:#aba397;
+    --accent:#d98a6f;
+    --line:#39352c;
+    --established:#8fd19e;
+    --established-bg:#1f2b22;
+    --contested:#e0b24d;
+    --contested-bg:#2c2616;
+    --view:#b8a6e0;
+    --view-bg:#28233a;
+  }
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.55;
+}
+main{
+  max-width:720px;
+  margin:0 auto;
+  padding:24px 16px 48px;
+}
+h1{
+  font-size:1.5rem;
+  margin:0 0 4px;
+  line-height:1.3;
+}
+.subtitle{
+  color:var(--accent);
+  font-size:0.95rem;
+  margin:0 0 28px;
+  font-weight:600;
+}
+h2{
+  font-size:1.05rem;
+  margin:36px 0 12px;
+  border-top:1px solid var(--line);
+  padding-top:20px;
+}
+p{margin:0 0 12px;}
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:14px 16px;
+  margin-bottom:12px;
+}
+.card h3{
+  margin:0 0 6px;
+  font-size:1rem;
+}
+.card .label{
+  font-size:0.8rem;
+  color:var(--muted);
+  display:block;
+  margin-top:4px;
+}
+.timeline{
+  list-style:none;
+  margin:0;
+  padding:0;
+  border-left:2px solid var(--accent);
+}
+.timeline li{
+  position:relative;
+  padding:0 0 18px 20px;
+}
+.timeline li::before{
+  content:"";
+  position:absolute;
+  left:-7px;
+  top:4px;
+  width:11px;
+  height:11px;
+  border-radius:50%;
+  background:var(--accent);
+}
+.timeline .when{
+  font-weight:600;
+  font-size:0.85rem;
+  color:var(--accent);
+  display:block;
+}
+.claim{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:14px 16px;
+  margin-bottom:12px;
+}
+.tag{
+  display:inline-block;
+  font-size:0.75rem;
+  font-weight:700;
+  padding:3px 10px;
+  border-radius:999px;
+  margin-bottom:8px;
+  text-transform:uppercase;
+  letter-spacing:0.03em;
+}
+.tag.established{color:var(--established);background:var(--established-bg);}
+.tag.contested{color:var(--contested);background:var(--contested-bg);}
+.tag.view{color:var(--view);background:var(--view-bg);}
+.claim .reason{
+  color:var(--muted);
+  font-size:0.9rem;
+  margin-top:6px;
+}
+.numbers{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.tile{
+  flex:1 1 140px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:16px;
+  text-align:center;
+}
+.tile .big{
+  font-size:2.2rem;
+  font-weight:700;
+  color:var(--accent);
+  display:block;
+}
+.tile .context{
+  font-size:0.85rem;
+  color:var(--muted);
+  margin-top:4px;
+}
+svg{
+  width:100%;
+  height:auto;
+  display:block;
+  margin:8px 0;
+}
+.script{
+  background:var(--card);
+  border-left:4px solid var(--accent);
+  border-radius:6px;
+  padding:14px 16px;
+  font-style:italic;
+  color:var(--text);
+}
+details{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:12px 16px;
+  margin-bottom:10px;
+}
+summary{
+  font-weight:600;
+  cursor:pointer;
+}
+details p{margin-top:10px;margin-bottom:0;color:var(--muted);}
+footer{
+  margin-top:40px;
+  padding-top:20px;
+  border-top:1px solid var(--line);
+  font-size:0.85rem;
+  color:var(--muted);
+}
+footer a{color:var(--accent);}
+</style>
+</head>
+<body>
+<main>
+
+<h1>Three Central Banks, One Week</h1>
+<p class="subtitle">Why this matters this week: the ECB, Bank of England and Bank of Japan are all expected to raise rates in the same week, a combination big enough to move global borrowing costs at once.</p>
+
+<h2>The situation in 60 seconds</h2>
+<p>In mid-December 2026, three of the world's major central banks are expected to raise interest rates within the same week: the European Central Bank, the Bank of England, and the Bank of Japan. Reuters frames this as a possible final burst of an aggressive tightening cycle, with markets watching closely for what comes next. Each bank is acting on its own domestic reasons, but having all three move together amplifies the effect on borrowing costs, currencies, and bond markets worldwide.</p>
+
+<h2>Who wants what</h2>
+<div class="card">
+  <h3>European Central Bank</h3>
+  <p>Wants to control inflation in the eurozone without stalling growth.</p>
+  <span class="label">Leverage: sets borrowing costs for the entire euro area.</span>
+</div>
+<div class="card">
+  <h3>Bank of England</h3>
+  <p>Wants to bring UK inflation down while managing a slower economy.</p>
+  <span class="label">Leverage: controls UK interest rates and influences the pound.</span>
+</div>
+<div class="card">
+  <h3>Bank of Japan</h3>
+  <p>Wants to normalize policy after years of ultra-low rates.</p>
+  <span class="label">Leverage: controls yen interest rates, affecting a currency long used for cheap borrowing.</span>
+</div>
+<div class="card">
+  <h3>Global investors and markets</h3>
+  <p>Want predictability on borrowing costs and currency moves.</p>
+  <span class="label">Leverage: shift money between currencies, bonds, and stocks based on rate decisions.</span>
+</div>
+
+<h2>How we got here</h2>
+<ul class="timeline">
+  <li>
+    <span class="when">Week of December 14, 2026</span>
+    ECB, Bank of England, and Bank of Japan all scheduled to announce rate decisions, each expected to raise rates.
+  </li>
+  <li>
+    <span class="when">Same week</span>
+    Reuters' Morning Bid podcast publishes an episode examining the combined global market impact.
+  </li>
+</ul>
+
+<h2>Claims, sorted by how solid they are</h2>
+<div class="claim">
+  <span class="tag established">Established</span>
+  <p>All three central banks were expected to raise rates this week.</p>
+  <p class="reason">Directly stated by Reuters as the expectation going into the week.</p>
+</div>
+<div class="claim">
+  <span class="tag view">Speaker's view</span>
+  <p>This represents a final burst of monetary tightening.</p>
+  <p class="reason">This is Reuters' own framing in the post, not a confirmed fact about future policy. Treat it as an interpretation, not a done deal.</p>
+</div>
+<div class="claim">
+  <span class="tag contested">Contested</span>
+  <p>The hikes will meaningfully affect global markets.</p>
+  <p class="reason">Plausible given the size of these three banks, but the post does not detail specific market reactions or numbers.</p>
+</div>
+
+<h2>Numbers worth remembering</h2>
+<div class="numbers">
+  <div class="tile">
+    <span class="big">3</span>
+    <span class="context">major central banks acting in the same week: ECB, Bank of England, Bank of Japan</span>
+  </div>
+</div>
+
+<h2>Why three moving together matters more than one</h2>
+<svg viewBox="0 0 320 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram showing ECB, Bank of England, and Bank of Japan all raising rates and converging into one effect on global financial conditions">
+  <rect x="5" y="10" width="90" height="46" rx="8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <text x="50" y="30" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">ECB</text>
+  <text x="50" y="44" text-anchor="middle" font-size="9" fill="currentColor">raises rates</text>
+
+  <rect x="115" y="10" width="90" height="46" rx="8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <text x="160" y="30" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">Bank of</text>
+  <text x="160" y="42" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">England</text>
+  <text x="160" y="54" text-anchor="middle" font-size="9" fill="currentColor">raises rates</text>
+
+  <rect x="225" y="10" width="90" height="46" rx="8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <text x="270" y="30" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">Bank of</text>
+  <text x="270" y="42" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">Japan</text>
+  <text x="270" y="54" text-anchor="middle" font-size="9" fill="currentColor">raises rates</text>
+
+  <line x1="50" y1="56" x2="160" y2="120" stroke="var(--accent)" stroke-width="1.5"/>
+  <line x1="160" y1="56" x2="160" y2="120" stroke="var(--accent)" stroke-width="1.5"/>
+  <line x1="270" y1="56" x2="160" y2="120" stroke="var(--accent)" stroke-width="1.5"/>
+
+  <rect x="35" y="120" width="250" height="70" rx="8" fill="var(--accent)" fill-opacity="0.12" stroke="var(--accent)" stroke-width="1.5"/>
+  <text x="160" y="144" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">Global financial conditions</text>
+  <text x="160" y="160" text-anchor="middle" font-size="10" fill="currentColor">tighten at once</text>
+  <text x="160" y="178" text-anchor="middle" font-size="9" fill="currentColor">borrowing costs, currencies, bond yields</text>
+
+  <text x="160" y="210" text-anchor="middle" font-size="9" font-style="italic" fill="currentColor">One bank acting alone moves its own economy. Three acting the same week move the whole system.</text>
+</svg>
+
+<h2>Explain it to a friend in 30 seconds</h2>
+<p class="script">"This week the ECB, the Bank of England, and the Bank of Japan are all expected to raise interest rates, not just one of them. They cover Europe, the UK, and Japan, so when all three move together it raises global borrowing costs at once, and currencies and markets react more sharply than if just one bank had acted alone. Reuters is calling it possibly the last big hike before these banks pause, but that's their read, not a guarantee."</p>
+
+<h2>Check yourself</h2>
+<details>
+  <summary>Which three central banks were expected to raise rates in the same week, and why does it matter that they moved together?</summary>
+  <p>ECB, Bank of England, Bank of Japan. Moving together amplifies the effect on global borrowing costs and currencies.</p>
+</details>
+<details>
+  <summary>Why did Reuters call this move a possible final burst of tightening rather than just another rate hike?</summary>
+  <p>It suggested these banks may be near the end of their hiking cycle, with a pause expected after.</p>
+</details>
+<details>
+  <summary>Why is three central banks raising rates in one week a bigger deal than one bank doing it alone?</summary>
+  <p>These three banks cover Europe, the UK, and Japan. Synchronized hikes raise global borrowing costs at once, and currencies and markets react more sharply when major banks move together than when one acts alone.</p>
+</details>
+
+<footer>
+  <p>Source video: <a href="https://x.com/Reuters/status/2132437994497819037" target="_blank" rel="noopener">x.com/Reuters, Dec 14, 2026</a></p>
+  <p>Brief written: 2026-12-14. General background may be dated.</p>
+</footer>
+
+</main>
+</body>
+</html>
