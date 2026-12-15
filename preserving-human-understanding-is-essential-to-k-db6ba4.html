@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Understanding as the limit on AI</title>
+<style>
+  :root{
+    --bg:#f7f5f1;
+    --card:#ffffff;
+    --text:#1c1c1a;
+    --muted:#5a584f;
+    --accent:#a2401b;
+    --line:#e3dfd6;
+    --est-bg:#e7f0e6; --est-text:#2f5d33;
+    --con-bg:#fbe9d8; --con-text:#8a4b11;
+    --spk-bg:#eee3f1; --spk-text:#623b76;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#171614;
+      --card:#201f1c;
+      --text:#eeece6;
+      --muted:#b4b1a6;
+      --accent:#e07a4a;
+      --line:#3a3833;
+      --est-bg:#1f3320; --est-text:#9fd6a0;
+      --con-bg:#3a2a16; --con-text:#f0b473;
+      --spk-bg:#2e2435; --spk-text:#d9b8e6;
+    }
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.55;
+  }
+  main{
+    max-width:720px;
+    margin:0 auto;
+    padding:24px 16px 48px;
+  }
+  h1{
+    font-size:1.5rem;
+    line-height:1.3;
+    margin:0 0 6px;
+  }
+  .tagline{
+    color:var(--accent);
+    font-weight:600;
+    font-size:0.95rem;
+    margin:0 0 28px;
+  }
+  h2{
+    font-size:1.05rem;
+    margin:36px 0 12px;
+    border-top:1px solid var(--line);
+    padding-top:20px;
+  }
+  p{margin:0 0 12px;}
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:14px 16px;
+    margin-bottom:12px;
+  }
+  .card h3{
+    margin:0 0 6px;
+    font-size:1rem;
+  }
+  .card .label{
+    font-size:0.85rem;
+    color:var(--muted);
+  }
+  .timeline{
+    list-style:none;
+    margin:0;
+    padding:0;
+    border-left:2px solid var(--line);
+  }
+  .timeline li{
+    position:relative;
+    padding:0 0 20px 20px;
+  }
+  .timeline li::before{
+    content:"";
+    position:absolute;
+    left:-7px;
+    top:4px;
+    width:12px;
+    height:12px;
+    border-radius:50%;
+    background:var(--accent);
+  }
+  .timeline .when{
+    font-weight:600;
+    font-size:0.9rem;
+    color:var(--accent);
+    display:block;
+    margin-bottom:2px;
+  }
+  .claim{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:14px 16px;
+    margin-bottom:12px;
+  }
+  .tag{
+    display:inline-block;
+    font-size:0.75rem;
+    font-weight:700;
+    padding:3px 9px;
+    border-radius:999px;
+    margin-bottom:8px;
+    letter-spacing:0.02em;
+  }
+  .tag.established{background:var(--est-bg);color:var(--est-text);}
+  .tag.contested{background:var(--con-bg);color:var(--con-text);}
+  .tag.speaker{background:var(--spk-bg);color:var(--spk-text);}
+  .claim .text{font-weight:600;margin-bottom:4px;}
+  .claim .why{color:var(--muted);font-size:0.9rem;margin:0;}
+  .tiles{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+  }
+  .tile{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:14px;
+    text-align:center;
+  }
+  .tile .big{
+    font-size:1.8rem;
+    font-weight:700;
+    color:var(--accent);
+    display:block;
+  }
+  .tile .ctx{
+    font-size:0.82rem;
+    color:var(--muted);
+    display:block;
+    margin-top:4px;
+  }
+  svg{width:100%;height:auto;display:block;margin:8px 0 4px;}
+  .script{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-left:4px solid var(--accent);
+    border-radius:8px;
+    padding:14px 16px;
+    font-style:italic;
+    color:var(--text);
+  }
+  details{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:12px 16px;
+    margin-bottom:10px;
+  }
+  summary{
+    font-weight:600;
+    cursor:pointer;
+  }
+  details p{margin-top:10px;margin-bottom:0;color:var(--muted);}
+  footer{
+    margin-top:36px;
+    padding-top:20px;
+    border-top:1px solid var(--line);
+    font-size:0.85rem;
+    color:var(--muted);
+  }
+  footer a{color:var(--accent);}
+  .note{
+    font-size:0.85rem;
+    color:var(--muted);
+    margin-top:-4px;
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <h1>Understanding is the leash, not just control</h1>
+  <p class="tagline">OpenAI just said keeping humans able to follow AI matters as much as being able to stop it.</p>
+
+  <h2>The situation in 60 seconds</h2>
+  <p>OpenAI posted a short statement arguing that keeping AI systems understandable to people is essential for keeping humans in control of the technology, and that this understanding matters on its own, not only as a safety backstop. The post says OpenAI is working out how far AI capabilities should be allowed to grow before they outpace what humans can still follow, and references steps it is taking to make models easier to read. The post itself is brief and cuts off before naming those steps, so the real detail likely sits in a linked write-up not included here.</p>
+
+  <h2>Who wants what</h2>
+
+  <div class="card">
+    <h3>OpenAI</h3>
+    <p><strong>Wants:</strong> to set the public frame for how safety limits on AI capability get defined and justified.</p>
+    <p class="label"><strong>Leverage:</strong> controls the research agenda and messaging for one of the most capable AI labs.</p>
+  </div>
+
+  <div class="card">
+    <h3>AI safety and alignment researchers</h3>
+    <p><strong>Wants:</strong> verifiable interpretability methods, not just a stated commitment.</p>
+    <p class="label"><strong>Leverage:</strong> public scrutiny, academic publication, reputational pressure on labs.</p>
+  </div>
+
+  <div class="card">
+    <h3>Competing AI labs</h3>
+    <p><strong>Wants:</strong> to look equally or more safety conscious without slowing their own capability race.</p>
+    <p class="label"><strong>Leverage:</strong> parallel safety research programs and public positioning.</p>
+  </div>
+
+  <div class="card">
+    <h3>Regulators and governments</h3>
+    <p><strong>Wants:</strong> enforceable standards for keeping AI systems understandable and controllable.</p>
+    <p class="label"><strong>Leverage:</strong> potential legislation and compliance requirements on AI labs.</p>
+  </div>
+
+  <div class="card">
+    <h3>General public and users</h3>
+    <p><strong>Wants:</strong> confidence that AI systems will not outpace human ability to understand and correct them.</p>
+    <p class="label"><strong>Leverage:</strong> adoption choices and trust in the companies building these systems.</p>
+  </div>
+
+  <h2>How we got here</h2>
+  <ul class="timeline">
+    <li>
+      <span class="when">2023</span>
+      OpenAI and other labs begin publicly discussing the challenge of keeping control over AI systems that may eventually exceed human-level reasoning.
+    </li>
+    <li>
+      <span class="when">2024 to 2025</span>
+      Interpretability research, including monitoring a model's reasoning steps, grows as a proposed way to keep AI decision-making legible to humans.
+    </li>
+    <li>
+      <span class="when">2026-12-14</span>
+      OpenAI posts a statement framing human understanding as a hard limit on acceptable AI capability growth, not just a safety add-on, and says it is taking steps toward this.
+    </li>
+  </ul>
+
+  <h2>Claims, sorted by how solid they are</h2>
+
+  <div class="claim">
+    <span class="tag speaker">Speaker's view</span>
+    <p class="text">Human understanding should place limits on how capable AI systems are allowed to become.</p>
+    <p class="why">This is OpenAI's stated position in the post, not an independently verified fact or an industry consensus.</p>
+  </div>
+
+  <div class="claim">
+    <span class="tag speaker">Speaker's view</span>
+    <p class="text">Preserving human understanding is necessary to keep people in control of AI technology.</p>
+    <p class="why">Asserted directly by OpenAI; the post offers no outside verification.</p>
+  </div>
+
+  <div class="claim">
+    <span class="tag speaker">Speaker's view</span>
+    <p class="text">Human understanding is valuable as a goal in itself, separate from control.</p>
+    <p class="why">A normative claim about values, not a testable fact.</p>
+  </div>
+
+  <div class="claim">
+    <span class="tag established">Established</span>
+    <p class="text">AI capability growth is outpacing researchers' ability to fully understand how models reason internally.</p>
+    <p class="why">Widely acknowledged across the AI research community as a known gap, independent of this specific post.</p>
+  </div>
+
+  <div class="claim">
+    <span class="tag contested">Contested</span>
+    <p class="text">Current interpretability methods can fully explain how advanced models reach their outputs.</p>
+    <p class="why">Researchers actively debate how much current techniques actually reveal versus approximate.</p>
+  </div>
+
+  <h2>Numbers worth remembering</h2>
+  <div class="tiles">
+    <div class="tile">
+      <span class="big">0</span>
+      <span class="ctx">concrete figures in the post itself. It reads as a principles statement, not a data release.</span>
+    </div>
+    <div class="tile">
+      <span class="big">1</span>
+      <span class="ctx">sentence is visibly cut off before naming the specific steps OpenAI claims to be taking.</span>
+    </div>
+  </div>
+
+  <h2>The core mechanism</h2>
+  <p>Think of it as a ladder. Capability keeps climbing, but understanding has to climb the same rungs. OpenAI's point: once capability gets ahead of understanding, control becomes a guess rather than a check.</p>
+  <svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram of AI capability rising above the level of human understanding">
+    <line x1="40" y1="200" x2="40" y2="20" stroke="currentColor" stroke-opacity="0.3" stroke-width="2"/>
+    <line x1="40" y1="200" x2="300" y2="200" stroke="currentColor" stroke-opacity="0.3" stroke-width="2"/>
+    <text x="10" y="18" font-size="11" fill="currentColor" opacity="0.6">high</text>
+    <text x="10" y="205" font-size="11" fill="currentColor" opacity="0.6">low</text>
+    <polyline points="40,190 110,150 180,95 260,35" fill="none" stroke="#a2401b" stroke-width="3"/>
+    <text x="235" y="28" font-size="11" fill="#a2401b" font-weight="700">capability</text>
+    <polyline points="40,190 110,165 180,135 260,120" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="5,4"/>
+    <text x="195" y="135" font-size="11" fill="currentColor">human understanding</text>
+    <line x1="215" y1="112" x2="215" y2="52" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.5" stroke-dasharray="2,3"/>
+    <text x="218" y="80" font-size="10" fill="currentColor" opacity="0.7">the gap OpenAI</text>
+    <text x="218" y="92" font-size="10" fill="currentColor" opacity="0.7">says should set a ceiling</text>
+  </svg>
+
+  <h2>Explain it to a friend in 30 seconds</h2>
+  <p class="script">OpenAI says controlling AI isn't enough if nobody can actually follow what it's doing. Control without understanding is just trust with extra steps, you can't verify what you can't follow. So they're saying human understanding should itself cap how capable they let their models get, and they claim to be taking steps to keep models easier to read. The catch is the post doesn't say what those steps actually are.</p>
+
+  <h2>Check yourself</h2>
+
+  <details>
+    <summary>Why does OpenAI treat human understanding of AI as its own goal, separate from just controlling it?</summary>
+    <p>Because understanding lets humans verify behavior and catch problems even when control mechanisms seem to work. Without it, control could be an illusion resting on trust alone.</p>
+  </details>
+
+  <details>
+    <summary>Who gains and who loses if AI labs cap capability growth to match what humans can still follow?</summary>
+    <p>The public and regulators gain safety margin and trust. Labs lose speed, and possibly a competitive edge, if rivals push capability without the same constraint.</p>
+  </details>
+
+  <details>
+    <summary>Explain to a friend in 30 seconds why OpenAI says understanding AI matters as much as controlling it.</summary>
+    <p>A strong answer covers: control without understanding is fragile because you can't verify what you can't follow, OpenAI frames legibility as a value on its own, and the company says it is setting internal limits on capability growth tied to this, not just performance limits.</p>
+  </details>
+
+  <footer>
+    <p>Source: <a href="https://x.com/OpenAI/status/2132612939320553826" target="_blank" rel="noopener">OpenAI's post on X</a>, written up 2026-12-15.</p>
+    <p>General background may be dated.</p>
+  </footer>
+
+</main>
+</body>
+</html>

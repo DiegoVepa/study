@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nvidia pauses AI chip shipments to China</title>
+<style>
+:root{
+  --bg:#faf8f4;
+  --card:#ffffff;
+  --text:#1c1b18;
+  --muted:#5a5650;
+  --line:#e4e0d8;
+  --accent:#b3471f;
+  --est-bg:#e6f0e6;
+  --est-text:#28602e;
+  --con-bg:#fbeae0;
+  --con-text:#9a4a0f;
+  --view-bg:#eee6f6;
+  --view-text:#5a3694;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#15130f;
+    --card:#201e19;
+    --text:#ece7dd;
+    --muted:#a69d8d;
+    --line:#352f26;
+    --accent:#e07a4a;
+    --est-bg:#1f2e1f;
+    --est-text:#8fd49a;
+    --con-bg:#332015;
+    --con-text:#f0a978;
+    --view-bg:#271f33;
+    --view-text:#c6a8f0;
+  }
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.55;
+}
+main{
+  max-width:720px;
+  margin:0 auto;
+  padding:20px 16px 48px;
+}
+h1{
+  font-size:1.5rem;
+  line-height:1.3;
+  margin:0 0 6px;
+}
+h2{
+  font-size:1.05rem;
+  margin:36px 0 12px;
+  color:var(--accent);
+  letter-spacing:.02em;
+  text-transform:uppercase;
+}
+p{margin:0 0 14px;}
+.tag{
+  color:var(--muted);
+  font-size:.95rem;
+  margin:0 0 24px;
+}
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:14px 16px;
+  margin-bottom:12px;
+}
+.card h3{
+  margin:0 0 8px;
+  font-size:1rem;
+}
+.card .row{
+  margin:4px 0;
+  font-size:.95rem;
+}
+.card .row b{color:var(--accent);}
+.timeline{
+  border-left:2px solid var(--line);
+  margin-left:6px;
+  padding-left:18px;
+}
+.tl-item{
+  position:relative;
+  margin-bottom:18px;
+}
+.tl-item::before{
+  content:"";
+  position:absolute;
+  left:-23px;
+  top:4px;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--accent);
+}
+.tl-when{
+  font-size:.85rem;
+  color:var(--muted);
+  display:block;
+  margin-bottom:2px;
+}
+.claim{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:14px 16px;
+  margin-bottom:12px;
+}
+.label{
+  display:inline-block;
+  font-size:.78rem;
+  font-weight:600;
+  padding:2px 9px;
+  border-radius:99px;
+  margin-bottom:8px;
+}
+.label.established{background:var(--est-bg);color:var(--est-text);}
+.label.contested{background:var(--con-bg);color:var(--con-text);}
+.label.view{background:var(--view-bg);color:var(--view-text);}
+.claim p{margin:0;font-size:.95rem;}
+.claim .reason{color:var(--muted);font-size:.88rem;margin-top:6px;}
+.numbers{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.num-tile{
+  flex:1 1 140px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:14px;
+}
+.num-tile .big{
+  font-size:1.3rem;
+  font-weight:700;
+  color:var(--accent);
+  display:block;
+  margin-bottom:4px;
+}
+.num-tile .ctx{
+  font-size:.85rem;
+  color:var(--muted);
+}
+svg{width:100%;height:auto;display:block;}
+.svg-wrap{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:12px;
+  margin-bottom:8px;
+}
+.script{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-left:4px solid var(--accent);
+  border-radius:8px;
+  padding:14px 16px;
+  font-size:.97rem;
+}
+details{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:12px 16px;
+  margin-bottom:10px;
+}
+summary{
+  font-weight:600;
+  cursor:pointer;
+}
+details p{margin:10px 0 0;color:var(--muted);}
+footer{
+  margin-top:40px;
+  padding-top:16px;
+  border-top:1px solid var(--line);
+  font-size:.85rem;
+  color:var(--muted);
+}
+footer a{color:var(--accent);}
+.note{
+  font-size:.85rem;
+  color:var(--muted);
+  margin-top:6px;
+}
+</style>
+</head>
+<body>
+<main>
+
+<h1>Nvidia just pulled back from China, even where it didn't have to</h1>
+<p class="tag">Why it matters this week: a company just said no to legal revenue, and that's rarely about the law.</p>
+
+<h2>The situation in 60 seconds</h2>
+<p>Nvidia has suspended shipments of several AI chips to China. The notable part: these chips already followed US export rules, so Washington wasn't forcing this stop. Reuters broke the news as a short headline, pointing listeners to its podcast for more detail. As of this writing, there's no official reason given for the suspension, and no word on how long it will last.</p>
+
+<h2>Who wants what</h2>
+
+<div class="card">
+  <h3>Nvidia</h3>
+  <div class="row"><b>Wants:</b> keep selling into China's huge AI chip demand without triggering US restrictions or political backlash</div>
+  <div class="row"><b>Leverage:</b> controls which chips it designs and ships, so it can pause sales on its own even without being told to</div>
+</div>
+
+<div class="card">
+  <h3>US government</h3>
+  <div class="row"><b>Wants:</b> limit China's access to advanced AI compute to slow its military and tech buildout</div>
+  <div class="row"><b>Leverage:</b> export control rules, entity lists, and the power to tighten or loosen them</div>
+</div>
+
+<div class="card">
+  <h3>China / Chinese buyers</h3>
+  <div class="row"><b>Wants:</b> continued access to top AI chips to keep building AI infrastructure</div>
+  <div class="row"><b>Leverage:</b> a massive market, and the threat of leaning fully on domestic chipmakers instead</div>
+</div>
+
+<h2>How we got here</h2>
+<div class="timeline">
+  <div class="tl-item">
+    <span class="tl-when">2022 to 2023 (background)</span>
+    US introduces and expands export controls on advanced AI chips sold to China.
+  </div>
+  <div class="tl-item">
+    <span class="tl-when">2023 to 2025 (background)</span>
+    Nvidia designs China-specific chips meant to meet those rules, so it can keep some presence in the market.
+  </div>
+  <div class="tl-item">
+    <span class="tl-when">December 15, 2026</span>
+    Reuters reports Nvidia is suspending shipments of several of these compliant chips to China.
+  </div>
+</div>
+
+<h2>Claims, sorted by how solid they are</h2>
+
+<div class="claim">
+  <span class="label established">Established</span>
+  <p>Nvidia is suspending shipments of several AI chips to China.</p>
+  <div class="reason">Directly stated by Reuters.</div>
+</div>
+
+<div class="claim">
+  <span class="label established">Established</span>
+  <p>The suspended chips comply with US export rules.</p>
+  <div class="reason">Directly stated by Reuters.</div>
+</div>
+
+<div class="claim">
+  <span class="label contested">Contested</span>
+  <p>The suspension is Nvidia's own decision rather than a new government order.</p>
+  <div class="reason">The post doesn't explain why Nvidia is doing this, so the cause is unconfirmed.</div>
+</div>
+
+<div class="claim">
+  <span class="label contested">Contested</span>
+  <p>This signals rising US-China tech tension.</p>
+  <div class="reason">A reasonable inference, but Reuters does not state this directly in the short post.</div>
+</div>
+
+<h2>Numbers worth remembering</h2>
+<div class="numbers">
+  <div class="num-tile">
+    <span class="big">10 to 15%</span>
+    <span class="ctx">Share of Nvidia's recent data center revenue that China has made up in past reporting periods (general background)</span>
+  </div>
+  <div class="num-tile">
+    <span class="big">Since 2022</span>
+    <span class="ctx">How long US export controls on advanced AI chips to China have existed in some form (general background)</span>
+  </div>
+</div>
+
+<h2>The mechanism, in one picture</h2>
+<div class="svg-wrap">
+<svg viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram showing compliant chips normally flowing to China, now stopped by Nvidia's own choice before reaching the market">
+  <style>
+    .box{fill:none;stroke:#b3471f;stroke-width:2;}
+    .lbl{font-family:-apple-system,sans-serif;font-size:13px;fill:#1c1b18;}
+    .sub{font-family:-apple-system,sans-serif;font-size:11px;fill:#5a5650;}
+    .arrow{stroke:#5a5650;stroke-width:2;fill:none;marker-end:url(#arrowhead);}
+    @media (prefers-color-scheme: dark){
+      .box{stroke:#e07a4a;}
+      .lbl{fill:#ece7dd;}
+      .sub{fill:#a69d8d;}
+      .arrow{stroke:#a69d8d;}
+    }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#5a5650"/>
+    </marker>
+  </defs>
+
+  <rect class="box" x="20" y="40" width="160" height="60" rx="8"/>
+  <text class="lbl" x="100" y="65" text-anchor="middle">US export rules</text>
+  <text class="sub" x="100" y="82" text-anchor="middle">set the legal floor</text>
+
+  <line class="arrow" x1="180" y1="70" x2="250" y2="70"/>
+
+  <rect class="box" x="250" y="40" width="160" height="60" rx="8"/>
+  <text class="lbl" x="330" y="60" text-anchor="middle">Nvidia designs</text>
+  <text class="lbl" x="330" y="76" text-anchor="middle">compliant chips</text>
+  <text class="sub" x="330" y="92" text-anchor="middle">legal to sell to China</text>
+
+  <line class="arrow" x1="330" y1="100" x2="330" y2="150"/>
+
+  <rect class="box" x="250" y="150" width="160" height="60" rx="8" stroke-dasharray="6,5"/>
+  <text class="lbl" x="330" y="175" text-anchor="middle">Nvidia's own pause</text>
+  <text class="sub" x="330" y="192" text-anchor="middle">a choice, not a rule</text>
+
+  <line class="arrow" x1="330" y1="210" x2="330" y2="250"/>
+
+  <rect class="box" x="250" y="250" width="160" height="40" rx="8"/>
+  <text class="lbl" x="330" y="275" text-anchor="middle">China market</text>
+
+  <text class="sub" x="330" y="235" text-anchor="middle">blocked here, not by law</text>
+
+  <rect class="box" x="480" y="40" width="160" height="110" rx="8"/>
+  <text class="lbl" x="560" y="65" text-anchor="middle">Compliant does not mean</text>
+  <text class="lbl" x="560" y="82" text-anchor="middle">guaranteed to ship</text>
+  <text class="sub" x="560" y="105" text-anchor="middle">politics, pressure, or</text>
+  <text class="sub" x="560" y="120" text-anchor="middle">signaling can still stop it</text>
+</svg>
+</div>
+
+<h2>Explain it to a friend in 30 seconds</h2>
+<div class="script">
+"Nvidia just stopped shipping some AI chips to China, but here's the thing, those chips were already legal under US export rules. So this isn't a rules story, it's a strategy story. Nvidia chose to pull back on its own. That tells you being compliant isn't the finish line anymore, it's just the minimum. Something else, probably politics or pressure from one side or the other, pushed Nvidia further than the law required."
+</div>
+
+<h2>Check yourself</h2>
+
+<details>
+<summary>Why would Nvidia pause shipments of chips that already comply with US export rules?</summary>
+<p>Likely pressure or signaling beyond the letter of the law. Compliant chips can still get pulled for political, strategic, or relationship reasons with either government.</p>
+</details>
+
+<details>
+<summary>Who gains and who loses if Nvidia pulls back from China's AI chip market?</summary>
+<p>The US pushes for tighter control over China's AI buildout. China loses a supply source and leans harder on domestic chipmakers. Nvidia risks revenue and its foothold in the market.</p>
+</details>
+
+<details>
+<summary>Explain to a friend in 30 seconds why this is bigger than a normal business decision.</summary>
+<p>A strong answer covers: the chips were legal to sell, so this isn't about rules, it's about strategy. It signals how fragile the US-China tech relationship is, and that companies now manage geopolitics, not just customers.</p>
+</details>
+
+<footer>
+  Source: <a href="https://x.com/Reuters/status/2132807121674633626" target="_blank" rel="noopener noreferrer">Reuters post on X</a><br>
+  Brief written: 2026-12-15<br>
+  General background may be dated.
+</footer>
+
+</main>
+</body>
+</html>
