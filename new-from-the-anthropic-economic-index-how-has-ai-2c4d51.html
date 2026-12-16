@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI and Productivity: The Anthropic Economic Index</title>
+<style>
+:root{
+  --bg:#faf8f4;
+  --card:#ffffff;
+  --text:#1c1b19;
+  --muted:#5b574f;
+  --accent:#9a4b2f;
+  --line:#e4ded2;
+  --est:#2f6b4f;
+  --con:#9a4b2f;
+  --view:#5b5280;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#15130f;
+    --card:#201e19;
+    --text:#f1ede4;
+    --muted:#b7b0a1;
+    --accent:#e3a37a;
+    --line:#3a362c;
+    --est:#7fc9a3;
+    --con:#e3a37a;
+    --view:#b8aee0;
+  }
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.55;
+}
+main{
+  max-width:720px;
+  margin:0 auto;
+  padding:16px 16px 48px;
+}
+h1{
+  font-size:1.5rem;
+  margin:0 0 4px;
+  line-height:1.25;
+}
+.tag{
+  color:var(--accent);
+  font-weight:600;
+  font-size:0.95rem;
+  margin:0 0 24px;
+}
+h2{
+  font-size:1.05rem;
+  text-transform:uppercase;
+  letter-spacing:0.04em;
+  color:var(--muted);
+  margin:36px 0 12px;
+}
+p{margin:0 0 12px}
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:14px 16px;
+  margin-bottom:12px;
+}
+.card h3{
+  margin:0 0 6px;
+  font-size:1rem;
+}
+.card .label{
+  font-size:0.85rem;
+  color:var(--muted);
+  display:block;
+  margin-bottom:2px;
+}
+ul.timeline{
+  list-style:none;
+  margin:0;
+  padding:0 0 0 18px;
+  border-left:2px solid var(--line);
+}
+ul.timeline li{
+  position:relative;
+  margin-bottom:18px;
+  padding-left:14px;
+}
+ul.timeline li::before{
+  content:"";
+  position:absolute;
+  left:-21px;
+  top:4px;
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:var(--accent);
+}
+.when{
+  font-weight:600;
+  display:block;
+  font-size:0.9rem;
+  color:var(--accent);
+}
+.pill{
+  display:inline-block;
+  font-size:0.75rem;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:0.03em;
+  padding:3px 9px;
+  border-radius:999px;
+  margin-bottom:8px;
+}
+.pill.established{background:rgba(47,107,79,0.15);color:var(--est)}
+.pill.contested{background:rgba(154,75,47,0.15);color:var(--con)}
+.pill.view{background:rgba(91,82,128,0.15);color:var(--view)}
+.reason{color:var(--muted);font-size:0.92rem;margin:4px 0 0}
+.numbers{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-bottom:12px;
+}
+.tile{
+  flex:1 1 140px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:14px;
+}
+.tile .big{
+  font-size:1.6rem;
+  font-weight:700;
+  color:var(--accent);
+  display:block;
+}
+.tile .ctx{
+  font-size:0.85rem;
+  color:var(--muted);
+}
+svg{width:100%;height:auto;display:block;margin:8px 0 4px}
+.script{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-left:4px solid var(--accent);
+  border-radius:8px;
+  padding:14px 16px;
+  font-style:italic;
+}
+details{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:12px 16px;
+  margin-bottom:10px;
+}
+summary{
+  font-weight:600;
+  cursor:pointer;
+}
+details p{margin-top:8px}
+footer{
+  margin-top:40px;
+  padding-top:16px;
+  border-top:1px solid var(--line);
+  font-size:0.85rem;
+  color:var(--muted);
+}
+footer a{color:var(--accent)}
+.note{font-size:0.85rem;color:var(--muted);margin-top:4px}
+</style>
+</head>
+<body>
+<main>
+
+<h1>AI and Productivity: What the Anthropic Economic Index Found</h1>
+<p class="tag">Anthropic says some industries got 20% more productive from AI since 2022. Here is what that claim does and does not tell us.</p>
+
+<h2>The situation in 60 seconds</h2>
+<p>Anthropic published new data from its Economic Index, a research series that tracks how AI usage shows up in real work. The headline finding: workers in industries that are heavily exposed to AI, specifically software and banking, have become about 20% more productive since 2022. Anthropic was setting up a comparison to less-exposed industries, but the post got cut off before explaining what happened there. So the clear part of the story is the gain in exposed industries. The other half, how non-exposed industries fared, is missing from this source.</p>
+
+<h2>Who wants what</h2>
+<div class="card">
+  <h3>Anthropic</h3>
+  <span class="label">Wants:</span> To show AI has measurable economic impact and support continued adoption of AI tools.
+  <p style="margin-top:6px"><span class="label">Leverage:</span> Owns the usage data from its own AI products that feeds this research.</p>
+</div>
+<div class="card">
+  <h3>Workers in AI-exposed industries (software, banking)</h3>
+  <span class="label">Wants:</span> To use AI to produce more output faster and advance their work.
+  <p style="margin-top:6px"><span class="label">Leverage:</span> Early access to and familiarity with AI tools relevant to their field.</p>
+</div>
+<div class="card">
+  <h3>Workers in less AI-exposed industries</h3>
+  <span class="label">Wants:</span> Unclear from this source whether they want AI adoption or are even affected by it.
+  <p style="margin-top:6px"><span class="label">Leverage:</span> Unknown. The source's framing of this group is incomplete.</p>
+</div>
+<div class="card">
+  <h3>Economists and policymakers</h3>
+  <span class="label">Wants:</span> Reliable data on whether AI is actually boosting productivity at scale.
+  <p style="margin-top:6px"><span class="label">Leverage:</span> Can cite or dispute Anthropic's self-reported index in policy and investment decisions.</p>
+</div>
+
+<h2>How we got here</h2>
+<ul class="timeline">
+  <li>
+    <span class="when">2022</span>
+    Anthropic's Economic Index uses this year as the baseline for measuring AI's effect on productivity.
+  </li>
+  <li>
+    <span class="when">2022 onward</span>
+    AI tools become widely available and adopted in industries like software and banking.
+  </li>
+  <li>
+    <span class="when">December 15, 2026</span>
+    Anthropic posts the new Economic Index findings on X, reporting the 20% productivity figure.
+  </li>
+</ul>
+
+<h2>Claims</h2>
+
+<div class="card">
+  <span class="pill view">Speaker's view</span>
+  <p><strong>AI is raising productivity across the US economy.</strong></p>
+  <p class="reason">This is Anthropic's own framing and conclusion from its index, not an independently verified economic finding.</p>
+</div>
+
+<div class="card">
+  <span class="pill view">Speaker's view</span>
+  <p><strong>Workers in AI-exposed industries like software and banking are about 20% more productive since 2022.</strong></p>
+  <p class="reason">Stated as Anthropic's measured result, but the methodology is not in the post, and the source is Anthropic itself, which has a stake in showing AI's value.</p>
+</div>
+
+<div class="card">
+  <span class="pill contested">Contested</span>
+  <p><strong>Less-exposed industries have had a different productivity trajectory.</strong></p>
+  <p class="reason">The sentence describing this was cut off in the source, so the specific claim and its basis are unknown.</p>
+</div>
+
+<div class="card">
+  <span class="pill established">Established</span>
+  <p><strong>Industry-level exposure to AI is a meaningful way to measure AI's economic effect.</strong></p>
+  <p class="reason">This is a widely used framing in economic research on technology adoption generally, not something unique to Anthropic.</p>
+</div>
+
+<h2>Numbers worth remembering</h2>
+<div class="numbers">
+  <div class="tile">
+    <span class="big">20%</span>
+    <span class="ctx">Productivity increase since 2022 for workers in AI-exposed industries like software and banking.</span>
+  </div>
+  <div class="tile">
+    <span class="big">2022</span>
+    <span class="ctx">Baseline year Anthropic uses for this comparison.</span>
+  </div>
+</div>
+
+<h2>The mechanism in one picture</h2>
+<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bar chart comparing productivity index for exposed versus less-exposed industries">
+  <line x1="40" y1="170" x2="300" y2="170" stroke="currentColor" stroke-opacity="0.3"/>
+  <line x1="40" y1="30" x2="40" y2="170" stroke="currentColor" stroke-opacity="0.3"/>
+
+  <rect x="80" y="50" width="60" height="120" rx="4" fill="#9a4b2f"/>
+  <text x="110" y="42" text-anchor="middle" font-size="13" fill="currentColor" font-weight="700">120</text>
+  <text x="110" y="188" text-anchor="middle" font-size="11" fill="currentColor">Software &amp; banking</text>
+  <text x="110" y="200" text-anchor="middle" font-size="10" fill="currentColor" opacity="0.7">(AI-exposed)</text>
+
+  <rect x="190" y="130" width="60" height="40" rx="4" fill="currentColor" opacity="0.25"/>
+  <text x="220" y="122" text-anchor="middle" font-size="13" fill="currentColor" font-weight="700">?</text>
+  <text x="220" y="188" text-anchor="middle" font-size="11" fill="currentColor">Other industries</text>
+  <text x="220" y="200" text-anchor="middle" font-size="10" fill="currentColor" opacity="0.7">(less-exposed, unknown)</text>
+
+  <text x="40" y="24" font-size="11" fill="currentColor" opacity="0.7">Index, 2022 = 100</text>
+</svg>
+<p class="note">The 20% gain and the 2022 baseline (100) come from Anthropic's figures. The bar for less-exposed industries is drawn as a question mark because that number was never given in the source.</p>
+
+<h2>Explain it to a friend in 30 seconds</h2>
+<div class="script">
+"Anthropic has a running study called the Economic Index that tracks how AI affects work. Their newest finding: people in industries that use AI a lot, like software and banking, are about 20% more productive than they were back in 2022. They were about to say what happened in industries that use AI less, but the post got cut off, so we don't actually know that half. And worth remembering, this is Anthropic's own data about its own kind of product, so it's a company claim, not an independent audit."
+</div>
+
+<h2>Check yourself</h2>
+
+<details>
+  <summary>Why would software and banking show bigger AI productivity gains than other industries since 2022?</summary>
+  <p>Because those industries have high exposure to AI tools in daily workflows, meaning more of their tasks can be assisted or automated by AI.</p>
+</details>
+
+<details>
+  <summary>Who benefits most from Anthropic publishing this kind of productivity data, and why?</summary>
+  <p>Anthropic benefits by showing real economic impact from AI, which supports the case for continued AI adoption and investment, including in its own products.</p>
+</details>
+
+<details>
+  <summary>Explain to a friend in 30 seconds what the Anthropic Economic Index found about AI and productivity.</summary>
+  <p>A strong answer covers: AI exposure varies by industry, software and banking workers got about 20% more productive since 2022, the comparison to less-exposed industries was cut off in the source, and this is Anthropic's own research, not independently verified.</p>
+</details>
+
+<footer>
+  Source: <a href="https://x.com/AnthropicAI/status/2132984863087059173" target="_blank" rel="noopener">Anthropic's post on X</a>, December 15, 2026.<br>
+  Brief written: 2026-12-16.<br>
+  General background may be dated.
+</footer>
+
+</main>
+</body>
+</html>
