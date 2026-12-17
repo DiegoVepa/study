@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theo's Frontier Model Ranking</title>
+<style>
+  :root {
+    --bg: #f7f6f3;
+    --card: #ffffff;
+    --text: #1d1b18;
+    --muted: #5c584f;
+    --accent: #a4502e;
+    --border: #e4e0d8;
+    --established: #2e7d4f;
+    --contested: #b07a12;
+    --view: #9e3b3b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #15130f;
+      --card: #201d18;
+      --text: #ece8e0;
+      --muted: #ab a69c;
+      --muted: #ada89e;
+      --accent: #e08a5c;
+      --border: #332f28;
+      --established: #6fcf97;
+      --contested: #e0b24a;
+      --view: #e08484;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 0 16px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  h1 {
+    font-size: 1.5rem;
+    margin: 0 0 4px;
+    line-height: 1.25;
+  }
+  h2 {
+    font-size: 1.05rem;
+    margin: 36px 0 12px;
+    color: var(--accent);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 6px;
+  }
+  .tagline {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin: 0 0 8px;
+  }
+  header {
+    padding-top: 28px;
+  }
+  p { margin: 0 0 12px; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+  .card h3 {
+    margin: 0 0 6px;
+    font-size: 1rem;
+  }
+  .card .label {
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  .timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 18px;
+    border-left: 2px solid var(--border);
+  }
+  .timeline li {
+    position: relative;
+    margin-bottom: 18px;
+    padding-left: 14px;
+  }
+  .timeline li::before {
+    content: "";
+    position: absolute;
+    left: -24px;
+    top: 4px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .timeline .when {
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: var(--accent);
+  }
+
+  .claim {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    padding: 2px 9px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .tag.established { background: color-mix(in srgb, var(--established) 20%, transparent); color: var(--established); }
+  .tag.contested { background: color-mix(in srgb, var(--contested) 22%, transparent); color: var(--contested); }
+  .tag.view { background: color-mix(in srgb, var(--view) 20%, transparent); color: var(--view); }
+  .claim p { margin: 0; }
+  .claim .reason {
+    color: var(--muted);
+    font-size: 0.88rem;
+    margin-top: 6px;
+  }
+
+  .tiles {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .tile {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    text-align: center;
+  }
+  .tile .big {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .tile .note {
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  svg { width: 100%; height: auto; display: block; }
+  .svg-wrap {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+
+  .script {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 6px;
+    padding: 14px 16px;
+    font-size: 0.95rem;
+  }
+
+  details {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+  }
+  summary {
+    font-weight: 600;
+    cursor: pointer;
+  }
+  details p {
+    margin: 10px 0 0;
+    color: var(--muted);
+  }
+
+  footer {
+    margin-top: 40px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
+  footer a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <h1>Theo ranked the frontier AI models, and the internet is already picking sides</h1>
+  <p class="tagline">Why this matters this week: it is a live snapshot of how fandom, not benchmarks, now drives the AI model debate.</p>
+</header>
+
+<h2>The situation in 60 seconds</h2>
+<p>On December 17, 2026, developer and tech commentator Theo (t3.gg) posted his personal ranking of the current frontier AI models on X. The ranking itself was just an image, no numbers, no benchmark names, no explanation of method. The caption did all the talking: a sarcastic line saying he was sure the ranking would not be controversial. That line is the real content of the post. It tells you Theo expected pushback before a single reply came in, which says more about how tribal AI model loyalty has become than about which model is actually best.</p>
+
+<h2>Who wants what</h2>
+<div class="card">
+  <h3>Theo (t3.gg)</h3>
+  <p><strong>Wants:</strong> to share his personal view on which AI models lead right now, and likely to drive engagement with a provocative take.</p>
+  <p class="label"><strong>Leverage:</strong> a large, engaged developer audience that already trusts his takes on AI tooling.</p>
+</div>
+<div class="card">
+  <h3>Frontier AI labs (implied, e.g. the major model makers)</h3>
+  <p><strong>Wants:</strong> to be seen as the top-ranked or most credible model in public comparisons like this one.</p>
+  <p class="label"><strong>Leverage:</strong> loyal user bases who show up in replies to defend or promote the lab's standing.</p>
+</div>
+<div class="card">
+  <h3>Developers and AI users following along</h3>
+  <p><strong>Wants:</strong> a trustworthy signal of which model to actually use for their own work.</p>
+  <p class="label"><strong>Leverage:</strong> collective reply and quote-tweet pressure that can amplify or dispute the ranking.</p>
+</div>
+
+<h2>How we got here</h2>
+<ul class="timeline">
+  <li>
+    <div class="when">Through 2026</div>
+    <div>Multiple AI labs kept releasing competing frontier models, making comparisons and rankings a constant topic among developers online.</div>
+  </li>
+  <li>
+    <div class="when">December 17, 2026</div>
+    <div>Theo posts his ranking of frontier models as a single image, with a caption sarcastically predicting backlash.</div>
+  </li>
+</ul>
+
+<h2>Claims</h2>
+<div class="claim">
+  <span class="tag established">Established</span>
+  <p>Theo ranked all current frontier AI models.</p>
+  <p class="reason">Stated directly in his own post text, with the ranking attached as an image.</p>
+</div>
+<div class="claim">
+  <span class="tag view">Speaker's view</span>
+  <p>The ranking will be controversial.</p>
+  <p class="reason">This is Theo's own sarcastic prediction, made before any replies existed, not a confirmed outcome.</p>
+</div>
+<div class="claim">
+  <span class="tag contested">Contested</span>
+  <p>The specific order and criteria behind the ranking.</p>
+  <p class="reason">Not described anywhere in the post text, only shown inside an image that isn't available here. Any guess at the actual order would be fabrication.</p>
+</div>
+
+<h2>Numbers worth remembering</h2>
+<div class="tiles">
+  <div class="tile">
+    <div class="big">1</div>
+    <div class="note">image carries the entire ranking, no text breakdown given</div>
+  </div>
+  <div class="tile">
+    <div class="big">0</div>
+    <div class="note">criteria or benchmarks stated in the post text</div>
+  </div>
+</div>
+
+<h2>The core mechanism</h2>
+<div class="svg-wrap">
+<svg viewBox="0 0 320 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram showing one ranking image leading to zero stated criteria and many fan reactions">
+  <rect x="10" y="20" width="300" height="50" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.35"/>
+  <text x="160" y="42" text-anchor="middle" font-size="13" fill="currentColor">1 post by Theo</text>
+  <text x="160" y="60" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.7">ranking shown only as an image</text>
+
+  <line x1="160" y1="70" x2="160" y2="100" stroke="currentColor" stroke-opacity="0.4"/>
+  <polygon points="155,96 165,96 160,106" fill="currentColor" opacity="0.4"/>
+
+  <rect x="10" y="106" width="300" height="50" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.35"/>
+  <text x="160" y="128" text-anchor="middle" font-size="13" fill="currentColor">0 criteria stated</text>
+  <text x="160" y="146" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.7">no benchmarks, no methodology given</text>
+
+  <line x1="160" y1="156" x2="160" y2="186" stroke="currentColor" stroke-opacity="0.4"/>
+  <polygon points="155,182 165,182 160,192" fill="currentColor" opacity="0.4"/>
+
+  <rect x="10" y="192" width="300" height="56" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.35"/>
+  <text x="160" y="216" text-anchor="middle" font-size="13" fill="currentColor">Many fan reactions</text>
+  <text x="160" y="234" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.7">each lab's users defend their pick</text>
+</svg>
+</div>
+
+<h2>Explain it to a friend in 30 seconds</h2>
+<div class="script">
+  "So this guy Theo, who's a well-known dev, posted a ranking of all the top AI models, just as an image, no explanation of how he scored them. And in the caption he basically said, yeah I know this is gonna start a fight. That's the real story. There are a handful of big AI labs right now, everyone's attached to the one they use, and there's no single trusted benchmark everyone agrees on. So any public ranking turns into a tribal argument instead of a technical one."
+</div>
+
+<h2>Check yourself</h2>
+<details>
+  <summary>Why would ranking AI models in public be expected to cause controversy?</summary>
+  <p>Each major lab has loyal users and fans who react defensively when their preferred model is ranked lower.</p>
+</details>
+<details>
+  <summary>What did the post actually reveal about the ranking itself?</summary>
+  <p>Almost nothing in text. The ranking existed only in an image, with no listed criteria or scores.</p>
+</details>
+<details>
+  <summary>Explain to a friend in 30 seconds why AI model rankings on social media always spark arguments.</summary>
+  <p>A strong answer covers: multiple labs compete closely, users form loyalty to the model they use daily, rankings feel personal because they imply a verdict on which tool or company someone chose, and there is no single agreed benchmark everyone trusts.</p>
+</details>
+
+<footer>
+  <p>Source: <a href="https://x.com/theo/status/2133461491462611238" target="_blank" rel="noopener">Theo (t3.gg) on X</a>. Brief written 2026-12-17. General background may be dated.</p>
+</footer>
+
+</main>
+</body>
+</html>

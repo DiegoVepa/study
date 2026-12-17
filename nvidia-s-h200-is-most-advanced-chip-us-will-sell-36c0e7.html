@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nvidia H200: the chip ceiling for China</title>
+<style>
+  :root{
+    --bg:#f7f5f1;
+    --fg:#1c1c1c;
+    --muted:#5a564e;
+    --card:#ffffff;
+    --border:#e2ddd3;
+    --accent:#b4531f;
+    --established:#2f6b3a;
+    --contested:#a33b3b;
+    --view:#8a6a16;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#171614;
+      --fg:#f0ede6;
+      --muted:#b9b3a6;
+      --card:#221f1c;
+      --border:#3a362f;
+      --accent:#e08a4d;
+      --established:#6fae7b;
+      --contested:#d67d7d;
+      --view:#d9b84f;
+    }
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--fg);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.55;
+    max-width:720px;
+    margin:0 auto;
+    padding:16px;
+  }
+  h1{
+    font-size:1.5rem;
+    line-height:1.3;
+    margin:8px 0 4px;
+  }
+  .tagline{
+    color:var(--accent);
+    font-weight:600;
+    font-size:0.95rem;
+    margin:0 0 20px;
+  }
+  h2{
+    font-size:1.05rem;
+    margin:32px 0 10px;
+    border-left:3px solid var(--accent);
+    padding-left:10px;
+  }
+  p{margin:10px 0;}
+  .muted{color:var(--muted);}
+  section{margin-bottom:8px;}
+  .card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:14px 16px;
+    margin:10px 0;
+  }
+  .card strong{display:block;margin-bottom:4px;}
+  .timeline{
+    border-left:2px solid var(--border);
+    margin:12px 0 12px 6px;
+    padding:0;
+    list-style:none;
+  }
+  .timeline li{
+    position:relative;
+    padding:0 0 18px 20px;
+  }
+  .timeline li::before{
+    content:"";
+    position:absolute;
+    left:-7px;
+    top:4px;
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:var(--accent);
+  }
+  .timeline .when{
+    font-weight:600;
+    font-size:0.85rem;
+    color:var(--muted);
+    display:block;
+  }
+  .claim{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:14px 16px;
+    margin:10px 0;
+  }
+  .label{
+    display:inline-block;
+    font-size:0.75rem;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:0.03em;
+    padding:2px 8px;
+    border-radius:999px;
+    margin-bottom:8px;
+  }
+  .label.established{background:rgba(47,107,58,0.15);color:var(--established);}
+  .label.contested{background:rgba(163,59,59,0.15);color:var(--contested);}
+  .label.view{background:rgba(138,106,22,0.15);color:var(--view);}
+  .claim .reason{font-size:0.9rem;color:var(--muted);margin-top:6px;}
+  .numbers{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin:14px 0;
+  }
+  .tile{
+    flex:1 1 140px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:14px;
+    text-align:center;
+  }
+  .tile .big{
+    font-size:1.4rem;
+    font-weight:700;
+    color:var(--accent);
+    display:block;
+  }
+  .tile .ctx{
+    font-size:0.85rem;
+    color:var(--muted);
+    margin-top:4px;
+  }
+  svg{width:100%;height:auto;display:block;margin:10px 0;}
+  .script{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-left:4px solid var(--accent);
+    border-radius:8px;
+    padding:14px 16px;
+    font-style:italic;
+  }
+  details{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:12px 16px;
+    margin:10px 0;
+  }
+  summary{
+    font-weight:600;
+    cursor:pointer;
+  }
+  details p{margin-top:10px;color:var(--muted);}
+  footer{
+    margin-top:36px;
+    padding-top:16px;
+    border-top:1px solid var(--border);
+    font-size:0.85rem;
+    color:var(--muted);
+  }
+  footer a{color:var(--accent);}
+</style>
+</head>
+<body>
+
+<h1>Nvidia's H200: the chip ceiling for China is about to move</h1>
+<p class="tagline">Why this matters this week: a Treasury official just told you the US-China chip rule is a dial, not a wall, and it's about to turn.</p>
+
+<section>
+<h2>The situation in 60 seconds</h2>
+<p>The US restricts which advanced AI chips American companies can legally sell to China, citing national security. Treasury Secretary Bessent said the Nvidia H200 is currently the most advanced chip allowed through that restriction, and he indicated the cap will rise going forward. That keeps chip exports as a live bargaining chip inside the broader US-China economic relationship, rather than a fixed, permanent rule.</p>
+</section>
+
+<section>
+<h2>Who wants what</h2>
+
+<div class="card">
+<strong>US Treasury (Bessent)</strong>
+<span class="muted">Wants: a flexible export policy that supports trade leverage without crossing security red lines.</span><br>
+<span class="muted">Leverage: authority to set and adjust what tier of chip can legally be exported.</span>
+</div>
+
+<div class="card">
+<strong>Nvidia</strong>
+<span class="muted">Wants: access to the China market for its AI chips to maximize revenue.</span><br>
+<span class="muted">Leverage: dominant position in AI chip supply, making China dependent on its hardware.</span>
+</div>
+
+<div class="card">
+<strong>China</strong>
+<span class="muted">Wants: access to the most advanced AI chips possible to build out domestic AI capability.</span><br>
+<span class="muted">Leverage: large market size and control over rare earth materials used in chipmaking.</span>
+</div>
+
+<div class="card">
+<strong>US national security establishment</strong>
+<span class="muted">Wants: strict limits to prevent advanced chips from boosting Chinese military AI.</span><br>
+<span class="muted">Leverage: influence over export control rules via Commerce Department and Congress.</span>
+</div>
+</section>
+
+<section>
+<h2>How we got here</h2>
+<ul class="timeline">
+  <li><span class="when">2022</span>US begins restricting sales of top-tier AI chips (like A100/H100) to China over security concerns.</li>
+  <li><span class="when">2023 to 2025</span>Nvidia creates downgraded chips (like the H20) specifically to stay legally sellable to China under the rules.</li>
+  <li><span class="when">2026, ongoing</span>US-China trade talks continue, with chip access used as one of the negotiating points.</li>
+  <li><span class="when">December 17, 2026</span>Bessent says the H200 is currently the most advanced chip the US will allow into China, and the cap will rise.</li>
+</ul>
+</section>
+
+<section>
+<h2>Claims</h2>
+
+<div class="claim">
+<span class="label view">Speaker's view</span>
+<p>The H200 is the most advanced AI chip the US currently permits for sale to China.</p>
+<p class="reason">This is Bessent's own characterization of current policy, not an independently verified rule text.</p>
+</div>
+
+<div class="claim">
+<span class="label view">Speaker's view</span>
+<p>The export limit will rise going forward.</p>
+<p class="reason">A forward-looking statement from Bessent. It is a signal of intent, not a confirmed policy change yet.</p>
+</div>
+
+<div class="claim">
+<span class="label established">Established</span>
+<p>The US has restricted advanced AI chip sales to China since 2022 over national security concerns.</p>
+<p class="reason">This is documented US export control history and is not disputed.</p>
+</div>
+
+<div class="claim">
+<span class="label contested">Contested</span>
+<p>Loosening chip export limits to China helps US companies compete without meaningfully aiding China's military AI.</p>
+<p class="reason">Industry and some trade officials argue this; national security voices disagree.</p>
+</div>
+</section>
+
+<section>
+<h2>Numbers worth remembering</h2>
+<div class="numbers">
+  <div class="tile">
+    <span class="big">2022</span>
+    <span class="ctx">Year the US first imposed strict controls on advanced AI chip exports to China.</span>
+  </div>
+  <div class="tile">
+    <span class="big">H200</span>
+    <span class="ctx">The specific Nvidia chip model named as the current export ceiling to China.</span>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>The mechanism: a rising ceiling, not a wall</h2>
+<svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ladder diagram showing chip export ceiling rising over time from restricted tiers in 2022 to the H200 today and an unknown higher tier in the future">
+  <style>
+    .bar{fill:none;stroke-width:2;}
+    .txt{font-family:-apple-system,sans-serif;font-size:11px;fill:currentColor;}
+    .lbl{font-family:-apple-system,sans-serif;font-size:10px;fill:currentColor;opacity:0.7;}
+  </style>
+  <line x1="40" y1="200" x2="40" y2="20" stroke="currentColor" stroke-opacity="0.3" stroke-width="2"/>
+  <line x1="40" y1="200" x2="300" y2="200" stroke="currentColor" stroke-opacity="0.3" stroke-width="2"/>
+
+  <rect x="55" y="150" width="50" height="50" fill="none" stroke="currentColor" stroke-opacity="0.5" stroke-width="2"/>
+  <text x="80" y="178" text-anchor="middle" class="txt">Lower tier</text>
+  <text x="80" y="215" text-anchor="middle" class="lbl">2022 to 2025</text>
+
+  <rect x="135" y="90" width="50" height="110" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+  <text x="160" y="150" text-anchor="middle" class="txt" font-weight="700">H200</text>
+  <text x="160" y="215" text-anchor="middle" class="lbl">today</text>
+
+  <rect x="215" y="40" width="50" height="160" fill="none" stroke="currentColor" stroke-opacity="0.4" stroke-width="2" stroke-dasharray="5,4"/>
+  <text x="240" y="118" text-anchor="middle" class="txt">Next tier</text>
+  <text x="240" y="135" text-anchor="middle" class="lbl">(rising)</text>
+  <text x="240" y="215" text-anchor="middle" class="lbl">signaled, not set</text>
+
+  <text x="40" y="12" class="lbl">Chip power allowed into China</text>
+</svg>
+<p class="muted">The ceiling has moved up before and Bessent says it will move up again. The dashed box is not a specific chip, just the direction he pointed in.</p>
+</section>
+
+<section>
+<h2>Explain it to a friend in 30 seconds</h2>
+<p class="script">"The US restricts which AI chips American companies can sell to China for security reasons. Right now the H200 is the most powerful chip allowed through. Treasury Secretary Bessent just said that limit is going to rise over time. That matters because it affects how much Nvidia can sell into China and how fast China's AI capability can grow."</p>
+</section>
+
+<section>
+<h2>Check yourself</h2>
+
+<details>
+<summary>Why does the US limit which AI chips can be sold to China instead of banning all exports?</summary>
+<p>It wants to balance national security concerns with trade leverage and Nvidia's commercial interests.</p>
+</details>
+
+<details>
+<summary>Who benefits if the chip export cap to China rises, and who pushes back?</summary>
+<p>Nvidia and trade negotiators benefit from looser limits; national security hawks push back over military AI risk.</p>
+</details>
+
+<details>
+<summary>Explain to a friend in 30 seconds why the H200 chip comment matters.</summary>
+<p>A strong answer covers: the US restricts top AI chip sales to China for security reasons, the H200 is currently the most advanced chip allowed through, and officials signaled the limit will loosen over time, which matters for Nvidia's China revenue and for how fast China's AI capability can grow.</p>
+</details>
+</section>
+
+<footer>
+Source video: <a href="https://x.com/Reuters/status/2133544023415488727" target="_blank" rel="noopener noreferrer">Reuters on X</a><br>
+Brief written: 2026-12-17<br>
+General background may be dated.
+</footer>
+
+</body>
+</html>

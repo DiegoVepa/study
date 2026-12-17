@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bank of England holds rates at 4%</title>
+<style>
+  :root {
+    --bg: #f7f5f1;
+    --card: #ffffff;
+    --text: #1c1c1c;
+    --muted: #5c5c5c;
+    --accent: #8a1f1f;
+    --accent-soft: #f1e3e3;
+    --border: #e2ded6;
+    --established: #1f6f4a;
+    --established-bg: #e4f2ea;
+    --contested: #a06a00;
+    --contested-bg: #fbeedb;
+    --view: #5a4a9c;
+    --view-bg: #ece8f7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #15130f;
+      --card: #201d18;
+      --text: #ece8e0;
+      --muted: #ada79c;
+      --accent: #d98888;
+      --accent-soft: #3a2424;
+      --border: #332f28;
+      --established: #7fd1a6;
+      --established-bg: #1b3327;
+      --contested: #e0b35a;
+      --contested-bg: #3a2e14;
+      --view: #b7a9e8;
+      --view-bg: #2a2440;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 20px 16px 48px;
+  }
+  h1 {
+    font-size: 1.55rem;
+    margin: 0 0 6px;
+    line-height: 1.25;
+  }
+  .why {
+    color: var(--accent);
+    font-weight: 600;
+    margin: 0 0 24px;
+    font-size: 0.98rem;
+  }
+  h2 {
+    font-size: 1.1rem;
+    margin: 34px 0 12px;
+    border-left: 4px solid var(--accent);
+    padding-left: 10px;
+  }
+  p { margin: 0 0 14px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+  .card h3 { margin: 0 0 8px; font-size: 1rem; }
+  .card .label { font-size: 0.85rem; color: var(--muted); margin: 4px 0; }
+  .card .label strong { color: var(--text); }
+  .timeline {
+    border-left: 2px solid var(--border);
+    margin-left: 6px;
+    padding-left: 18px;
+  }
+  .timeline-item { position: relative; margin-bottom: 18px; }
+  .timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -23px;
+    top: 4px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .timeline-item .when {
+    font-size: 0.82rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .claim { margin-bottom: 14px; }
+  .pill {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  .pill.established { background: var(--established-bg); color: var(--established); }
+  .pill.contested { background: var(--contested-bg); color: var(--contested); }
+  .pill.view { background: var(--view-bg); color: var(--view); }
+  .claim .reason { font-size: 0.9rem; color: var(--muted); margin: 0; }
+  .numbers {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .tile {
+    flex: 1 1 100%;
+    background: var(--accent-soft);
+    border-radius: 10px;
+    padding: 16px;
+  }
+  .tile .big {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .tile .ctx { font-size: 0.88rem; color: var(--muted); margin: 0; }
+  .svg-wrap {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 6px;
+  }
+  .svg-wrap svg { width: 100%; height: auto; display: block; }
+  .script-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    padding: 16px;
+    font-size: 0.97rem;
+  }
+  details {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+  }
+  summary {
+    font-weight: 600;
+    cursor: pointer;
+  }
+  details p { margin: 10px 0 0; color: var(--muted); }
+  footer {
+    margin-top: 40px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  footer a { color: var(--accent); }
+  .note {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <h1>Bank of England holds rates at 4 percent</h1>
+  <p class="why">Why it matters this week: your mortgage, loan, and business borrowing costs stay frozen, and the reason given is uncertainty, not confidence.</p>
+
+  <h2>The situation in 60 seconds</h2>
+  <p>The Bank of England announced it is keeping its main interest rate unchanged at 4 percent. It did not cut the rate to boost growth, and it did not raise it to cool inflation. Instead it chose to wait. The bank's stated reason is that it does not yet have clear enough evidence on how much inflationary pressure is actually building in the British economy. Until that picture is clearer, borrowing costs for mortgages, loans, and businesses across the UK stay exactly where they were.</p>
+
+  <h2>Who wants what</h2>
+  <div class="card">
+    <h3>Bank of England / Monetary Policy Committee</h3>
+    <p class="label"><strong>Wants:</strong> Clear data before committing to a rate change in either direction</p>
+    <p class="label"><strong>Leverage:</strong> Sets the base rate that shapes all UK borrowing costs</p>
+  </div>
+  <div class="card">
+    <h3>UK households and mortgage holders</h3>
+    <p class="label"><strong>Want:</strong> Lower rates to ease borrowing and mortgage costs</p>
+    <p class="label"><strong>Leverage:</strong> Spending and borrowing behavior that itself influences inflation</p>
+  </div>
+  <div class="card">
+    <h3>UK businesses</h3>
+    <p class="label"><strong>Want:</strong> Predictable borrowing costs and eventually lower rates to support investment</p>
+    <p class="label"><strong>Leverage:</strong> Hiring, pricing, and investment decisions that feed into economic data</p>
+  </div>
+
+  <h2>How we got here</h2>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="when">December 17, 2026</div>
+      <p>The Bank of England holds its rate steady at 4 percent, citing the need for clearer evidence on inflationary pressures before moving in either direction.</p>
+    </div>
+  </div>
+
+  <h2>Claims</h2>
+  <div class="claim">
+    <span class="pill established">Established</span>
+    <p class="reason">The Bank of England held interest rates at 4 percent. Directly reported by FT as breaking news.</p>
+  </div>
+  <div class="claim">
+    <span class="pill established">Established</span>
+    <p class="reason">The bank is awaiting clearer evidence on inflationary pressures before acting. Stated directly in the FT post as the bank's own reasoning.</p>
+  </div>
+  <div class="claim">
+    <span class="pill contested">Contested</span>
+    <p class="reason">This hold signals the bank leans toward caution over stimulus or tightening. A reasonable inference from the hold, but the source does not confirm the bank's future intent.</p>
+  </div>
+
+  <h2>Numbers worth remembering</h2>
+  <div class="numbers">
+    <div class="tile">
+      <div class="big">4%</div>
+      <p class="ctx">The UK's benchmark interest rate, held steady in this decision. It shapes mortgage, savings, and business loan rates across the country.</p>
+    </div>
+  </div>
+
+  <h2>The core mechanism</h2>
+  <div class="svg-wrap">
+    <svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram showing three options for the Bank of England and the chosen path of holding at 4 percent">
+      <text x="160" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">Bank of England's three options</text>
+
+      <rect x="10" y="40" width="90" height="50" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.35"/>
+      <text x="55" y="62" text-anchor="middle" font-size="11" fill="currentColor">Cut rate</text>
+      <text x="55" y="78" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.7">boost growth</text>
+
+      <rect x="115" y="40" width="90" height="50" rx="8" fill="#8a1f1f" fill-opacity="0.15" stroke="#8a1f1f" stroke-width="2"/>
+      <text x="160" y="62" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">Hold at 4%</text>
+      <text x="160" y="78" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.7">wait for data</text>
+
+      <rect x="220" y="40" width="90" height="50" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.35"/>
+      <text x="265" y="62" text-anchor="middle" font-size="11" fill="currentColor">Raise rate</text>
+      <text x="265" y="78" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.7">cool inflation</text>
+
+      <line x1="160" y1="90" x2="160" y2="115" stroke="#8a1f1f" stroke-width="2"/>
+      <polygon points="160,122 154,112 166,112" fill="#8a1f1f"/>
+
+      <rect x="60" y="128" width="200" height="40" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.35"/>
+      <text x="160" y="146" text-anchor="middle" font-size="10.5" fill="currentColor">Reason: unclear evidence on</text>
+      <text x="160" y="160" text-anchor="middle" font-size="10.5" fill="currentColor">inflationary pressure</text>
+
+      <line x1="160" y1="168" x2="160" y2="190" stroke="currentColor" stroke-opacity="0.4" stroke-width="2"/>
+      <polygon points="160,197 154,187 166,187" fill="currentColor" fill-opacity="0.4"/>
+
+      <text x="160" y="212" text-anchor="middle" font-size="10.5" font-weight="600" fill="currentColor">Borrowing costs stay frozen</text>
+    </svg>
+  </div>
+
+  <h2>Explain it to a friend in 30 seconds</h2>
+  <div class="script-box">
+    <p style="margin:0;">"The Bank of England kept its main rate at 4 percent today. It didn't cut it or raise it. They said they don't have clear enough proof yet on how much inflation pressure is really building in the UK, so they're waiting on better data before deciding either way. Until then, mortgages, loans, and business borrowing costs stay exactly where they are."</p>
+  </div>
+
+  <h2>Check yourself</h2>
+  <details>
+    <summary>Why did the Bank of England choose to hold rates instead of cutting or raising them?</summary>
+    <p>It wanted clearer evidence on how much inflation pressure is actually hitting the UK economy before committing to a direction.</p>
+  </details>
+  <details>
+    <summary>Who is most affected by the BoE holding rates at 4%, and what do they want next?</summary>
+    <p>UK households and businesses with loans and mortgages, who want clarity on whether borrowing costs will fall soon.</p>
+  </details>
+  <details>
+    <summary>Explain the Bank of England's rate hold to a friend in 30 seconds.</summary>
+    <p>A strong answer covers: rates stayed at 4 percent, the bank didn't have enough proof inflation pressure was easing or worsening, so it chose caution over a cut or hike, and borrowing costs for everyone stay the same until the next review.</p>
+  </details>
+
+  <footer>
+    <p>Source video: <a href="https://x.com/FT/status/2133534019136495929" target="_blank" rel="noopener">Financial Times on X</a></p>
+    <p>Brief written: 2026-12-17</p>
+    <p class="note">General background on how central bank rates work may be dated.</p>
+  </footer>
+
+</main>
+</body>
+</html>
