@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenAI, Etched, and the kernel built from scratch</title>
+<style>
+  :root{
+    --bg:#faf8f4;
+    --panel:#ffffff;
+    --ink:#1c1b19;
+    --sub:#55524c;
+    --line:#e4e0d8;
+    --accent:#b4511e;
+    --accent-soft:#f1e3d8;
+    --good:#2f6b3a;
+    --good-soft:#e3efe2;
+    --view:#b4511e;
+    --view-soft:#f6e6d9;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#171614;
+      --panel:#211f1c;
+      --ink:#f0ede7;
+      --sub:#b8b3a8;
+      --line:#38352f;
+      --accent:#e08a4f;
+      --accent-soft:#3a2a1c;
+      --good:#7fc488;
+      --good-soft:#23362a;
+      --view:#e08a4f;
+      --view-soft:#3a2a1c;
+    }
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.55;
+  }
+  main{
+    max-width:720px;
+    margin:0 auto;
+    padding:20px 16px 48px;
+  }
+  h1{
+    font-size:1.5rem;
+    line-height:1.3;
+    margin:0 0 6px;
+  }
+  .tagline{
+    color:var(--sub);
+    font-size:0.98rem;
+    margin:0 0 28px;
+  }
+  h2{
+    font-size:1.05rem;
+    margin:36px 0 12px;
+    color:var(--accent);
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+  }
+  p{margin:0 0 12px;}
+  .card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:14px 16px;
+    margin-bottom:12px;
+  }
+  .card strong{display:block;margin-bottom:4px;font-size:1.02rem;}
+  .card .label{color:var(--sub);font-size:0.85rem;}
+  .timeline{
+    border-left:2px solid var(--line);
+    margin:0 0 0 6px;
+    padding:0;
+  }
+  .timeline li{
+    list-style:none;
+    position:relative;
+    padding:0 0 20px 20px;
+  }
+  .timeline li::before{
+    content:"";
+    position:absolute;
+    left:-7px;
+    top:3px;
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:var(--accent);
+  }
+  .timeline .when{
+    font-size:0.82rem;
+    color:var(--sub);
+    text-transform:uppercase;
+    letter-spacing:0.03em;
+  }
+  .claim{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:14px 16px;
+    margin-bottom:12px;
+  }
+  .tag{
+    display:inline-block;
+    font-size:0.75rem;
+    font-weight:600;
+    padding:3px 9px;
+    border-radius:999px;
+    margin-bottom:8px;
+  }
+  .tag.established{background:var(--good-soft);color:var(--good);}
+  .tag.view{background:var(--view-soft);color:var(--view);}
+  .claim .reason{color:var(--sub);font-size:0.9rem;margin-top:6px;}
+  .numbers{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+  .tile{
+    flex:1 1 140px;
+    background:var(--accent-soft);
+    border-radius:10px;
+    padding:16px;
+    text-align:center;
+  }
+  .tile .big{
+    font-size:1.9rem;
+    font-weight:700;
+    color:var(--accent);
+    display:block;
+  }
+  .tile .ctx{
+    font-size:0.85rem;
+    color:var(--sub);
+    margin-top:6px;
+  }
+  .svg-wrap{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:12px;
+    margin-bottom:12px;
+  }
+  svg text{
+    fill:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  .script{
+    background:var(--panel);
+    border-left:3px solid var(--accent);
+    border-radius:0 10px 10px 0;
+    padding:14px 16px;
+    font-size:0.98rem;
+  }
+  details{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:12px 16px;
+    margin-bottom:10px;
+  }
+  summary{
+    cursor:pointer;
+    font-weight:600;
+  }
+  details p{margin-top:10px;margin-bottom:0;color:var(--sub);}
+  footer{
+    margin-top:40px;
+    padding-top:16px;
+    border-top:1px solid var(--line);
+    font-size:0.85rem;
+    color:var(--sub);
+  }
+  footer a{color:var(--accent);}
+  .note{font-size:0.82rem;color:var(--sub);margin-top:4px;}
+</style>
+</head>
+<body>
+<main>
+
+  <h1>OpenAI's model wrote a chip's software from scratch</h1>
+  <p class="tagline">Why it matters this week: AI just did, in 28 hours, the kind of specialized engineering that normally keeps new AI chips from ever catching up.</p>
+
+  <h2>The situation, in 60 seconds</h2>
+  <p>OpenAI says its AI models wrote a low-level optimization "kernel" (specialized code that makes hardware run efficiently) for a chip made by the startup Etched. The twist: this was a chip architecture the model had never trained on. Working with the Kimi-K3 MLA model as the test workload, the model built the kernel from scratch and tuned it to 97% of the chip's estimated peak performance in just 28 hours. OpenAI is holding this up as evidence that AI can take on one of the hardest, most specialized bottlenecks in making new AI chips actually fast to use.</p>
+
+  <h2>Who wants what</h2>
+  <div class="card">
+    <strong>OpenAI</strong>
+    <p>Wants: to show its models can do high-value, specialized engineering, not just chat or coding help.</p>
+    <p class="label">Leverage: some of the most capable models available for code generation and optimization.</p>
+  </div>
+  <div class="card">
+    <strong>Etched</strong>
+    <p>Wants: proof its custom AI chip is viable, and real adoption from customers.</p>
+    <p class="label">Leverage: owns a purpose-built chip design, but needed the software layer to make it fast.</p>
+  </div>
+  <div class="card">
+    <strong>Moonshot AI (maker of Kimi-K3)</strong>
+    <p>Wants: nothing here, not an active participant.</p>
+    <p class="label">Leverage: its model architecture was simply the workload used to test the kernel.</p>
+  </div>
+  <div class="card">
+    <strong>Nvidia and other incumbent chip makers (implicit)</strong>
+    <p>Wants: to keep their dominance in AI compute.</p>
+    <p class="label">Leverage: years of mature software tooling and developer lock-in that challengers still have to overcome.</p>
+  </div>
+
+  <h2>How we got here</h2>
+  <ul class="timeline">
+    <li>
+      <div class="when">Earlier</div>
+      Etched builds a custom chip architecture for AI workloads, separate from mainstream GPU designs.
+    </li>
+    <li>
+      <div class="when">Dec 18, 2026</div>
+      OpenAI posts that its models built a Kimi-K3 MLA kernel from scratch for Etched's chip, reaching 97% of estimated peak performance in 28 hours.
+    </li>
+  </ul>
+
+  <h2>Claims worth separating</h2>
+  <div class="claim">
+    <span class="tag established">Established</span>
+    <p>OpenAI and Etched collaborated on this specific project.</p>
+    <p class="reason">The partnership itself is stated directly in the post and tagged to @Etched.</p>
+  </div>
+  <div class="claim">
+    <span class="tag view">Speaker's view</span>
+    <p>The kernel was built entirely from scratch for a chip architecture outside the model's training data.</p>
+    <p class="reason">This is OpenAI's own characterization. There is no independent confirmation of what was or was not in the model's training data.</p>
+  </div>
+  <div class="claim">
+    <span class="tag view">Speaker's view</span>
+    <p>The kernel reached 97% of its estimated performance ceiling.</p>
+    <p class="reason">The "ceiling" itself is an estimate, and the figure is reported by OpenAI, not an outside party.</p>
+  </div>
+  <div class="claim">
+    <span class="tag view">Speaker's view</span>
+    <p>The work took 28 hours.</p>
+    <p class="reason">Timing comes directly from OpenAI's own announcement, with no independent verification.</p>
+  </div>
+
+  <h2>Numbers worth remembering</h2>
+  <div class="numbers">
+    <div class="tile">
+      <span class="big">97%</span>
+      <span class="ctx">of the chip's estimated peak performance, reached by the AI-built kernel</span>
+    </div>
+    <div class="tile">
+      <span class="big">28 hrs</span>
+      <span class="ctx">time taken to build and tune the kernel from scratch</span>
+    </div>
+  </div>
+
+  <h2>How it clicks</h2>
+  <div class="svg-wrap">
+    <svg viewBox="0 0 320 190" width="100%" role="img" aria-label="Chart showing kernel performance climbing to 97% of peak over 28 hours">
+      <line x1="40" y1="150" x2="300" y2="150" stroke="currentColor" stroke-opacity="0.3"/>
+      <line x1="40" y1="20" x2="40" y2="150" stroke="currentColor" stroke-opacity="0.3"/>
+      <line x1="40" y1="24" x2="300" y2="24" stroke="var(--accent)" stroke-dasharray="4 4" stroke-width="1"/>
+      <text x="304" y="28" font-size="10" fill="var(--sub)">100%</text>
+      <line x1="40" y1="34" x2="300" y2="34" stroke="var(--good)" stroke-dasharray="2 3" stroke-width="1"/>
+      <text x="304" y="38" font-size="10" fill="var(--good)">97%</text>
+      <path d="M 40 150 C 90 148, 120 110, 160 80 S 230 36, 280 34" fill="none" stroke="var(--accent)" stroke-width="3"/>
+      <circle cx="280" cy="34" r="5" fill="var(--accent)"/>
+      <text x="44" y="166" font-size="11" fill="var(--sub)">0 hrs</text>
+      <text x="255" y="166" font-size="11" fill="var(--sub)">28 hrs</text>
+      <text x="100" y="182" font-size="11" fill="var(--sub)">Time building and tuning the kernel for an unseen chip</text>
+    </svg>
+  </div>
+
+  <h2>Explain it to a friend in 30 seconds</h2>
+  <div class="script">
+    <p>"OpenAI had its model write low-level optimization code, a kernel, for a chip it had never seen before, made by a startup called Etched. Normally that kind of specialized software takes engineers weeks. The model got it to 97% of the chip's theoretical top speed in just 28 hours. Why it matters: new chip makers usually lose to Nvidia not because their hardware is bad, but because they lack years of software tooling. If AI can write that software fast, smaller chip makers might finally get a real shot."</p>
+  </div>
+
+  <h2>Check yourself</h2>
+  <details>
+    <summary>Why does a chip startup like Etched need help writing kernels instead of just designing better silicon?</summary>
+    <p>Because new AI chips need custom low-level software (kernels) to run efficiently. Without it, even good silicon underperforms. Etched's biggest hurdle isn't the chip, it's the missing years of software tooling that incumbents already have.</p>
+  </details>
+  <details>
+    <summary>Who stands to gain the most from AI being able to write optimized kernels for unfamiliar chips, and why?</summary>
+    <p>Chip makers outside the dominant ecosystem, like Etched, gain the most. Their main disadvantage is years of missing software tooling, not chip design, and AI-written kernels could close that gap fast.</p>
+  </details>
+  <details>
+    <summary>In 30 seconds, what did OpenAI actually show with Etched's chip?</summary>
+    <p>OpenAI's model wrote specialized low-level code (a kernel) for a chip architecture it had never trained on, reached 97% of estimated peak performance in 28 hours, and this matters because it could speed up adoption of AI chips that aren't the market leader.</p>
+  </details>
+
+  <footer>
+    Source: <a href="https://x.com/OpenAI/status/2134053666172940345" target="_blank" rel="noopener">OpenAI's post on X</a>, Dec 18, 2026.<br>
+    Brief written: Dec 19, 2026.<br>
+    General background may be dated.
+  </footer>
+
+</main>
+</body>
+</html>

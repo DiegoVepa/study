@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlashProve: Proving What AI Actually Ran</title>
+<style>
+:root{
+  --bg:#f7f6f3;
+  --card:#ffffff;
+  --text:#1d1d1f;
+  --muted:#5b5b5e;
+  --accent:#0f6e5c;
+  --accent-soft:#e3f1ee;
+  --border:#e4e2dd;
+  --established:#1a7a3a;
+  --contested:#b4530a;
+  --speaker:#8a6d00;
+  --established-bg:#e7f5ea;
+  --contested-bg:#fdece0;
+  --speaker-bg:#fbf3d9;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#121212;
+    --card:#1b1b1c;
+    --text:#ececec;
+    --muted:#a3a3a3;
+    --accent:#4fd1b5;
+    --accent-soft:#17312c;
+    --border:#2c2c2e;
+    --established:#5fd188;
+    --contested:#f0975b;
+    --speaker:#f0d968;
+    --established-bg:#15291a;
+    --contested-bg:#2e2013;
+    --speaker-bg:#2d2a12;
+  }
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.55;
+  -webkit-text-size-adjust:100%;
+}
+main{
+  max-width:720px;
+  margin:0 auto;
+  padding:20px 16px 40px;
+}
+h1{
+  font-size:1.6rem;
+  line-height:1.25;
+  margin:0 0 6px;
+}
+.subhead{
+  color:var(--accent);
+  font-size:1.02rem;
+  font-weight:600;
+  margin:0 0 28px;
+}
+h2{
+  font-size:1.05rem;
+  letter-spacing:.02em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin:38px 0 14px;
+  border-top:1px solid var(--border);
+  padding-top:20px;
+}
+h2:first-of-type{border-top:none;padding-top:0;}
+p{margin:0 0 14px;}
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:14px 16px;
+  margin-bottom:12px;
+}
+.card h3{
+  margin:0 0 6px;
+  font-size:1rem;
+}
+.card .line{
+  font-size:.92rem;
+  color:var(--muted);
+  margin:4px 0;
+}
+.card .line b{color:var(--text);font-weight:600;}
+.timeline{
+  border-left:2px solid var(--border);
+  margin-left:6px;
+  padding-left:18px;
+}
+.tl-item{
+  position:relative;
+  margin-bottom:22px;
+}
+.tl-item::before{
+  content:"";
+  position:absolute;
+  left:-23px;
+  top:4px;
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:var(--accent);
+}
+.tl-when{
+  font-weight:600;
+  font-size:.85rem;
+  color:var(--accent);
+  margin-bottom:2px;
+}
+.claim{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:14px 16px;
+  margin-bottom:12px;
+}
+.tag{
+  display:inline-block;
+  font-size:.75rem;
+  font-weight:700;
+  letter-spacing:.03em;
+  text-transform:uppercase;
+  padding:3px 9px;
+  border-radius:999px;
+  margin-bottom:8px;
+}
+.tag.established{background:var(--established-bg);color:var(--established);}
+.tag.contested{background:var(--contested-bg);color:var(--contested);}
+.tag.speaker{background:var(--speaker-bg);color:var(--speaker);}
+.claim p{margin:0;}
+.claim .why{
+  font-size:.86rem;
+  color:var(--muted);
+  margin-top:6px;
+}
+.numbers{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.num-tile{
+  flex:1 1 100%;
+  background:var(--accent-soft);
+  border-radius:12px;
+  padding:16px;
+}
+.num-tile .big{
+  font-size:2rem;
+  font-weight:700;
+  color:var(--accent);
+  line-height:1;
+  margin-bottom:6px;
+}
+.num-tile .ctx{
+  font-size:.9rem;
+  color:var(--muted);
+}
+figure{
+  margin:0 0 16px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:12px;
+}
+figure svg{width:100%;height:auto;display:block;}
+figcaption{
+  font-size:.82rem;
+  color:var(--muted);
+  margin-top:8px;
+  text-align:center;
+}
+.script{
+  background:var(--accent-soft);
+  border-radius:12px;
+  padding:16px;
+  font-size:.98rem;
+}
+details{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:12px 16px;
+  margin-bottom:10px;
+}
+summary{
+  font-weight:600;
+  cursor:pointer;
+}
+details p{
+  margin:10px 0 0;
+  color:var(--muted);
+}
+footer{
+  margin-top:40px;
+  padding-top:16px;
+  border-top:1px solid var(--border);
+  font-size:.85rem;
+  color:var(--muted);
+}
+footer a{color:var(--accent);}
+.question-box{
+  border-left:3px solid var(--accent);
+  padding-left:12px;
+  margin:16px 0;
+  font-style:italic;
+  color:var(--muted);
+}
+</style>
+</head>
+<body>
+<main>
+
+<h1>FlashProve: Proving What AI Actually Ran</h1>
+<p class="subhead">Anthropic just made an AI vendor's claims checkable, not just trusted.</p>
+
+<h2>The situation in 60 seconds</h2>
+<p>Anthropic updated FlashProve, a prototype tool meant to let someone outside the company verify that an AI provider is really running the model it says it's running, not a cheaper swap. The new version is up to 30 times more efficient than before, can also prove that safety safeguards were applied to a given response, and can do all this without exposing how the model is built inside. Right now, when you call an AI API, you mostly take the provider's word for which model and which safety settings handled your request. FlashProve is an early step toward replacing that word with a check you can run yourself.</p>
+
+<h2>Who wants what</h2>
+
+<div class="card">
+  <h3>Anthropic</h3>
+  <div class="line"><b>Wants:</b> provable inference to become a credible, efficient standard for verifying AI vendor claims.</div>
+  <div class="line"><b>Leverage:</b> first to build and publicly iterate on the prototype.</div>
+</div>
+
+<div class="card">
+  <h3>AI model providers generally</h3>
+  <div class="line"><b>Want:</b> a way to reassure customers about model identity and safety without revealing proprietary architecture.</div>
+  <div class="line"><b>Leverage:</b> control over whether to adopt similar verification tooling.</div>
+</div>
+
+<div class="card">
+  <h3>Enterprise and regulated customers</h3>
+  <div class="line"><b>Want:</b> proof, not just claims, about which model and safeguards processed their data.</div>
+  <div class="line"><b>Leverage:</b> purchasing decisions and compliance requirements that can push vendors toward verification.</div>
+</div>
+
+<div class="card">
+  <h3>Regulators</h3>
+  <div class="line"><b>Want:</b> an auditable way to confirm AI safety claims are real.</div>
+  <div class="line"><b>Leverage:</b> potential future rules requiring this kind of verification.</div>
+</div>
+
+<h2>How we got here</h2>
+<div class="timeline">
+  <div class="tl-item">
+    <div class="tl-when">Before December 2026</div>
+    <div>Anthropic had already introduced FlashProve as an early prototype for provable inference.</div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-when">December 18, 2026</div>
+    <div>Anthropic announced an update: up to 30x more efficient, able to prove safeguards were applied, and able to keep model architecture private.</div>
+  </div>
+</div>
+
+<h2>Claims worth separating from fact</h2>
+
+<div class="claim">
+  <span class="tag speaker">Speaker's view</span>
+  <p>FlashProve can verify a provider is running the model it says it is.</p>
+  <div class="why">This is Anthropic's own description of what the prototype does. No independent party has confirmed it works this way in practice.</div>
+</div>
+
+<div class="claim">
+  <span class="tag speaker">Speaker's view</span>
+  <p>The updated version is up to 30x more efficient.</p>
+  <div class="why">This is Anthropic's stated benchmark. No outside source has reproduced or confirmed the number.</div>
+</div>
+
+<div class="claim">
+  <span class="tag speaker">Speaker's view</span>
+  <p>FlashProve can prove safeguards were applied.</p>
+  <div class="why">Anthropic's own claim about the tool's capability, not demonstrated with an outside audit here.</div>
+</div>
+
+<div class="claim">
+  <span class="tag speaker">Speaker's view</span>
+  <p>FlashProve can keep model architecture private while proving these things.</p>
+  <div class="why">Asserted by Anthropic. This is the hardest part to verify independently since it involves exactly what stays hidden.</div>
+</div>
+
+<h2>Number worth remembering</h2>
+<div class="numbers">
+  <div class="num-tile">
+    <div class="big">30x</div>
+    <div class="ctx">Up to 30 times more efficient than the prior version of FlashProve, per Anthropic's own claim.</div>
+  </div>
+</div>
+
+<h2>How the proof actually works</h2>
+<figure>
+<svg viewBox="0 0 320 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram of FlashProve flow from request to verified proof">
+  <style>
+    .box{fill:var(--card);stroke:var(--border);stroke-width:1.5;}
+    .boxText{font-size:11px;fill:var(--text);font-family:-apple-system,sans-serif;}
+    .label{font-size:10px;fill:var(--muted);font-family:-apple-system,sans-serif;}
+    .accentBox{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5;}
+    .accentText{fill:var(--accent);font-weight:700;font-size:11px;font-family:-apple-system,sans-serif;}
+    .arrow{stroke:var(--muted);stroke-width:1.5;fill:none;marker-end:url(#arrowhead);}
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="var(--muted)"/>
+    </marker>
+  </defs>
+
+  <rect class="box" x="60" y="10" width="200" height="40" rx="8"/>
+  <text class="boxText" x="160" y="34" text-anchor="middle">Your request to the API</text>
+
+  <line class="arrow" x1="160" y1="50" x2="160" y2="75"/>
+
+  <rect class="box" x="40" y="80" width="240" height="55" rx="8"/>
+  <text class="boxText" x="160" y="103" text-anchor="middle">Provider runs a model</text>
+  <text class="label" x="160" y="120" text-anchor="middle">(internal architecture stays hidden)</text>
+
+  <line class="arrow" x1="160" y1="135" x2="160" y2="160"/>
+
+  <rect class="accentBox" x="30" y="165" width="260" height="55" rx="8"/>
+  <text class="accentText" x="160" y="188" text-anchor="middle">FlashProve generates a proof</text>
+  <text class="label" x="160" y="205" text-anchor="middle">model identity + safeguards applied</text>
+
+  <line class="arrow" x1="160" y1="220" x2="160" y2="245"/>
+
+  <rect class="box" x="60" y="250" width="200" height="45" rx="8"/>
+  <text class="boxText" x="160" y="277" text-anchor="middle">Verifier checks the proof</text>
+
+  <line class="arrow" x1="160" y1="295" x2="160" y2="320"/>
+
+  <rect class="accentBox" x="30" y="325" width="260" height="30" rx="8"/>
+  <text class="accentText" x="160" y="345" text-anchor="middle">Confirmed: right model, safeguards on</text>
+</svg>
+<figcaption>No step reveals how the model is built inside. The verifier only learns what the proof claims: which model answered, and whether safety rules ran.</figcaption>
+</figure>
+
+<h2>Explain it to a friend in 30 seconds</h2>
+<div class="script">
+"Anthropic has this prototype called FlashProve. Right now, when you use an AI service, you basically have to trust the company's word on which model you got and whether safety checks ran. FlashProve lets them prove that mathematically instead, without showing you their secret model design. The new version is up to 30 times more efficient than before, and it's the first version that can also prove the safety rules were actually followed, not just that the right model answered. It's still a prototype, not something every AI company uses yet."
+</div>
+
+<div class="question-box">Talking point if someone pushes back: people often think open-sourcing a model's weights is the only way to trust it. This shows you can prove behavior and identity cryptographically while keeping the model closed.</div>
+
+<h2>Check yourself</h2>
+
+<details>
+<summary>Why would an AI company need to prove which model it's running instead of just stating it?</summary>
+<p>Customers currently have no way to confirm a provider isn't quietly swapping in a cheaper or different model, so trust relies entirely on the vendor's word.</p>
+</details>
+
+<details>
+<summary>What's the tension between proving safeguards were applied and keeping the model's architecture private?</summary>
+<p>You want proof of behavior without handing over the design details that make the model valuable or exploitable, so the verification has to reveal just enough and no more.</p>
+</details>
+
+<details>
+<summary>Explain FlashProve to a friend in 30 seconds. What should a good answer cover?</summary>
+<p>It's Anthropic's prototype tool, it proves a provider is really running the model it claims, it can also prove safety rules were followed, it does this without exposing how the model is built, and the new version is much more efficient than before.</p>
+</details>
+
+<footer>
+Source: <a href="https://x.com/AnthropicAI/status/2133985631860846733" target="_blank" rel="noopener">Anthropic's post on X, December 18, 2026</a>.<br>
+Brief written 2026-12-19. General background may be dated.
+</footer>
+
+</main>
+</body>
+</html>
