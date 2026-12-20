@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why ChatGPT's in-chat checkout got scaled back</title>
+<style>
+  :root{
+    --bg:#f7f6f3;
+    --card:#ffffff;
+    --text:#1c1c1c;
+    --muted:#5c5c5c;
+    --accent:#b5541e;
+    --accent-soft:#f1ddce;
+    --border:#e3e0da;
+    --est:#2f7a4b;
+    --est-bg:#e3f2e8;
+    --speak:#9a6a00;
+    --speak-bg:#fbeecb;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#171614;
+      --card:#221f1c;
+      --text:#eee9e2;
+      --muted:#b3ada3;
+      --accent:#e09158;
+      --accent-soft:#3a2a1e;
+      --border:#352f29;
+      --est:#7fcf9c;
+      --est-bg:#1e3328;
+      --speak:#e3b659;
+      --speak-bg:#3a2f16;
+    }
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.55;
+  }
+  main{
+    max-width:720px;
+    margin:0 auto;
+    padding:20px 16px 48px;
+  }
+  h1{
+    font-size:1.5rem;
+    line-height:1.3;
+    margin:0 0 6px;
+  }
+  .why{
+    color:var(--accent);
+    font-weight:600;
+    margin:0 0 28px;
+    font-size:0.95rem;
+  }
+  h2{
+    font-size:1.1rem;
+    margin:36px 0 12px;
+    border-top:1px solid var(--border);
+    padding-top:20px;
+  }
+  h2:first-of-type{border-top:none;}
+  p{margin:0 0 12px;}
+  .cards{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+  .card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:14px 16px;
+  }
+  .card h3{
+    margin:0 0 6px;
+    font-size:1rem;
+  }
+  .card .label{
+    display:block;
+    font-size:0.78rem;
+    color:var(--muted);
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+    margin-top:8px;
+  }
+  .timeline{
+    position:relative;
+    margin:0;
+    padding:0 0 0 20px;
+    border-left:2px solid var(--accent-soft);
+  }
+  .tl-item{
+    position:relative;
+    margin-bottom:18px;
+    padding-left:14px;
+  }
+  .tl-item::before{
+    content:"";
+    position:absolute;
+    left:-24px;
+    top:4px;
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:var(--accent);
+  }
+  .tl-when{
+    font-weight:600;
+    font-size:0.88rem;
+    color:var(--accent);
+  }
+  .claim{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:14px 16px;
+    margin-bottom:12px;
+  }
+  .tag{
+    display:inline-block;
+    font-size:0.72rem;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:0.03em;
+    padding:3px 8px;
+    border-radius:20px;
+    margin-bottom:8px;
+  }
+  .tag.established{color:var(--est);background:var(--est-bg);}
+  .tag.speaker{color:var(--speak);background:var(--speak-bg);}
+  .claim .reason{
+    font-size:0.88rem;
+    color:var(--muted);
+    margin:4px 0 0;
+  }
+  .numbers{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+  .tile{
+    flex:1 1 140px;
+    background:var(--accent-soft);
+    border-radius:10px;
+    padding:16px;
+  }
+  .tile .big{
+    font-size:1.8rem;
+    font-weight:700;
+    color:var(--accent);
+    display:block;
+    margin-bottom:4px;
+  }
+  .tile .ctx{
+    font-size:0.85rem;
+    color:var(--muted);
+  }
+  svg{width:100%;height:auto;display:block;}
+  .script{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-left:4px solid var(--accent);
+    border-radius:8px;
+    padding:14px 16px;
+    font-size:0.97rem;
+  }
+  details{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:12px 16px;
+    margin-bottom:10px;
+  }
+  summary{
+    font-weight:600;
+    cursor:pointer;
+  }
+  details p{margin-top:10px;margin-bottom:0;color:var(--muted);}
+  footer{
+    margin-top:40px;
+    padding-top:16px;
+    border-top:1px solid var(--border);
+    font-size:0.82rem;
+    color:var(--muted);
+  }
+  footer a{color:var(--accent);}
+</style>
+</head>
+<body>
+<main>
+
+  <h1>ChatGPT tried checkout in the chat, then backed off</h1>
+  <p class="why">Why this matters this week: it's a live case study in a question every AI product faces right now: does removing friction actually sell more?</p>
+
+  <h2>The situation in 60 seconds</h2>
+  <p>In September 2025, OpenAI added Instant Checkout to ChatGPT, letting people buy products without ever leaving the chat window. The bet was simple: fewer clicks between "I want this" and "I bought this" should mean more purchases. About six months later, OpenAI scaled the feature back. Walmart's own numbers showed why: purchases made inside the chat converted at only a third the rate of purchases made on Walmart's regular site. Cutting steps didn't translate into more completed sales.</p>
+
+  <h2>Who wants what</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>OpenAI</h3>
+      <p>Wants to turn ChatGPT into a shopping channel.</p>
+      <span class="label">Leverage: ChatGPT's large user base and reach</span>
+    </div>
+    <div class="card">
+      <h3>Walmart</h3>
+      <p>Wants to find the sales channel that converts best.</p>
+      <span class="label">Leverage: its own first-party sales data and e-commerce site</span>
+    </div>
+    <div class="card">
+      <h3>Retailers integrating with chat checkout</h3>
+      <p>Want a new sales channel without hurting existing ones.</p>
+      <span class="label">Leverage: choice of whether to keep listing products in Instant Checkout</span>
+    </div>
+    <div class="card">
+      <h3>Consumers</h3>
+      <p>Want convenience when buying.</p>
+      <span class="label">Leverage: choice of where to actually complete the purchase</span>
+    </div>
+  </div>
+
+  <h2>How we got here</h2>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-when">September 2025</div>
+      <div>OpenAI launches Instant Checkout in ChatGPT.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-when">September 2025 to roughly March 2026</div>
+      <div>Instant Checkout runs with retailer partners, including Walmart.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-when">Roughly six months after launch</div>
+      <div>OpenAI scales Instant Checkout back.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-when">2026-12-20</div>
+      <div>Neil Patel's reel cites Walmart's conversion numbers to explain the scale-back.</div>
+    </div>
+  </div>
+
+  <h2>Claims, labeled</h2>
+
+  <div class="claim">
+    <span class="tag established">Established</span>
+    <div>OpenAI launched Instant Checkout in September 2025.</div>
+    <p class="reason">Stated directly as fact in the source.</p>
+  </div>
+
+  <div class="claim">
+    <span class="tag established">Established</span>
+    <div>OpenAI scaled Instant Checkout back about six months later.</div>
+    <p class="reason">Stated directly as fact in the source.</p>
+  </div>
+
+  <div class="claim">
+    <span class="tag speaker">Speaker's view</span>
+    <div>Walmart's in-chat purchases converted at one third the rate of its own site.</div>
+    <p class="reason">Cited by the speaker as Walmart's numbers, but only his summary is available here, not the raw data.</p>
+  </div>
+
+  <div class="claim">
+    <span class="tag speaker">Speaker's view</span>
+    <div>Fewer clicks didn't mean more sales.</div>
+    <p class="reason">This is the speaker's interpretive takeaway from the conversion gap, not an independently verified cause.</p>
+  </div>
+
+  <h2>Numbers worth remembering</h2>
+  <div class="numbers">
+    <div class="tile">
+      <span class="big">1/3</span>
+      <span class="ctx">the conversion rate of in-chat purchases compared to Walmart's own site</span>
+    </div>
+    <div class="tile">
+      <span class="big">6 mo</span>
+      <span class="ctx">time between Instant Checkout's launch and its scale-back</span>
+    </div>
+  </div>
+
+  <h2>The mechanism, in one picture</h2>
+  <svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bar chart comparing conversion rate of Walmart site versus in-chat checkout">
+    <text x="10" y="18" font-size="12" fill="currentColor">Conversion rate, relative</text>
+    <!-- Walmart site bar -->
+    <rect x="40" y="40" width="40" height="140" fill="#b5541e" rx="4"></rect>
+    <text x="60" y="35" font-size="12" text-anchor="middle" fill="currentColor">3x</text>
+    <text x="60" y="200" font-size="11" text-anchor="middle" fill="currentColor">Walmart</text>
+    <text x="60" y="213" font-size="11" text-anchor="middle" fill="currentColor">site</text>
+    <!-- In-chat bar -->
+    <rect x="160" y="133" width="40" height="47" fill="#e09158" rx="4"></rect>
+    <text x="180" y="128" font-size="12" text-anchor="middle" fill="currentColor">1x</text>
+    <text x="180" y="200" font-size="11" text-anchor="middle" fill="currentColor">ChatGPT</text>
+    <text x="180" y="213" font-size="11" text-anchor="middle" fill="currentColor">in-chat</text>
+    <line x1="30" y1="180" x2="280" y2="180" stroke="currentColor" stroke-opacity="0.3"></line>
+  </svg>
+  <p style="font-size:0.85rem;color:var(--muted);margin-top:-4px;">Fewer clicks on the ChatGPT side, but a third of the completed sales per visit compared to Walmart's own site.</p>
+
+  <h2>Explain it to a friend in 30 seconds</h2>
+  <div class="script">
+    "ChatGPT let you buy stuff without leaving the chat, starting last September. Sounds great, right, fewer clicks. But Walmart's own numbers showed those in-chat purchases closed at only a third the rate of their regular website. So six months in, OpenAI pulled the feature back. Turns out cutting clicks isn't the same as building trust. People still want to compare products, read reviews, and feel sure before they buy, and the chat skipped all of that."
+  </div>
+
+  <h2>Check yourself</h2>
+
+  <details>
+    <summary>Why did Walmart's in-chat purchases convert at only a third of its website's rate, despite fewer clicks?</summary>
+    <p>Fewer clicks removed useful friction like product comparison, reviews, and trust signals that help buyers decide, so an easier checkout didn't fix the real reason purchases stall.</p>
+  </details>
+
+  <details>
+    <summary>What did OpenAI do with Instant Checkout six months after launch, and what likely drove that decision?</summary>
+    <p>OpenAI scaled it back, likely because retailers like Walmart saw much lower conversion than on their own sites, showing the feature wasn't driving real sales.</p>
+  </details>
+
+  <details>
+    <summary>Explain to a friend in 30 seconds why cutting checkout steps didn't boost AI chat sales.</summary>
+    <p>A strong answer covers: convenience isn't the same as persuasion, chat stripped out comparison and trust signals buyers rely on, and Walmart's own site still converted three times better despite requiring more clicks.</p>
+  </details>
+
+  <footer>
+    Source video: <a href="https://www.instagram.com/reel/DhK-LJFI2Km/" target="_blank" rel="noopener">Instagram reel by Neil Patel (@neilpatel)</a><br>
+    Brief written: 2026-12-20<br>
+    General background may be dated.
+  </footer>
+
+</main>
+</body>
+</html>
