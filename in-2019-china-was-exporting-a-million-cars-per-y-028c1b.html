@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>China's Car Export Surge</title>
+<style>
+:root{
+  --bg:#faf8f5;
+  --text:#1c1a17;
+  --muted:#6b6560;
+  --card:#ffffff;
+  --border:#e4ddd3;
+  --accent:#b5452f;
+  --accent-soft:#f1ded8;
+  --established:#2f6b4f;
+  --established-bg:#e4efe7;
+  --contested:#9a7b1f;
+  --contested-bg:#f3ecd8;
+  --view:#5a5f9a;
+  --view-bg:#e6e6f3;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#161411;
+    --text:#ece7e0;
+    --muted:#a39b91;
+    --card:#201d19;
+    --border:#332e28;
+    --accent:#e07a5f;
+    --accent-soft:#3a2420;
+    --established:#7fc8a0;
+    --established-bg:#1f332a;
+    --contested:#d9bd6a;
+    --contested-bg:#332c1a;
+    --view:#a9adda;
+    --view-bg:#28283d;
+  }
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.55;
+}
+main{
+  max-width:720px;
+  margin:0 auto;
+  padding:24px 16px 48px;
+}
+h1{
+  font-size:1.5rem;
+  margin:0 0 6px;
+  line-height:1.25;
+}
+h2{
+  font-size:1.05rem;
+  margin:36px 0 12px;
+  color:var(--accent);
+  letter-spacing:0.02em;
+  text-transform:uppercase;
+}
+.tagline{
+  color:var(--muted);
+  font-size:0.95rem;
+  margin:0 0 8px;
+}
+p{margin:0 0 12px;}
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:14px 16px;
+  margin-bottom:12px;
+}
+.players{display:flex;flex-direction:column;gap:12px;}
+.player h3{margin:0 0 6px;font-size:1rem;}
+.player .label{color:var(--muted);font-size:0.85rem;}
+.timeline{
+  border-left:2px solid var(--accent);
+  margin:0;
+  padding:0 0 0 16px;
+}
+.tl-item{
+  position:relative;
+  margin-bottom:18px;
+}
+.tl-item:last-child{margin-bottom:0;}
+.tl-item::before{
+  content:"";
+  position:absolute;
+  left:-20.5px;
+  top:4px;
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:var(--accent);
+}
+.tl-when{
+  font-weight:600;
+  font-size:0.85rem;
+  color:var(--accent);
+  margin-bottom:2px;
+}
+.claim{margin-bottom:14px;}
+.claim-head{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:4px;
+}
+.pill{
+  font-size:0.75rem;
+  font-weight:600;
+  padding:3px 10px;
+  border-radius:999px;
+  white-space:nowrap;
+}
+.pill.established{background:var(--established-bg);color:var(--established);}
+.pill.contested{background:var(--contested-bg);color:var(--contested);}
+.pill.view{background:var(--view-bg);color:var(--view);}
+.claim-text{font-weight:600;}
+.claim-reason{color:var(--muted);font-size:0.9rem;margin:0;}
+.numbers{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.num-tile{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:14px 12px;
+  text-align:center;
+}
+.num-big{
+  font-size:1.5rem;
+  font-weight:700;
+  color:var(--accent);
+  display:block;
+  line-height:1.2;
+}
+.num-context{
+  font-size:0.8rem;
+  color:var(--muted);
+  margin-top:4px;
+}
+svg{width:100%;height:auto;display:block;}
+.script-box{
+  background:var(--accent-soft);
+  border-radius:10px;
+  padding:16px;
+  font-style:italic;
+}
+details{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:12px 14px;
+  margin-bottom:10px;
+}
+summary{
+  font-weight:600;
+  cursor:pointer;
+}
+details p{margin:10px 0 0;color:var(--muted);}
+footer{
+  margin-top:40px;
+  padding-top:16px;
+  border-top:1px solid var(--border);
+  font-size:0.85rem;
+  color:var(--muted);
+}
+footer a{color:var(--accent);}
+.note{font-size:0.8rem;color:var(--muted);margin-top:6px;}
+</style>
+</head>
+<body>
+<main>
+
+<h1>China went from 1 million car exports a year to 1 million a month</h1>
+<p class="tagline">In under a decade, China built enough car factory capacity to reportedly cover half of world demand, and other carmakers are feeling it now.</p>
+
+<h2>The situation in 60 seconds</h2>
+<p>In 2019, China exported about 1 million cars for the entire year. Now it exports about 1 million cars every single month, roughly a 12x jump in pace. Financial Times reports Chinese factories have built enough capacity to supply about half of total global car demand. That surplus is being pushed out as exports rather than sitting idle, and carmakers in other countries are struggling to keep up with the volume and pricing coming out of China.</p>
+
+<h2>Who wants what</h2>
+<div class="players">
+  <div class="card player">
+    <h3>China's car manufacturers</h3>
+    <p class="label">Wants:</p>
+    <p>Use up factory capacity that was built far beyond what China's own market needs, by selling abroad at scale.</p>
+    <p class="label">Leverage:</p>
+    <p>Massive production capacity and export volume that few other countries can match.</p>
+  </div>
+  <div class="card player">
+    <h3>Carmakers outside China</h3>
+    <p class="label">Wants:</p>
+    <p>Protect their home market share and sales volume.</p>
+    <p class="label">Leverage:</p>
+    <p>Established brands and home-market presence, but described as struggling against China's output and pricing.</p>
+  </div>
+</div>
+
+<h2>How we got here</h2>
+<div class="timeline">
+  <div class="tl-item">
+    <div class="tl-when">2019</div>
+    <p>China exports about 1 million cars for the entire year.</p>
+  </div>
+  <div class="tl-item">
+    <div class="tl-when">2026, now</div>
+    <p>China exports about 1 million cars per month, roughly a 12x increase in pace.</p>
+  </div>
+  <div class="tl-item">
+    <div class="tl-when">Current state</div>
+    <p>Chinese factories reportedly have the capacity to supply about half of the world's total car demand.</p>
+  </div>
+  <div class="tl-item">
+    <div class="tl-when">Current state</div>
+    <p>Carmakers elsewhere are described as struggling to compete as this export pace plays out.</p>
+  </div>
+</div>
+
+<h2>Claims, sorted by how solid they are</h2>
+
+<div class="claim">
+  <div class="claim-head">
+    <span class="pill established">Established</span>
+    <span class="claim-text">China exported about 1 million cars total in 2019.</span>
+  </div>
+  <p class="claim-reason">Stated directly by FT as the baseline figure for comparison.</p>
+</div>
+
+<div class="claim">
+  <div class="claim-head">
+    <span class="pill established">Established</span>
+    <span class="claim-text">China now exports about 1 million cars per month.</span>
+  </div>
+  <p class="claim-reason">Stated directly by FT as the current export pace.</p>
+</div>
+
+<div class="claim">
+  <div class="claim-head">
+    <span class="pill view">Speaker's view</span>
+    <span class="claim-text">China's factories can supply half of world car demand.</span>
+  </div>
+  <p class="claim-reason">This is FT's capacity claim, presented in the post without further sourcing detail, so treat it as their reporting rather than an independently verified figure.</p>
+</div>
+
+<div class="claim">
+  <div class="claim-head">
+    <span class="pill view">Speaker's view</span>
+    <span class="claim-text">Carmakers elsewhere are struggling because of this.</span>
+  </div>
+  <p class="claim-reason">FT's characterization of the competitive impact, not quantified in the post itself.</p>
+</div>
+
+<div class="claim">
+  <div class="claim-head">
+    <span class="pill contested">Contested</span>
+    <span class="claim-text">This happened because of one specific deliberate strategy.</span>
+  </div>
+  <p class="claim-reason">The post frames "how did this happen" as an open question rather than asserting a single cause.</p>
+</div>
+
+<h2>Numbers worth remembering</h2>
+<div class="numbers">
+  <div class="num-tile">
+    <span class="num-big">1M / year</span>
+    <div class="num-context">China's total car exports in 2019</div>
+  </div>
+  <div class="num-tile">
+    <span class="num-big">1M / month</span>
+    <div class="num-context">China's current car export pace</div>
+  </div>
+  <div class="num-tile">
+    <span class="num-big">~12x</span>
+    <div class="num-context">increase in export rate since 2019</div>
+  </div>
+  <div class="num-tile">
+    <span class="num-big">50%</span>
+    <div class="num-context">of world car demand China's factories could reportedly supply</div>
+  </div>
+</div>
+
+<h2>The mechanism, visualized</h2>
+<div class="card">
+<svg viewBox="0 0 320 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bar chart comparing China's annualized car export volume in 2019 versus now, and a bar showing China's factory capacity as half of world car demand">
+  <text x="10" y="18" font-size="11" fill="currentColor" font-weight="600">Annualized export pace</text>
+  <rect x="30" y="140" width="40" height="10" fill="#b5452f" opacity="0.85"></rect>
+  <text x="75" y="149" font-size="10" fill="currentColor">2019: 1M cars/year</text>
+  <rect x="30" y="100" width="240" height="10" fill="#b5452f"></rect>
+  <text x="275" y="109" font-size="10" fill="currentColor">now</text>
+  <text x="30" y="90" font-size="10" fill="currentColor">Now: 1M/month = ~12M/year pace (~12x)</text>
+
+  <line x1="30" y1="120" x2="30" y2="160" stroke="currentColor" stroke-opacity="0.2"></line>
+
+  <text x="10" y="185" font-size="11" fill="currentColor" font-weight="600">Factory capacity vs world demand</text>
+  <rect x="30" y="200" width="260" height="18" fill="none" stroke="currentColor" stroke-opacity="0.3"></rect>
+  <rect x="30" y="200" width="130" height="18" fill="#b5452f"></rect>
+  <text x="35" y="213" font-size="10" fill="#ffffff">China capacity: ~50%</text>
+  <text x="165" y="213" font-size="10" fill="currentColor" opacity="0.7">rest of world: ~50%</text>
+</svg>
+<p class="note">Bar lengths reflect the figures in the brief: 2019's annual pace versus today's monthly pace scaled to a year (~12x), and China's reported factory capacity as roughly half of total world car demand.</p>
+</div>
+
+<h2>Explain it to a friend in 30 seconds</h2>
+<div class="script-box">
+<p>"China used to export about a million cars a year, back in 2019. Now it exports a million cars a month, that is roughly a twelve times jump. The reason is China built way more car factory capacity than its own market needs, enough to reportedly cover half of all global car demand. That surplus has to go somewhere, so it is flooding into exports, and carmakers in other countries are struggling to compete with that kind of volume and pricing."</p>
+</div>
+
+<h2>Check yourself</h2>
+
+<details>
+<summary>Who benefits from China's car export surge, and who loses, and why does the gap matter?</summary>
+<p>China's car industry and exporters gain volume and market share abroad. Carmakers in other countries lose ground because they can't match the output or pricing, which pressures their jobs and market position.</p>
+</details>
+
+<details>
+<summary>How did China's car exports jump from 1 million a year to 1 million a month?</summary>
+<p>China built manufacturing capacity far beyond what its own market absorbs, reportedly enough to supply half of global car demand, and that surplus output got pushed into export markets at scale.</p>
+</details>
+
+<details>
+<summary>Explain China's car export boom to a friend in 30 seconds.</summary>
+<p>A strong answer covers: exports went from 1 million cars a year in 2019 to 1 million a month now; this came from China overbuilding factory capacity relative to its own demand; that surplus capacity now covers roughly half of world car demand; and carmakers elsewhere are struggling to compete with that scale and pricing.</p>
+</details>
+
+<footer>
+  <p>Source: <a href="https://x.com/FT/status/2134989916782174230" target="_blank" rel="noopener noreferrer">Financial Times post on X</a>. Brief written 2026-12-21.</p>
+  <p>General background may be dated.</p>
+</footer>
+
+</main>
+</body>
+</html>
