@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electrification: The Real AI Bottleneck</title>
+<style>
+:root{
+  --bg:#f7f5f2;
+  --text:#1c1c1c;
+  --muted:#5a5a5a;
+  --accent:#b5452b;
+  --accent-soft:#e3b3a2;
+  --card-bg:#ffffff;
+  --border:#e0ddd6;
+  --established:#2f7d4f;
+  --contested:#9a6a10;
+  --view:#9c3b2a;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#15161a;
+    --text:#e9e7e2;
+    --muted:#a8a6a0;
+    --accent:#e07a4e;
+    --accent-soft:#6b4136;
+    --card-bg:#1f2024;
+    --border:#2d2e33;
+    --established:#5cb57f;
+    --contested:#d1a93f;
+    --view:#e07a6b;
+  }
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.55;
+  max-width:720px;
+  margin:0 auto;
+  padding:0 16px 48px;
+}
+h1{font-size:1.5rem;margin:24px 0 4px;line-height:1.3}
+h2{font-size:1.1rem;margin:32px 0 12px;color:var(--text)}
+.kicker{color:var(--accent);font-size:0.95rem;margin:0 0 20px}
+p{margin:0 0 12px}
+.card{
+  background:var(--card-bg);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:14px 16px;
+  margin-bottom:12px;
+}
+.card h3{margin:0 0 6px;font-size:1rem}
+.card .row{font-size:0.92rem;color:var(--muted);margin-top:4px}
+.card .row strong{color:var(--text)}
+.timeline{border-left:2px solid var(--border);padding-left:16px;margin-left:4px}
+.timeline-item{margin-bottom:18px;position:relative}
+.timeline-item::before{
+  content:"";
+  position:absolute;
+  left:-21px;
+  top:4px;
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:var(--accent);
+}
+.timeline-when{font-weight:600;font-size:0.9rem;color:var(--accent)}
+.timeline-what{margin-top:2px}
+.claim{margin-bottom:14px}
+.label{
+  display:inline-block;
+  font-size:0.78rem;
+  font-weight:600;
+  padding:2px 9px;
+  border-radius:999px;
+  margin-bottom:6px;
+  color:#fff;
+}
+.label.established{background:var(--established)}
+.label.contested{background:var(--contested)}
+.label.view{background:var(--view)}
+.claim p{font-weight:600;margin-bottom:2px}
+.claim .reason{font-size:0.9rem;color:var(--muted);font-weight:400}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{
+  background:var(--card-bg);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:14px;
+  grid-column:span 2;
+}
+.tile .big{font-size:1.4rem;font-weight:700;color:var(--accent)}
+.tile .ctx{font-size:0.86rem;color:var(--muted);margin-top:4px}
+.chart-wrap{
+  background:var(--card-bg);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:12px;
+  overflow:hidden;
+}
+.chart-wrap svg{width:100%;height:auto;display:block}
+.script-box{
+  background:var(--card-bg);
+  border-left:3px solid var(--accent);
+  border-radius:6px;
+  padding:14px 16px;
+  font-style:italic;
+}
+details{
+  background:var(--card-bg);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:12px 14px;
+  margin-bottom:10px;
+}
+summary{font-weight:600;cursor:pointer}
+details p{margin-top:8px;color:var(--muted)}
+footer{
+  margin-top:36px;
+  padding-top:16px;
+  border-top:1px solid var(--border);
+  font-size:0.85rem;
+  color:var(--muted);
+}
+footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+
+<h1>Electrification is the real bottleneck in the AI race</h1>
+<p class="kicker">Why this matters this week: the limit on AI growth is shifting from chips to power plants, and that changes who can win.</p>
+
+<h2>The situation in 60 seconds</h2>
+<p>Bloomberg argues the biggest problem slowing the AI buildout is not chips, it is electricity. AI data centers need huge, reliable power. Building the power plants and grid lines to supply that power takes years longer than building the data centers themselves. That mismatch is turning the AI race into an energy race too. As that gap widens, companies are chasing nuclear, gas, and private power deals just to keep scaling.</p>
+
+<h2>Who wants what</h2>
+
+<div class="card">
+<h3>AI companies and hyperscalers</h3>
+<div class="row"><strong>Want:</strong> massive, reliable, fast power for data centers</div>
+<div class="row"><strong>Leverage:</strong> deep capital, ability to sign long-term energy deals or build private power</div>
+</div>
+
+<div class="card">
+<h3>Utilities and grid operators</h3>
+<div class="row"><strong>Want:</strong> meet new demand without destabilizing the grid or spiking residential rates</div>
+<div class="row"><strong>Leverage:</strong> control transmission infrastructure and connection approvals</div>
+</div>
+
+<div class="card">
+<h3>Energy producers (gas, nuclear, renewables)</h3>
+<div class="row"><strong>Want:</strong> long-term supply contracts with high-paying customers</div>
+<div class="row"><strong>Leverage:</strong> control of generation capacity and construction timelines</div>
+</div>
+
+<div class="card">
+<h3>Regulators and policymakers</h3>
+<div class="row"><strong>Want:</strong> affordable power for consumers alongside economic growth from AI investment</div>
+<div class="row"><strong>Leverage:</strong> permitting authority and rate-setting power</div>
+</div>
+
+<div class="card">
+<h3>Local communities and ratepayers</h3>
+<div class="row"><strong>Want:</strong> avoid absorbing costs or grid strain caused by nearby data centers</div>
+<div class="row"><strong>Leverage:</strong> political pressure and local permitting opposition</div>
+</div>
+
+<h2>How we got here</h2>
+<div class="timeline">
+  <div class="timeline-item">
+    <div class="timeline-when">2023 to 2024</div>
+    <div class="timeline-what">The AI boom is widely seen as limited mainly by chip and GPU supply.</div>
+  </div>
+  <div class="timeline-item">
+    <div class="timeline-when">2025</div>
+    <div class="timeline-what">Hyperscalers begin signing nuclear, gas, and private power deals to secure capacity for data centers.</div>
+  </div>
+  <div class="timeline-item">
+    <div class="timeline-when">2026</div>
+    <div class="timeline-what">Power and grid capacity, not chip supply, is increasingly flagged as the main constraint on AI buildout.</div>
+  </div>
+</div>
+
+<h2>Claims, sorted by how solid they are</h2>
+
+<div class="claim">
+  <span class="label view">Speaker's view</span>
+  <p>Electrification is the biggest bottleneck facing the AI buildout.</p>
+  <div class="reason">This is Bloomberg's framing in the post, not a measured consensus figure.</div>
+</div>
+
+<div class="claim">
+  <span class="label established">Established</span>
+  <p>Data center electricity demand is rising sharply as AI scales.</p>
+  <div class="reason">Widely reported trend across energy and tech industry reporting.</div>
+</div>
+
+<div class="claim">
+  <span class="label established">Established</span>
+  <p>Building new power generation and grid transmission takes years.</p>
+  <div class="reason">Standard timeline for utility-scale infrastructure projects.</div>
+</div>
+
+<div class="claim">
+  <span class="label contested">Contested</span>
+  <p>Power, not chips, will determine who wins the AI race.</p>
+  <div class="reason">Plausible but debated. Chip supply, talent, and capital still matter alongside power.</div>
+</div>
+
+<h2>Numbers worth remembering</h2>
+<div class="tiles">
+  <div class="tile">
+    <div class="big">1+ gigawatt</div>
+    <div class="ctx">Large AI data center campuses can need over a gigawatt of power, comparable to a mid-size city, per industry estimates.</div>
+  </div>
+  <div class="tile">
+    <div class="big">High single to low double digit %</div>
+    <div class="ctx">Projected share of total US electricity that data centers could use by 2030, per widely cited industry estimates.</div>
+  </div>
+  <div class="tile">
+    <div class="big">3 to 5 years</div>
+    <div class="ctx">Typical backlog on new gas turbine orders, a key limit on how fast new power generation can come online.</div>
+  </div>
+</div>
+
+<h2>The mechanism in one picture</h2>
+<div class="chart-wrap">
+<svg viewBox="0 0 320 170" xmlns="http://www.w3.org/2000/svg">
+  <text x="4" y="18" font-size="11" fill="var(--text)" font-weight="600">Time to add AI capacity, by layer</text>
+
+  <text x="4" y="48" font-size="10" fill="var(--muted)">Order chips / build data center</text>
+  <rect x="4" y="54" width="60" height="20" rx="4" fill="var(--accent-soft)"></rect>
+  <text x="70" y="68" font-size="10" fill="var(--text)">Months</text>
+
+  <text x="4" y="104" font-size="10" fill="var(--muted)">Build power plant + grid connection</text>
+  <rect x="4" y="110" width="270" height="20" rx="4" fill="var(--accent)"></rect>
+  <text x="280" y="124" font-size="10" fill="var(--text)">3 to 5+ yrs</text>
+
+  <text x="4" y="156" font-size="9.5" fill="var(--muted)">Gas turbine orders alone carry a 3 to 5 year backlog, far longer than it takes to build the data center waiting on them.</text>
+</svg>
+</div>
+
+<h2>Explain it to a friend in 30 seconds</h2>
+<div class="script-box">
+<p>"AI data centers need huge, reliable electricity. Power plants and transmission lines take years to build, much longer than it takes to build a data center or buy chips. So even with unlimited GPUs, you can't scale without enough power. That is why tech companies are now chasing nuclear, gas, and private power deals, basically acting like utilities themselves."</p>
+</div>
+
+<h2>Check yourself</h2>
+
+<details>
+<summary>Why is electricity, not chips, now called the biggest bottleneck for scaling AI infrastructure?</summary>
+<p>Because building new power generation and grid capacity takes years, slower than buying GPUs or building data centers, so power availability caps how fast AI can scale.</p>
+</details>
+
+<details>
+<summary>Who benefits most if AI companies start building their own power plants instead of relying on the grid?</summary>
+<p>The AI companies gain speed and control over their biggest constraint, while utilities and communities risk losing leverage over how that power gets allocated and priced.</p>
+</details>
+
+<details>
+<summary>Explain in 30 seconds why power is becoming the limiting factor in the AI race.</summary>
+<p>A strong answer covers: AI data centers need huge, reliable electricity; grids and power plants take years to build, much slower than data centers or chip purchases; so even with unlimited chips, companies can't scale without enough power; this is pushing tech companies toward nuclear, gas, and private power deals.</p>
+</details>
+
+<footer>
+  Source: <a href="https://x.com/business/status/2134976943200113140">Bloomberg (@business) on X</a>. Brief written 2026-12-21. General background may be dated.
+</footer>
+
+</body>
+</html>
