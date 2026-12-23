@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Chip That Didn't Exist</title>
+<style>
+:root{
+  --bg:#f7f5f0;
+  --card:#ffffff;
+  --text:#1c1c1a;
+  --muted:#5a5a56;
+  --accent:#b5452b;
+  --accent-soft:#f0ddd5;
+  --line:#e2ddd3;
+  --established:#2f6b3a;
+  --established-bg:#e4f0e3;
+  --contested:#b5452b;
+  --contested-bg:#f6e3dc;
+  --view:#8a6a1f;
+  --view-bg:#f2ecd9;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#15140f;
+    --card:#201f1a;
+    --text:#ece8e0;
+    --muted:#a9a49a;
+    --accent:#e07a56;
+    --accent-soft:#3a2a23;
+    --line:#352f26;
+    --established:#8fd19e;
+    --established-bg:#1f2e20;
+    --contested:#e07a56;
+    --contested-bg:#3a2520;
+    --view:#e0c565;
+    --view-bg:#352c1a;
+  }
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.55;
+}
+main{
+  max-width:720px;
+  margin:0 auto;
+  padding:16px 16px 48px;
+}
+h1{
+  font-size:1.5rem;
+  margin:0 0 6px;
+  line-height:1.25;
+}
+h2{
+  font-size:1.05rem;
+  margin:28px 0 10px;
+  color:var(--accent);
+}
+.subhead{
+  color:var(--muted);
+  font-size:0.95rem;
+  margin:0 0 20px;
+}
+p{margin:0 0 12px;}
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:14px 16px;
+  margin-bottom:10px;
+}
+.player-name{font-weight:600;margin-bottom:4px;}
+.player-label{color:var(--muted);font-size:0.85rem;}
+.timeline{
+  list-style:none;
+  margin:0;
+  padding:0;
+  border-left:2px solid var(--accent-soft);
+}
+.timeline li{
+  position:relative;
+  padding:0 0 18px 18px;
+}
+.timeline li::before{
+  content:"";
+  position:absolute;
+  left:-7px;
+  top:4px;
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  background:var(--accent);
+}
+.timeline .when{
+  font-size:0.82rem;
+  color:var(--muted);
+  display:block;
+  margin-bottom:2px;
+}
+.claim{
+  margin-bottom:12px;
+}
+.label{
+  display:inline-block;
+  font-size:0.75rem;
+  font-weight:700;
+  padding:2px 9px;
+  border-radius:999px;
+  margin-bottom:6px;
+  text-transform:uppercase;
+  letter-spacing:0.02em;
+}
+.label.established{color:var(--established);background:var(--established-bg);}
+.label.contested{color:var(--contested);background:var(--contested-bg);}
+.label.view{color:var(--view);background:var(--view-bg);}
+.claim-text{font-weight:600;margin-bottom:4px;}
+.claim-note{color:var(--muted);font-size:0.9rem;}
+.numbers{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.num-tile{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:14px 16px;
+}
+.num-big{
+  font-size:1.1rem;
+  font-weight:700;
+  color:var(--accent);
+  margin-bottom:4px;
+}
+.num-context{color:var(--muted);font-size:0.9rem;}
+svg{width:100%;height:auto;display:block;}
+.script-box{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-left:4px solid var(--accent);
+  border-radius:8px;
+  padding:14px 16px;
+  font-style:italic;
+}
+details{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:12px 16px;
+  margin-bottom:10px;
+}
+summary{
+  font-weight:600;
+  cursor:pointer;
+}
+details p{margin-top:10px;margin-bottom:0;color:var(--muted);}
+footer{
+  margin-top:36px;
+  padding-top:16px;
+  border-top:1px solid var(--line);
+  color:var(--muted);
+  font-size:0.85rem;
+}
+footer a{color:var(--accent);}
+.bg-note{
+  font-size:0.85rem;
+  color:var(--muted);
+  margin-top:24px;
+}
+</style>
+</head>
+<body>
+<main>
+
+<h1>The Chip That Didn't Exist</h1>
+<p class="subhead">An AI agent spotted a made-up Nvidia chip name in leaked files, and that one catch led to a finding about Alibaba running top-tier chips inside China.</p>
+
+<h2>The situation in 60 seconds</h2>
+<p>An AI agent was reviewing leaked documents and noticed something a human skimmer likely would have missed: a reference to an "Nvidia L20D" chip. The problem is that chip doesn't exist in Nvidia's real lineup. The agent flagged the discrepancy to its human handler. Pulling on that thread led to a bigger discovery, reported by the Wall Street Journal: Alibaba was running some of Nvidia's most advanced chips inside China, the exact kind of hardware US export controls are supposed to keep out. The headline isn't just the chip finding. It's that an AI's catalog knowledge, not a human analyst's eye, is what caught the anomaly that cracked the story open.</p>
+
+<h2>Who wants what</h2>
+<div class="card">
+  <div class="player-name">The Wall Street Journal</div>
+  <p>Wants to report and verify the discovery.</p>
+  <div class="player-label">Leverage: access to the leaked files and the AI agent's flag.</div>
+</div>
+<div class="card">
+  <div class="player-name">Nvidia</div>
+  <p>Wants to sell chips globally while staying inside US export law.</p>
+  <div class="player-label">Leverage: controls the supply of the most advanced AI chips in the world.</div>
+</div>
+<div class="card">
+  <div class="player-name">Alibaba</div>
+  <p>Wants access to top-tier compute for its cloud and AI operations.</p>
+  <div class="player-label">Leverage: demand and scale as one of China's largest cloud providers.</div>
+</div>
+<div class="card">
+  <div class="player-name">US export control regime</div>
+  <p>Wants to keep advanced AI chips out of restricted entities in China.</p>
+  <div class="player-label">Leverage: licensing rules that govern what Nvidia can legally ship.</div>
+</div>
+
+<h2>How we got here</h2>
+<ul class="timeline">
+  <li><span class="when">Before the report</span>Leaked files surface referencing an "Nvidia L20D" chip.</li>
+  <li><span class="when">Before the report</span>An AI agent reviewing the files flags that no such chip exists.</li>
+  <li><span class="when">Before the report</span>Following that tip, investigators find Alibaba operating advanced Nvidia chips inside China.</li>
+  <li><span class="when">Dec 23, 2026</span>WSJ publishes the finding.</li>
+</ul>
+
+<h2>Claims, sorted by how solid they are</h2>
+<div class="claim">
+  <span class="label established">Established</span>
+  <div class="claim-text">An AI agent identified "Nvidia L20D" as a nonexistent chip name.</div>
+  <div class="claim-note">Stated directly by WSJ as the event that started the investigation.</div>
+</div>
+<div class="claim">
+  <span class="label established">Established</span>
+  <div class="claim-text">Alibaba was operating advanced Nvidia chips inside China.</div>
+  <div class="claim-note">Stated as WSJ's core finding.</div>
+</div>
+<div class="claim">
+  <span class="label view">Speaker's view</span>
+  <div class="claim-text">The AI's flag directly led to the Alibaba discovery.</div>
+  <div class="claim-note">WSJ frames it as the tip that led to the discovery, but the exact investigative chain in between isn't detailed.</div>
+</div>
+<div class="claim">
+  <span class="label contested">Contested</span>
+  <div class="claim-text">This represents a breach of US export controls.</div>
+  <div class="claim-note">Not explicitly stated in the report; depends on which chips, how they were acquired, and whether current rules were actually violated.</div>
+</div>
+
+<h2>Numbers worth remembering</h2>
+<div class="numbers">
+  <div class="num-tile">
+    <div class="num-big">"L20D"</div>
+    <div class="num-context">The chip name the AI flagged as fabricated or nonexistent. This is the detail that triggered the whole investigation.</div>
+  </div>
+  <div class="num-tile">
+    <div class="num-big">Dec 23, 2026</div>
+    <div class="num-context">The date WSJ published the finding.</div>
+  </div>
+</div>
+
+<h2>How the tip became a story</h2>
+<svg viewBox="0 0 320 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flow diagram showing how a fake chip name led to the Alibaba discovery">
+  <style>
+    .box{fill:var(--card);stroke:var(--line);stroke-width:1.5;}
+    .boxtext{fill:var(--text);font-size:11px;font-family:-apple-system,sans-serif;}
+    .arrow{stroke:var(--accent);stroke-width:2;marker-end:url(#arrowhead);}
+    .steplabel{fill:var(--muted);font-size:9px;font-family:-apple-system,sans-serif;}
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="var(--accent)"/>
+    </marker>
+  </defs>
+
+  <rect x="20" y="10" width="280" height="48" rx="8" class="box"/>
+  <text x="160" y="30" text-anchor="middle" class="boxtext">Leaked documents circulate</text>
+  <text x="160" y="46" text-anchor="middle" class="boxtext">mentioning chip names</text>
+
+  <line x1="160" y1="58" x2="160" y2="80" class="arrow"/>
+
+  <rect x="20" y="82" width="280" height="54" rx="8" class="box"/>
+  <text x="160" y="104" text-anchor="middle" class="boxtext">AI agent reviews the files,</text>
+  <text x="160" y="120" text-anchor="middle" class="boxtext">checks names against known Nvidia models</text>
+
+  <line x1="160" y1="136" x2="160" y2="158" class="arrow"/>
+
+  <rect x="20" y="160" width="280" height="48" rx="8" class="box"/>
+  <text x="160" y="180" text-anchor="middle" class="boxtext">Flag raised: "Nvidia L20D"</text>
+  <text x="160" y="196" text-anchor="middle" class="boxtext">does not exist</text>
+
+  <line x1="160" y1="208" x2="160" y2="230" class="arrow"/>
+
+  <rect x="20" y="232" width="280" height="40" rx="8" class="box"/>
+  <text x="160" y="256" text-anchor="middle" class="boxtext">Investigators follow the lead to Alibaba's chip use in China</text>
+</svg>
+
+<h2>Explain it to a friend in 30 seconds</h2>
+<div class="script-box">
+  "So an AI agent was going through some leaked files and it noticed a chip called 'Nvidia L20D' that just doesn't exist. That one flag became the lead for a bigger story. Investigators followed it and found Alibaba running some of Nvidia's most advanced chips inside China, which is exactly what US export controls are supposed to prevent. What's interesting is that an AI caught it, not a human going line by line through paperwork."
+</div>
+
+<h2>Check yourself</h2>
+<details>
+  <summary>Why did an AI flagging a nonexistent chip name matter enough to trigger a bigger investigation?</summary>
+  <p>Because the fake name signaled something was being misrepresented in the documents, and chasing that anomaly uncovered advanced Nvidia chips running in China.</p>
+</details>
+<details>
+  <summary>Who wants what here: Nvidia, Alibaba, and the export control regime?</summary>
+  <p>Export controls want to keep advanced chips out of China. Alibaba wants access to top-tier compute. Nvidia is caught between US rules and demand it can't openly serve.</p>
+</details>
+<details>
+  <summary>Explain this chip discovery story to a friend in 30 seconds.</summary>
+  <p>A strong answer covers: an AI agent caught a chip name that doesn't exist in leaked files, that led to finding Alibaba running advanced Nvidia chips inside China, and it shows AI can now catch things human reviewers miss in sensitive investigations.</p>
+</details>
+
+<p class="bg-note">General background may be dated: the US has restricted sales of Nvidia's most advanced AI chips to China since 2022 over national security concerns. Nvidia has released scaled-down chips for China to comply, and there have been repeated reports over the years of smuggling, shell companies, or cloud workarounds moving restricted compute into the country anyway.</p>
+
+<footer>
+  Source: <a href="https://x.com/WSJ/status/2135550017259643049" target="_blank" rel="noopener">WSJ post on X</a><br>
+  Brief written: 2026-12-23
+</footer>
+
+</main>
+</body>
+</html>
