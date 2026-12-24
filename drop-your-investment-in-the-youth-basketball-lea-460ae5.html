@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Durant, Nike, and the equity play</title>
+<style>
+:root{
+  --bg:#faf8f4;
+  --text:#1c1b18;
+  --muted:#5b574e;
+  --card:#ffffff;
+  --border:#e4ded2;
+  --accent:#9a5b2e;
+  --accent-soft:#f1e3d2;
+  --green:#2f6f4f;
+  --green-bg:#e2efe5;
+  --orange:#9a5b2e;
+  --orange-bg:#f3e4d0;
+  --blue:#3a5a7a;
+  --blue-bg:#e3eaf1;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#15130f;
+    --text:#ece7dd;
+    --muted:#b2ab9c;
+    --card:#201d18;
+    --border:#39342b;
+    --accent:#d7a06a;
+    --accent-soft:#2e271d;
+    --green:#7fbf96;
+    --green-bg:#1e2b22;
+    --orange:#d7a06a;
+    --orange-bg:#2e271d;
+    --blue:#8fb0d1;
+    --blue-bg:#1b2630;
+  }
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.5;
+}
+main{
+  max-width:720px;
+  margin:0 auto;
+  padding:24px 16px 48px;
+}
+h1{
+  font-size:1.5rem;
+  line-height:1.3;
+  margin:0 0 6px;
+}
+.subtitle{
+  color:var(--muted);
+  font-size:0.95rem;
+  margin:0 0 28px;
+}
+h2{
+  font-size:1.05rem;
+  margin:36px 0 12px;
+  border-left:3px solid var(--accent);
+  padding-left:10px;
+}
+p{margin:0 0 12px}
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:14px 16px;
+  margin-bottom:10px;
+}
+.card h3{
+  margin:0 0 6px;
+  font-size:1rem;
+}
+.card .row{
+  font-size:0.92rem;
+  margin-bottom:4px;
+}
+.card .row span{
+  color:var(--muted);
+}
+.timeline{
+  list-style:none;
+  margin:0;
+  padding:0;
+  border-left:2px solid var(--border);
+}
+.timeline li{
+  position:relative;
+  padding:0 0 18px 20px;
+}
+.timeline li::before{
+  content:"";
+  position:absolute;
+  left:-6px;
+  top:4px;
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:var(--accent);
+}
+.timeline .when{
+  font-size:0.82rem;
+  color:var(--muted);
+  display:block;
+}
+.claim{
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:12px 14px;
+  margin-bottom:10px;
+  background:var(--card);
+}
+.label{
+  display:inline-block;
+  font-size:0.75rem;
+  font-weight:600;
+  padding:2px 8px;
+  border-radius:999px;
+  margin-bottom:6px;
+}
+.label.established{background:var(--green-bg);color:var(--green)}
+.label.contested{background:var(--orange-bg);color:var(--orange)}
+.label.view{background:var(--blue-bg);color:var(--blue)}
+.claim .reason{
+  font-size:0.88rem;
+  color:var(--muted);
+  margin-top:4px;
+}
+.numbers{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.tile{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:14px 12px;
+  text-align:left;
+}
+.tile .big{
+  font-size:1.3rem;
+  font-weight:700;
+  color:var(--accent);
+  display:block;
+}
+.tile .ctx{
+  font-size:0.82rem;
+  color:var(--muted);
+}
+svg{
+  width:100%;
+  height:auto;
+  display:block;
+  margin:10px 0 4px;
+}
+.script{
+  background:var(--accent-soft);
+  border-radius:10px;
+  padding:16px;
+  font-size:0.95rem;
+  font-style:italic;
+}
+details{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:12px 14px;
+  margin-bottom:10px;
+}
+summary{
+  cursor:pointer;
+  font-weight:600;
+}
+details p{
+  margin-top:10px;
+  margin-bottom:0;
+}
+footer{
+  margin-top:40px;
+  font-size:0.82rem;
+  color:var(--muted);
+  border-top:1px solid var(--border);
+  padding-top:14px;
+}
+footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+
+<h1>Drop the stake or lose the deal: Durant's bet against Nike</h1>
+<p class="subtitle">Why this matters this week: it is a live example of a star athlete choosing equity over a guaranteed check, and reportedly winning big on it.</p>
+
+<h2>The situation in 60 seconds</h2>
+<p>Nike reportedly told Kevin Durant to drop his ownership stake in a youth basketball league or lose his lifetime Nike deal, said to be worth about $20 million a year. Durant reportedly kept the stake. That matters because his investment firm, 35V, had also put roughly $250,000 into the AI company Hugging Face early, and when Nvidia reportedly agreed to buy Hugging Face, that small stake was said to be worth more than $60 million. The reel ties this to a wider pattern: LeBron, Federer, Tiger Woods, and Steph Curry have each reportedly chosen ownership or equity over bigger guaranteed brand money, suggesting leverage in sports endorsements is shifting toward the athletes who no longer need the check.</p>
+
+<h2>Who wants what</h2>
+<div class="card">
+  <h3>Kevin Durant</h3>
+  <div class="row"><span>Wants:</span> To keep ownership stakes in ventures he has invested in, even if it costs him his Nike deal.</div>
+  <div class="row"><span>Leverage:</span> His star power and outside investment income reduce how much he needs any single endorsement check.</div>
+</div>
+<div class="card">
+  <h3>Nike</h3>
+  <div class="row"><span>Wants:</span> Exclusivity and control over the affiliations of athletes it pays under lifetime deals.</div>
+  <div class="row"><span>Leverage:</span> The size and prestige of the lifetime deal itself.</div>
+</div>
+<div class="card">
+  <h3>35V (Durant's investment firm)</h3>
+  <div class="row"><span>Wants:</span> To build early equity positions in high-growth companies.</div>
+  <div class="row"><span>Leverage:</span> Capital and early access tied to Durant's profile and network.</div>
+</div>
+<div class="card">
+  <h3>Other star athletes (LeBron, Federer, Tiger Woods, Curry)</h3>
+  <div class="row"><span>Wants:</span> Ownership or equity in brands they partner with, not just cash.</div>
+  <div class="row"><span>Leverage:</span> Global reputation and brand value that gives them say over deal structure.</div>
+</div>
+
+<h2>How we got here</h2>
+<ul class="timeline">
+  <li><span class="when">Before recent events</span>35V reportedly invests about $250,000 into Hugging Face early.</li>
+  <li><span class="when">Unspecified</span>Nike reportedly tells Durant to drop his youth basketball league stake or lose his lifetime deal.</li>
+  <li><span class="when">Unspecified</span>Durant reportedly keeps the stake rather than comply.</li>
+  <li><span class="when">Unspecified</span>Nvidia reportedly agrees to buy Hugging Face; 35V's stake is said to be worth over $60 million.</li>
+  <li><span class="when">2026-12-24</span>The reel is posted, tying this story to other athlete equity examples.</li>
+</ul>
+
+<h2>Claims, sorted by how solid they are</h2>
+
+<div class="claim">
+  <span class="label contested">Contested</span>
+  <div>Tiger Woods left Nike after 27 years to co-own Sun Day Red.</div>
+  <div class="reason">Widely reported sports business news at the time of the split, though not re-verified in this brief.</div>
+</div>
+
+<div class="claim">
+  <span class="label view">Speaker's view</span>
+  <div>Nike told Durant to drop his youth basketball league stake or lose his lifetime deal.</div>
+  <div class="reason">Stated as reported fact in the reel with no primary source named.</div>
+</div>
+
+<div class="claim">
+  <span class="label view">Speaker's view</span>
+  <div>Durant kept the stake.</div>
+  <div class="reason">Asserted by the reel without a cited source.</div>
+</div>
+
+<div class="claim">
+  <span class="label view">Speaker's view</span>
+  <div>The Nike lifetime deal was worth about $20 million a year.</div>
+  <div class="reason">Described as "reportedly" in the source; the figure is not confirmed independently here.</div>
+</div>
+
+<div class="claim">
+  <span class="label view">Speaker's view</span>
+  <div>35V put about $250,000 into Hugging Face early.</div>
+  <div class="reason">Presented as fact in the reel but unverified in this brief.</div>
+</div>
+
+<div class="claim">
+  <span class="label contested">Contested</span>
+  <div>Nvidia agreed to buy Hugging Face, and the stake became worth more than $60 million.</div>
+  <div class="reason">An Nvidia acquisition of Hugging Face cannot be confirmed from general knowledge as of this writing; treat as unverified.</div>
+</div>
+
+<div class="claim">
+  <span class="label contested">Contested</span>
+  <div>Steph Curry split from Under Armour and kept his own brand.</div>
+  <div class="reason">General knowledge suggests Curry's brand has historically run as a sub-line within Under Armour rather than a full split; not independently confirmed.</div>
+</div>
+
+<div class="claim">
+  <span class="label view">Speaker's view</span>
+  <div>The biggest brands will need to offer equity instead of exclusivity to keep top athletes.</div>
+  <div class="reason">This is the reel's own prediction and argument, not a reported fact.</div>
+</div>
+
+<h2>Numbers worth remembering</h2>
+<div class="numbers">
+  <div class="tile">
+    <span class="big">$20M/yr</span>
+    <span class="ctx">Reported value of Durant's Nike lifetime deal</span>
+  </div>
+  <div class="tile">
+    <span class="big">$250K</span>
+    <span class="ctx">35V's reported early stake in Hugging Face</span>
+  </div>
+  <div class="tile">
+    <span class="big">$60M+</span>
+    <span class="ctx">Reported value of that stake after the Nvidia deal</span>
+  </div>
+  <div class="tile">
+    <span class="big">$14M</span>
+    <span class="ctx">McDonald's deal LeBron reportedly passed on for Blaze Pizza equity</span>
+  </div>
+</div>
+
+<h2>The mechanism in one picture</h2>
+<svg viewBox="0 0 320 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram showing Durant's choice between dropping the stake to keep the Nike deal, or keeping the stake and risking the deal, with the stake growing from 250 thousand dollars to over 60 million">
+  <style>
+    text{font-family:-apple-system,sans-serif;font-size:11px;fill:#1c1b18}
+    .l{font-size:10px;fill:#5b574e}
+  </style>
+  <rect x="90" y="6" width="140" height="36" rx="8" fill="#f1e3d2" stroke="#9a5b2e"/>
+  <text x="160" y="22" text-anchor="middle">Nike's ultimatum</text>
+  <text x="160" y="35" text-anchor="middle" class="l">drop stake or lose deal</text>
+
+  <line x1="160" y1="42" x2="80" y2="80" stroke="#9a5b2e" stroke-width="1.5"/>
+  <line x1="160" y1="42" x2="240" y2="80" stroke="#9a5b2e" stroke-width="1.5"/>
+
+  <rect x="10" y="80" width="140" height="42" rx="8" fill="#ffffff" stroke="#e4ded2"/>
+  <text x="80" y="98" text-anchor="middle">Drop the stake</text>
+  <text x="80" y="112" text-anchor="middle" class="l">keep $20M/yr Nike deal</text>
+
+  <rect x="170" y="80" width="140" height="42" rx="8" fill="#ffffff" stroke="#e4ded2"/>
+  <text x="240" y="98" text-anchor="middle">Keep the stake</text>
+  <text x="240" y="112" text-anchor="middle" class="l">(what Durant reportedly did)</text>
+
+  <line x1="240" y1="122" x2="240" y2="150" stroke="#9a5b2e" stroke-width="1.5"/>
+
+  <rect x="170" y="150" width="140" height="42" rx="8" fill="#f1e3d2" stroke="#9a5b2e"/>
+  <text x="240" y="168" text-anchor="middle">Stake: $250K</text>
+  <text x="240" y="182" text-anchor="middle" class="l">early Hugging Face bet</text>
+
+  <line x1="240" y1="192" x2="240" y2="212" stroke="#9a5b2e" stroke-width="1.5"/>
+
+  <rect x="170" y="212" width="140" height="42" rx="8" fill="#f1e3d2" stroke="#9a5b2e"/>
+  <text x="240" y="230" text-anchor="middle">Reported value: $60M+</text>
+  <text x="240" y="244" text-anchor="middle" class="l">after Nvidia deal for Hugging Face</text>
+</svg>
+
+<h2>Explain it to a friend in 30 seconds</h2>
+<p class="script">"Nike told Durant to drop a stake he had in a youth basketball league or lose his lifetime deal, which was worth about twenty million a year. He kept the stake. Turns out his investment firm had also put a quarter million into Hugging Face early, and after Nvidia's deal for the company, that was reportedly worth over sixty million. Other stars like LeBron and Federer are doing the same thing, taking smaller or narrower brand deals so they can hold equity instead. The old assumption was that athletes need the brand's check more than the brand needs them. For the biggest names, that is starting to flip."</p>
+
+<h2>Check yourself</h2>
+<details>
+  <summary>Why would Durant risk a reported $20M a year Nike deal to keep a small stake in a youth basketball league?</summary>
+  <p>Because the equity path, like his reported Hugging Face bet, could be worth far more long term than a fixed yearly check.</p>
+</details>
+<details>
+  <summary>Why are stars like LeBron and Federer accepting smaller or narrower brand deals in exchange for equity access?</summary>
+  <p>Because owning a piece of a growing company can outperform guaranteed cash if that company's value rises sharply.</p>
+</details>
+<details>
+  <summary>Explain in 30 seconds why athlete endorsement deals are starting to look like investor deals.</summary>
+  <p>A strong answer covers: brands used to pay cash because athletes needed the money; top stars now have enough leverage to demand equity instead; a few early stakes, like 35V's Hugging Face bet, paid off huge; this shifts negotiating power toward star athletes and away from brands.</p>
+</details>
+
+<footer>
+  Source video: <a href="https://www.instagram.com/reel/DhVNqfohwaa/" target="_blank" rel="noopener">Instagram reel by Atlas Berry (@atlasberry008)</a><br>
+  Brief written: 2026-12-24.<br>
+  General background may be dated.
+</footer>
+
+</main>
+</body>
+</html>
