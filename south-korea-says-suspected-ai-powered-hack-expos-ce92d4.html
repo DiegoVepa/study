@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>South Korea: Suspected AI-Powered Customs Hack</title>
+<style>
+:root{
+  --bg:#f7f5f1;
+  --card:#ffffff;
+  --text:#1b1b1b;
+  --muted:#5b5b5b;
+  --accent:#b5431a;
+  --line:#e2ddd3;
+  --est:#1f7a4d;
+  --contested:#b5431a;
+  --view:#8a6d00;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#15140f;
+    --card:#201e18;
+    --text:#ece7dc;
+    --muted:#a79f8f;
+    --accent:#e07a4c;
+    --line:#34301f;
+    --est:#4fbd87;
+    --contested:#e07a4c;
+    --view:#e0c24c;
+  }
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.55;
+}
+main{
+  max-width:720px;
+  margin:0 auto;
+  padding:20px 16px 48px;
+}
+h1{
+  font-size:1.5rem;
+  margin:0 0 6px;
+  line-height:1.3;
+}
+h2{
+  font-size:1.05rem;
+  margin:32px 0 12px;
+  color:var(--accent);
+  border-bottom:1px solid var(--line);
+  padding-bottom:6px;
+}
+.why{
+  color:var(--muted);
+  font-size:0.95rem;
+  margin:0 0 4px;
+}
+p{margin:0 0 12px;}
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:14px 16px;
+  margin-bottom:12px;
+}
+.card h3{
+  margin:0 0 6px;
+  font-size:1rem;
+}
+.card .label{
+  font-size:0.82rem;
+  color:var(--muted);
+  font-weight:600;
+}
+.timeline{
+  list-style:none;
+  padding:0;
+  margin:0;
+  border-left:2px solid var(--accent);
+}
+.timeline li{
+  position:relative;
+  padding:0 0 18px 20px;
+}
+.timeline li::before{
+  content:"";
+  position:absolute;
+  left:-7px;
+  top:4px;
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  background:var(--accent);
+}
+.timeline .when{
+  font-size:0.82rem;
+  color:var(--muted);
+  display:block;
+  margin-bottom:2px;
+}
+.claim{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:14px 16px;
+  margin-bottom:12px;
+}
+.tag{
+  display:inline-block;
+  font-size:0.78rem;
+  font-weight:700;
+  padding:3px 9px;
+  border-radius:20px;
+  margin-bottom:8px;
+  color:#fff;
+}
+.tag.established{background:var(--est);}
+.tag.contested{background:var(--contested);}
+.tag.view{background:var(--view);color:#2a2200;}
+.claim .reason{
+  color:var(--muted);
+  font-size:0.9rem;
+  margin-top:6px;
+}
+.numbers{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.tile{
+  flex:1 1 100%;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:16px;
+  text-align:center;
+}
+.tile .big{
+  font-size:2rem;
+  font-weight:700;
+  color:var(--accent);
+  display:block;
+}
+.tile .ctx{
+  font-size:0.88rem;
+  color:var(--muted);
+  margin-top:4px;
+}
+svg{
+  width:100%;
+  height:auto;
+  display:block;
+  margin:8px 0;
+}
+.script{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-left:4px solid var(--accent);
+  border-radius:0 10px 10px 0;
+  padding:14px 16px;
+  font-style:italic;
+}
+details{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:12px 14px;
+  margin-bottom:10px;
+}
+summary{
+  cursor:pointer;
+  font-weight:600;
+}
+summary::marker{color:var(--accent);}
+details p{margin:8px 0 0;color:var(--muted);}
+footer{
+  margin-top:36px;
+  padding-top:16px;
+  border-top:1px solid var(--line);
+  font-size:0.85rem;
+  color:var(--muted);
+}
+footer a{color:var(--accent);}
+.note{
+  font-size:0.85rem;
+  color:var(--muted);
+  margin-top:6px;
+}
+</style>
+</head>
+<body>
+<main>
+
+<h1>South Korea says a suspected AI-powered hack exposed data of 860,000 travelers</h1>
+<p class="why">A government border system just leaked travelers' data to an attack officials are calling AI-powered, before anyone has explained what that actually means.</p>
+
+<h2>The situation in 60 seconds</h2>
+<p>South Korea's customs agency says its online declaration system, the one travelers use to report goods when entering or leaving the country, was breached in what it suspects was an AI-powered hack. The agency estimates personal data for about 860,000 people was exposed. As of this report, it has not said how the AI was used or exactly what data was taken.</p>
+
+<h2>Who wants what</h2>
+<div class="card">
+  <h3>South Korea's customs agency</h3>
+  <p class="label">Wants:</p>
+  <p>Contain the breach, notify affected travelers, restore trust in the declaration system.</p>
+  <p class="label">Leverage:</p>
+  <p>Controls system access, the investigation, and the timing of what it discloses publicly.</p>
+</div>
+<div class="card">
+  <h3>The suspected attacker(s)</h3>
+  <p class="label">Wants:</p>
+  <p>Unknown; likely data theft, possibly for fraud, resale, or espionage.</p>
+  <p class="label">Leverage:</p>
+  <p>Suspected use of AI tools to breach defenses faster or more effectively than a typical attack.</p>
+</div>
+<div class="card">
+  <h3>Affected travelers (860,000 people)</h3>
+  <p class="label">Wants:</p>
+  <p>To know what data was exposed and how they are protected going forward.</p>
+  <p class="label">Leverage:</p>
+  <p>Public and political pressure on the agency for transparency and remediation.</p>
+</div>
+
+<h2>How we got here</h2>
+<ul class="timeline">
+  <li><span class="when">Unspecified, before Dec 25, 2026</span>The breach of the customs declaration system occurs.</li>
+  <li><span class="when">Dec 25, 2026</span>South Korea's customs agency discloses the breach and the estimated number of people affected; Reuters reports it.</li>
+</ul>
+
+<h2>Claims</h2>
+<div class="claim">
+  <span class="tag view">Speaker's view</span>
+  <h3>The hack was AI-powered</h3>
+  <p>This is the customs agency's own characterization, as reported by Reuters.</p>
+  <p class="reason">Reason for label: the technical basis for calling it "AI-powered" has not been detailed. Treat this as the agency's framing, not a confirmed technical finding.</p>
+</div>
+<div class="claim">
+  <span class="tag established">Established</span>
+  <h3>860,000 people had personal data exposed</h3>
+  <p>Stated directly by the customs agency, per Reuters.</p>
+  <p class="reason">Reason for label: this figure comes straight from the agency's own disclosure.</p>
+</div>
+<div class="claim">
+  <span class="tag established">Established</span>
+  <h3>The breach hit the online declaration system for travelers</h3>
+  <p>Confirmed by the agency, per Reuters.</p>
+  <p class="reason">Reason for label: the agency identified this as the system that was compromised.</p>
+</div>
+
+<h2>Numbers worth remembering</h2>
+<div class="numbers">
+  <div class="tile">
+    <span class="big">860,000</span>
+    <span class="ctx">Estimated people whose personal data was exposed in the breach.</span>
+  </div>
+</div>
+
+<h2>How the breach likely worked</h2>
+<svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flow diagram showing a traveler, the customs declaration system, a suspected AI-powered attacker, and 860,000 exposed records">
+  <style>
+    text{font-family:-apple-system,Helvetica,Arial,sans-serif;font-size:11px;fill:currentColor;}
+    .box{fill:none;stroke:currentColor;stroke-width:1.5;}
+    .flow{stroke:#b5431a;stroke-width:2;fill:none;marker-end:url(#arrow);}
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#b5431a"/>
+    </marker>
+  </defs>
+  <g color="currentColor">
+    <rect class="box" x="10" y="20" width="110" height="40" rx="6"/>
+    <text x="65" y="44" text-anchor="middle">Travelers</text>
+
+    <rect class="box" x="10" y="90" width="110" height="40" rx="6"/>
+    <text x="65" y="108" text-anchor="middle">Online customs</text>
+    <text x="65" y="121" text-anchor="middle">declaration system</text>
+
+    <rect class="box" x="200" y="90" width="110" height="40" rx="6"/>
+    <text x="255" y="108" text-anchor="middle">Suspected</text>
+    <text x="255" y="121" text-anchor="middle">AI-powered attacker</text>
+
+    <rect class="box" x="105" y="165" width="110" height="40" rx="6"/>
+    <text x="160" y="184" text-anchor="middle">860,000 people's</text>
+    <text x="160" y="197" text-anchor="middle">data exposed</text>
+
+    <path class="flow" d="M65,60 L65,88"/>
+    <path class="flow" d="M120,100 L198,105"/>
+    <path class="flow" d="M200,115 L130,163"/>
+  </g>
+</svg>
+<p class="note">Travelers submit personal data to the declaration system. A suspected AI-powered attacker breaches that system, exposing data for an estimated 860,000 people.</p>
+
+<h2>Explain it to a friend in 30 seconds</h2>
+<p class="script">"South Korea's customs agency says someone broke into the online system travelers use to declare items at the border, probably using AI to help pull it off. About 860,000 people's personal data got exposed. They haven't said exactly how the AI was used or what data was taken, so there's still a lot we don't know."</p>
+
+<h2>Check yourself</h2>
+<details>
+  <summary>What system got breached and roughly how many people's data was exposed?</summary>
+  <p>South Korea's online customs declaration system for travelers; about 860,000 people.</p>
+</details>
+<details>
+  <summary>Why would an attacker target a customs declaration system specifically?</summary>
+  <p>It collects personal data from a large volume of travelers, making it a rich target.</p>
+</details>
+<details>
+  <summary>Explain this breach to a friend in 30 seconds.</summary>
+  <p>A strong answer covers: South Korea's customs agency, a suspected AI-assisted hack, the online traveler declaration system, and roughly 860,000 people's personal data exposed.</p>
+</details>
+
+<footer>
+  <p>Source: <a href="https://x.com/Reuters/status/2136380558871814608" target="_blank" rel="noopener">Reuters on X</a></p>
+  <p>Brief written: 2026-12-25</p>
+  <p>General background may be dated.</p>
+</footer>
+
+</main>
+</body>
+</html>
