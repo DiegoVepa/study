@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI token spend is concentrated at the top</title>
+<style>
+:root{
+  --bg:#faf8f4; --card:#ffffff; --text:#1f1d1a; --muted:#625d55; --line:#e3ded4;
+  --accent:#1f5f7a; --accent-soft:#e6f0f4;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#141413; --card:#1d1d1b; --text:#ece9e2; --muted:#aaa49a; --line:#34332f;
+    --accent:#7fbdd8; --accent-soft:#1c2d35;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:17px;line-height:1.6;overflow-wrap:break-word}
+main{max-width:720px;margin:0 auto;padding:28px 16px 48px}
+h1{font-size:1.75rem;line-height:1.22;margin:0 0 12px}
+h2{font-size:1.2rem;line-height:1.3;margin:40px 0 12px;padding-top:20px;border-top:1px solid var(--line)}
+h3{font-size:1rem;margin:0 0 6px}
+p{margin:0 0 12px}
+a{color:var(--accent)}
+.why{color:var(--muted);font-size:1.05rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0 0 12px}
+.card p{margin:0 0 6px}
+.card p:last-child{margin:0}
+.k{color:var(--muted);font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;display:block}
+.timeline{list-style:none;margin:0;padding:0 0 0 22px;border-left:2px solid var(--line)}
+.timeline li{position:relative;margin:0 0 20px}
+.timeline li:last-child{margin:0}
+.timeline li::before{content:"";position:absolute;left:-29px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+.when{display:block;font-weight:700}
+.label{display:inline-block;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:2px 9px;border-radius:99px;margin-bottom:8px;border:1px solid currentColor}
+.est{color:#23704a}
+.view{color:#8a5a00}
+.con{color:#a13d2d}
+@media (prefers-color-scheme: dark){
+  .est{color:#7fd0a5}
+  .view{color:#e6bd6a}
+  .con{color:#f0998a}
+}
+.tiles{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:480px){.tiles{grid-template-columns:1fr 1fr}}
+.tile{background:var(--accent-soft);border-radius:10px;padding:16px}
+.big{display:block;font-size:2.2rem;line-height:1.15;font-weight:800;color:var(--accent);margin-bottom:6px}
+.tile p{margin:0;font-size:.95rem}
+figure{margin:0}
+svg{display:block;width:100%;height:auto;max-width:460px;margin:0 auto}
+svg text{fill:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:13px}
+svg .b{font-weight:700;font-size:14px}
+svg .m{fill:var(--muted);font-size:12px}
+svg .box{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+svg .hi{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2}
+svg .flow{stroke:var(--accent);fill:none}
+svg .rest{stroke:var(--muted);fill:none;stroke-width:2;stroke-dasharray:5 5}
+svg .head{fill:var(--accent)}
+svg .head2{fill:var(--muted)}
+figcaption{color:var(--muted);font-size:.88rem;margin-top:10px}
+.script{border-left:4px solid var(--accent);background:var(--card);padding:14px 16px;border-radius:0 10px 10px 0}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:0 0 12px;padding:12px 16px}
+summary{cursor:pointer;font-weight:600}
+details p{margin:10px 0 0}
+footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <h1>AI token spend is concentrated at the top</h1>
+  <p class="why"><strong>Why this matters this week:</strong> SemiAnalysis, a research firm, posted on December 26, 2026 that most of its heaviest AI users from 90 days earlier are still its heaviest users.</p>
+</header>
+
+<section>
+  <h2>The situation in 60 seconds</h2>
+  <p>AI use is often billed in <strong>tokens</strong>, which are small chunks of text that a model reads or writes (general background). SemiAnalysis says spending on tokens is concentrated at the top, meaning a smaller group accounts for much of it. To look closer, the firm examined its own team, ranking users by a weekly average. Its main finding: most of the top users from 90 days ago are still top users.</p>
+  <p>There are real gaps. The captured post is cut off and its image could not be read. We do not know how concentrated the spend is, the team size, how many people count as "top", or what those people do with the tokens.</p>
+</section>
+
+<section>
+  <h2>Who wants what</h2>
+  <div class="card">
+    <h3>SemiAnalysis</h3>
+    <p><span class="k">Wants</span>To show what concentrated AI spend looks like up close, using its own data.</p>
+    <p><span class="k">Leverage</span>Direct access to its internal usage, and an audience for its findings.</p>
+  </div>
+  <div class="card">
+    <h3>Top token users at SemiAnalysis</h3>
+    <p><span class="k">Wants</span>Not stated. Presumably continued access to the AI tools they rely on.</p>
+    <p><span class="k">Leverage</span>By the post's account, they are a persistent group at the top of usage.</p>
+  </div>
+  <div class="card">
+    <h3>Companies paying for AI (general context)</h3>
+    <p><span class="k">Wants</span>Predictable costs and a clear return on usage.</p>
+    <p><span class="k">Leverage</span>They can set budgets, limits and tool choices.</p>
+  </div>
+  <div class="card">
+    <h3>AI model providers (general context)</h3>
+    <p><span class="k">Wants</span>Growing, repeatable usage revenue.</p>
+    <p><span class="k">Leverage</span>They set prices, limits and model quality.</p>
+  </div>
+</section>
+
+<section>
+  <h2>How we got here</h2>
+  <ol class="timeline">
+    <li><span class="when">Around late September 2026</span>About 90 days before the post. The earlier group of top token users is the comparison point.</li>
+    <li><span class="when">The 90 days that followed</span>According to the firm, most of those users stayed among the top users.</li>
+    <li><span class="when">December 26, 2026</span>SemiAnalysis posts the finding on X.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Claims, sorted</h2>
+  <div class="card">
+    <span class="label est">Established</span>
+    <p><strong>SemiAnalysis published a post about concentration in AI token spend.</strong></p>
+    <p><span class="k">Why this label</span>The post itself is the source.</p>
+  </div>
+  <div class="card">
+    <span class="label view">Speaker's view</span>
+    <p><strong>AI token spend is concentrated at the top.</strong></p>
+    <p><span class="k">Why this label</span>The author asserts it. No supporting figure is readable in the captured text.</p>
+  </div>
+  <div class="card">
+    <span class="label view">Speaker's view</span>
+    <p><strong>Most of the firm's top users from 90 days ago are still top users.</strong></p>
+    <p><span class="k">Why this label</span>It rests on internal data that only the firm has, and "most" is not given a number in the captured text.</p>
+  </div>
+  <div class="card">
+    <span class="label con">Contested</span>
+    <p><strong>The same persistence happens at other companies.</strong></p>
+    <p><span class="k">Why this label</span>The captured post only describes SemiAnalysis, so this is an open question.</p>
+  </div>
+  <div class="card">
+    <span class="label con">Contested</span>
+    <p><strong>Heavy token users are the most productive people.</strong></p>
+    <p><span class="k">Why this label</span>The captured text does not claim or show this. Usage measures consumption, not results.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Numbers worth remembering</h2>
+  <div class="tiles">
+    <div class="tile">
+      <span class="big">90 days</span>
+      <p>The gap between the two groups of top users being compared.</p>
+    </div>
+    <div class="tile">
+      <span class="big">Weekly</span>
+      <p>Users were ranked by a weekly average. The text cuts off before naming the full measure.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>The core idea in one picture</h2>
+  <figure>
+    <svg viewBox="0 0 360 380" role="img" aria-labelledby="t d">
+      <title id="t">Persistence among top AI token users</title>
+      <desc id="d">Most of the top users from about 90 days ago are still top users now. The rest are no longer at the top. The exact share is unknown.</desc>
+      <rect class="hi" x="60" y="10" width="240" height="66" rx="10"/>
+      <text class="b" x="180" y="38" text-anchor="middle">Top token users</text>
+      <text x="180" y="59" text-anchor="middle">about 90 days ago</text>
+
+      <path class="flow" stroke-width="14" d="M135 76 L135 218"/>
+      <path class="head" d="M117 214 L153 214 L135 240 Z"/>
+      <path class="rest" d="M250 76 L275 188"/>
+      <path class="head2" d="M267 187 L283 184 L278 200 Z"/>
+
+      <text class="b" x="121" y="140" text-anchor="end">Most stay</text>
+      <text class="m" x="121" y="159" text-anchor="end">share not given</text>
+
+      <rect class="box" x="210" y="202" width="140" height="56" rx="10"/>
+      <text x="280" y="226" text-anchor="middle">The rest: no</text>
+      <text x="280" y="244" text-anchor="middle">longer at the top</text>
+
+      <rect class="hi" x="30" y="242" width="210" height="0" rx="0" style="display:none"/>
+      <rect class="hi" x="20" y="268" width="240" height="66" rx="10"/>
+      <path class="flow" stroke-width="14" d="M135 236 L135 249"/>
+      <path class="head" d="M117 244 L153 244 L135 268 Z"/>
+      <text class="b" x="140" y="296" text-anchor="middle">Top token users</text>
+      <text x="140" y="317" text-anchor="middle">at the time of the post</text>
+
+      <text class="m" x="180" y="360" text-anchor="middle">Schematic only. Line widths are not to scale.</text>
+    </svg>
+    <figcaption>Users are ranked by a weekly average. The point is who stays at the top over time. The picture does not show how much of the total spend they account for, because that figure is not in the captured text.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Explain it to a friend in 30 seconds</h2>
+  <div class="script">
+    <p>"AI use is metered in tokens, and SemiAnalysis says the spend is concentrated among the heaviest users. They checked their own team and found that most of the top users from 90 days ago are still on top. So it looks more like a habit than a one-off spike. But that is one company, and using more tokens does not prove you get more done."</p>
+  </div>
+  <p><span class="k">Good points to add</span></p>
+  <ul>
+    <li>An average AI cost per person can hide a lot when a few people account for much of the use.</li>
+    <li>Value needs its own measure, such as work finished or time saved.</li>
+    <li>A common mistake is that more tokens means more productivity. Some usage can be waste, retries or poorly scoped tasks.</li>
+  </ul>
+  <p><strong>A question to ask:</strong> Do you know who your heaviest AI users are, and what they produce that others do not?</p>
+  <p><strong>A builder's angle:</strong> If the same people stay on top for 90 days, what do their workflows look like, and can others copy them?</p>
+  <p><span class="k">General background</span>Tools that run long, multi-step tasks on their own can use far more tokens than simple chat. That is one possible reason usage differs between people. The captured post does not say what drives the gap at SemiAnalysis.</p>
+  <p><span class="k">What to watch next</span></p>
+  <ul>
+    <li>The full post or thread, including the chart and the actual concentration figures.</li>
+    <li>Whether other companies share user-level data showing the same pattern or a different one.</li>
+    <li>Changes in how AI providers price or limit heavy usage.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Check yourself</h2>
+  <details>
+    <summary>1. How did SemiAnalysis examine AI spending concentration, and why be careful applying the finding elsewhere?</summary>
+    <p>It ranked its own users by a weekly average and compared with 90 days earlier. Most top users stayed on top. This is one firm's internal data, the post was cut off, and no sizes or percentages were captured.</p>
+  </details>
+  <details>
+    <summary>2. Why would a company paying for AI and an AI model provider each care that heavy users stay heavy?</summary>
+    <p>General reasoning, not from the post: the company wants to forecast cost and learn whether heavy use creates value. The provider wants steady revenue, but relying on a few heavy users is also a risk.</p>
+  </details>
+  <details>
+    <summary>3. Explain to a friend in 30 seconds why concentrated, persistent AI usage matters.</summary>
+    <p>A strong answer covers: tokens are the metered unit of AI use; a small group drives much of the spend; at SemiAnalysis most top users were still on top after 90 days; usage is not the same as value; one company is not the whole market.</p>
+  </details>
+</section>
+
+<footer>
+  <p>Source: <a href="https://x.com/SemiAnalysis_/status/2136612976597536874">SemiAnalysis (@SemiAnalysis_) post and video on X</a></p>
+  <p>Brief written December 26, 2026. It is based on a captured post that was cut off, with an image that could not be read.</p>
+  <p>General background may be dated.</p>
+</footer>
+
+</main>
+</body>
+</html>
